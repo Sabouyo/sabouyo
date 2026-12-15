@@ -483,6 +483,16 @@
       }).filter(row => row.nom && row.nom.length > 0);
     }
 
+    // ===== ÉCHAPPEMENT =====
+    function escapeHTML(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     // ===== INITIALES =====
     function getInitiales(nom) {
       return nom.split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
@@ -494,13 +504,17 @@
       const card = document.createElement('div');
       card.className = 'membre-card' + (isFeatured ? ' featured' : '');
 
-      const photoHTML = membre.photo
-        ? `<img src="${membre.photo}" alt="Photo de ${membre.nom}, ${membre.poste} — ONG Sabouyô" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'photo-placeholder\\'><div class=\\'initiales\\'>${getInitiales(membre.nom)}</div><span>Photo à venir</span></div>'" />`
-        : `<div class="photo-placeholder"><div class="initiales">${getInitiales(membre.nom)}</div><span>Photo à venir</span></div>`;
+      const nom = escapeHTML(membre.nom);
+      const initiales = escapeHTML(getInitiales(membre.nom || ''));
+      const placeholderHTML = `<div class="photo-placeholder"><div class="initiales">${initiales}</div><span>Photo à venir</span></div>`;
+      const photoOk = !!membre.photo && !/^\s*(javascript|data|vbscript):/i.test(membre.photo);
+      const photoHTML = photoOk
+        ? `<img src="${escapeHTML(membre.photo)}" alt="Photo de ${nom}, ${escapeHTML(membre.poste || '')} - ONG Sabouyô" loading="lazy" />`
+        : placeholderHTML;
 
       const badgeHTML = isFeatured ? `<span class="membre-badge">Présidente</span>` : '';
-      const organeHTML = membre.organe ? `<span class="membre-organe">🏛️ ${membre.organe}</span>` : '';
-      const bioHTML = membre.bio ? `<p class="membre-bio">${membre.bio}</p>` : '';
+      const organeHTML = membre.organe ? `<span class="membre-organe">🏛️ ${escapeHTML(membre.organe)}</span>` : '';
+      const bioHTML = membre.bio ? `<p class="membre-bio">${escapeHTML(membre.bio)}</p>` : '';
 
       card.innerHTML = `
         <div class="membre-photo-wrap">
@@ -508,11 +522,21 @@
           ${badgeHTML}
         </div>
         <div class="membre-info">
-          <p class="membre-poste">${membre.poste || ''}</p>
-          <h3 class="membre-nom">${membre.nom}</h3>
+          <p class="membre-poste">${escapeHTML(membre.poste || '')}</p>
+          <h3 class="membre-nom">${nom}</h3>
           ${bioHTML}
           ${organeHTML}
         </div>`;
+
+      const img = card.querySelector('.membre-photo-wrap img');
+      if (img) {
+        img.addEventListener('error', () => {
+          const tmp = document.createElement('div');
+          tmp.innerHTML = placeholderHTML;
+          img.replaceWith(tmp.firstChild);
+        });
+      }
+
       return card;
     }
 

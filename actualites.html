@@ -593,9 +593,12 @@
     }
 
     function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     // ===== CSV PARSER =====
@@ -727,11 +730,11 @@
     // ===== MODAL =====
     function openModal(art) {
       currentArticle = art;
-      document.getElementById('modal-img').style.backgroundImage = `url('${escapeHTML(art.image || 'logo.jpeg')}')`;
-      document.getElementById('modal-cat').textContent = escapeHTML(art.categorie || 'Actualité');
+      document.getElementById('modal-img').style.backgroundImage = `url(${JSON.stringify(art.image || 'logo.jpeg')})`;
+      document.getElementById('modal-cat').textContent = art.categorie || 'Actualité';
       document.getElementById('modal-date').textContent = formatDate(art.date);
-      document.getElementById('modal-titre').textContent = escapeHTML(art.titre);
-      document.getElementById('modal-texte').textContent = escapeHTML(art.contenu);
+      document.getElementById('modal-titre').textContent = art.titre;
+      document.getElementById('modal-texte').textContent = art.contenu;
 
       const shareUrl = `${window.location.origin}${window.location.pathname}#${encodeURIComponent(art.titre)}`;
       const text = `${art.titre} — ${shareUrl}`;

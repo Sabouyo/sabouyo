@@ -672,9 +672,12 @@
 
     // ===== HELPERS =====
     function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function formatDate(dateStr) {
@@ -803,9 +806,9 @@
       currentImageIndex = 0;
       updateLightboxImage();
       
-      document.getElementById('lightbox-cat').textContent = escapeHTML(album.categorie || 'Photos');
+      document.getElementById('lightbox-cat').textContent = album.categorie || 'Photos';
       document.getElementById('lightbox-date').textContent = formatDate(album.date);
-      document.getElementById('lightbox-titre').textContent = escapeHTML(album.titre);
+      document.getElementById('lightbox-titre').textContent = album.titre;
       
       const thumbnailsWrap = document.getElementById('lightbox-thumbnails');
       thumbnailsWrap.innerHTML = '';
@@ -835,8 +838,8 @@
 
     function updateLightboxImage() {
       if (currentAlbum && currentAlbum.images[currentImageIndex]) {
-        document.getElementById('lightbox-img').src = escapeHTML(currentAlbum.images[currentImageIndex]);
-        document.getElementById('lightbox-img').alt = `Image ${currentImageIndex + 1} de ${escapeHTML(currentAlbum.titre)}`;
+        document.getElementById('lightbox-img').src = currentAlbum.images[currentImageIndex];
+        document.getElementById('lightbox-img').alt = `Image ${currentImageIndex + 1} de ${currentAlbum.titre}`;
       }
     }
 
