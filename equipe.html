@@ -507,8 +507,21 @@ mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burg
 async function getCSV(url){const r=await fetch(url);if(!r.ok) throw new Error('csv');return parseCSV(await r.text());}
 
 const URL_EQ='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6XLcj8iu1iy58ZRi0qrlDuqrX6sT67gtdzHAKTomQ-p7Kg7Sfnowwuc7NgAhAj45Wzo6T-vVvI5jJ/pub?gid=0&single=true&output=csv';
-/* Membres officiels toujours affichés (optionnel) : {nom,poste,categorie,photo,bio}. Fusionnés sans doublon avec le Sheet. */
-const MEMBRES_FIXES=[];
+/* Membres officiels (statuts du 09/02/2026), toujours affichés. Si le Sheet contient le même nom (dans n'importe quel ordre), sa photo et sa bio remplacent celles du code, sans doublon. */
+const CA="Conseil d'Administration",CS="Conseil de Surveillance";
+const MEMBRES_FIXES=[
+  {nom:"Maimounatou DRAMANE",poste:"Présidente",categorie:CA},
+  {nom:"Mouhinatou ISSAKA",poste:"Directrice Exécutive",categorie:CA},
+  {nom:"Mouinatou TCHOBO",poste:"Secrétaire Administrative",categorie:CA},
+  {nom:"Samsiyatou FOFANA",poste:"Directrice des Affaires Administratives",categorie:CA},
+  {nom:"Mouminou SIDI",poste:"Chef Programme",categorie:CA},
+  {nom:"Zinatou BAGOUDOU",poste:"Responsable des Affaires Féminines",categorie:CA},
+  {nom:"Salissou Kérékou BIAOU",poste:"Président",categorie:CS},
+  {nom:"Nihada SIDI",poste:"Secrétaire",categorie:CS},
+  {nom:"Feissal IBRAHIM ISSA",poste:"Rapporteur",categorie:CS}
+];
+const CAT_ORDER=[CA,CS];
+const nkey=n=>fold(n).split(/\s+/).filter(Boolean).sort().join(' ');
 let ORDER=[],cur=0,lastFocus=null;
 function rang(p){
   const f=fold(p);
@@ -518,7 +531,7 @@ function rang(p){
   if(/secretaire/.test(f)) return /adjoint/.test(f)?5:4;
   if(/tresor/.test(f)) return /adjoint/.test(f)?7:6;
   if(/commissaire|controle/.test(f)) return 8;
-  if(/charge|responsable/.test(f)) return 9;
+  if(/charge|responsable|chef/.test(f)) return 9;
   if(/conseill/.test(f)) return 10;
   if(/membre/.test(f)) return 12;
   return 11;
@@ -528,14 +541,16 @@ const ini=n=>n.split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase(
 function build(rows){
   const all=rows.filter(r=>r.nom).map((r,i)=>({nom:r.nom,poste:r.poste||'',cat:r.categorie||'',photo:imgUrl(r.photo),bio:r.bio||r.description||'',hide:yes(r.masquer||''),i}));
   MEMBRES_FIXES.forEach((m,k)=>{
-    const key=fold(m.nom),ex=all.find(x=>fold(x.nom)===key);
-    if(ex){['poste','photo','bio'].forEach(p=>{if(!ex[p]&&m[p]) ex[p]=p==='photo'?imgUrl(m[p]):m[p];});if(!ex.cat) ex.cat=m.categorie||'';}
+    const ex=all.find(x=>nkey(x.nom)===nkey(m.nom));
+    if(ex){ex.poste=m.poste;ex.cat=m.categorie;if(!ex.photo&&m.photo) ex.photo=imgUrl(m.photo);if(!ex.bio&&m.bio) ex.bio=m.bio;}
     else all.push({nom:m.nom,poste:m.poste||'',cat:m.categorie||'',photo:imgUrl(m.photo),bio:m.bio||'',hide:false,i:1000+k});
   });
   const groups=[];
   all.filter(m=>!m.hide).forEach(m=>{
     let g=groups.find(x=>x.cat===m.cat);if(!g){g={cat:m.cat,list:[]};groups.push(g);}g.list.push(m);
   });
+  const gi=c=>{const k=CAT_ORDER.indexOf(c);return k<0?99:k;};
+  groups.sort((a,b)=>gi(a.cat)-gi(b.cat));
   groups.forEach(g=>g.list.sort((a,b)=>rang(a.poste)-rang(b.poste)||a.i-b.i));
   return groups;
 }
