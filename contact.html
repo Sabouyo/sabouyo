@@ -438,7 +438,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="logo.jpeg" alt="ONG Sabouyô" />
+        <img loading="lazy" src="logo.jpeg" alt="ONG Sabouyô" />
         <p>Promouvoir la paix, l'égalité et le développement durable dans les départements au Bénin.</p>
         <div class="footer-contact-item"><span>📍</span><span>Quartier Baparape, Arrondissement III, Djougou, Donga</span></div>
         <div class="footer-contact-item"><span>📞</span><span>97 91 77 77 &nbsp;/&nbsp; 96 75 57 05</span></div>
@@ -485,7 +485,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 ONG Sabouyô — sabouyo.org. Tous droits réservés.</span>
+      <span>© 2026 ONG Sabouyô - sabouyo.org. Tous droits réservés.</span>
       <span>Site réalisé par <a href="https://wa.me/2290191175358?text=Bonjour%20DineTech%2C%20j%27ai%20visit%C3%A9%20le%20site%20de%20l%27ONG%20Sabouy%C3%B4%20et%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20cr%C3%A9ation%20d%27un%20site%20web%20pour%20mon%20organisation.%20Pouvez-vous%20me%20contacter%20%3F" target="_blank" rel="noopener noreferrer">DineTech</a> · Djougou, Bénin</span>
     </div>
   </footer>
@@ -592,12 +592,12 @@
       parts.push('Bonjour ONG Sabouyô,');
       parts.push('Je vous contacte via le site officiel (sabouyo.org).');
       parts.push('');
-      parts.push('— INFORMATIONS —');
+      parts.push('- INFORMATIONS -');
       parts.push('Nom & Prénom : ' + (n || 'Non renseigné'));
       parts.push('Objet : ' + s);
       parts.push('Date/Heure : ' + nowStamp());
       parts.push('');
-      parts.push('— MESSAGE —');
+      parts.push('- MESSAGE -');
       parts.push(m || 'Merci de préciser votre demande.');
       parts.push('');
       parts.push('Cordialement.');
@@ -621,7 +621,7 @@
         formState.textContent = '✅ WhatsApp s\'ouvre avec votre message.';
       } else {
         const n = safeText(fullName.value);
-        const subj = (n ? (n + ' — ') : '') + safeText(subject.value || 'Contact');
+        const subj = (n ? (n + ' - ') : '') + safeText(subject.value || 'Contact');
         const mailto = `mailto:${SABOUYO_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
         window.location.href = mailto;
         formState.textContent = '✅ Email préparé (ouverture de votre client mail).';
@@ -661,14 +661,14 @@
       parts.push('Je souhaite rejoindre un pôle et m\'engager au sein de votre organisation.');
       parts.push('Message envoyé via le site officiel (sabouyo.org).');
       parts.push('');
-      parts.push('— IDENTITÉ —');
+      parts.push('- IDENTITÉ -');
       parts.push('Nom & Prénom : ' + (n || 'Non renseigné'));
       parts.push('Date/Heure : ' + nowStamp());
       parts.push('');
-      parts.push('— PÔLES —');
+      parts.push('- PÔLES -');
       parts.push('Pôle(s) choisi(s) : ' + (poles.length ? poles.join(', ') : 'À préciser'));
       parts.push('');
-      parts.push('— PROFIL —');
+      parts.push('- PROFIL -');
       parts.push('Compétences : ' + (sk || 'À préciser'));
       parts.push('Disponibilité : ' + (av || 'À préciser'));
       parts.push('');
