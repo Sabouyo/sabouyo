@@ -205,6 +205,58 @@
     .action-body h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--bleu); font-weight: 600; margin-bottom: 10px; line-height: 1.3; }
     .action-body p { font-size: 0.85rem; color: var(--gris-l); line-height: 1.65; }
 
+    /* ===== ACTUALITES (CARROUSEL) ===== */
+    .section-actus { background: var(--fond); }
+    .actus-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+    .actus-tools { display: flex; align-items: center; gap: 12px; }
+    .actus-pause { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #CFE0D5; background: var(--blanc); color: var(--bleu); font-size: 1.1rem; display: grid; place-items: center; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .actus-pause:hover { background: var(--vert); border-color: var(--vert); color: #fff; }
+    .actus-pause.is-paused .ic-pause, .actus-pause:not(.is-paused) .ic-play { display: none; }
+    .section-actus.no-auto .actus-pause, .section-actus.is-static .actus-pause, .section-actus.is-static .actus-dots, .section-actus.is-static .actus-arrow { display: none; }
+    .actus-carousel { position: relative; }
+    .actus-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 26px; margin: 0 -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .actus-track::-webkit-scrollbar { display: none; }
+    .actus-track:focus-visible { outline: 2px solid var(--vert); outline-offset: 4px; border-radius: 8px; }
+    .actus-slide { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; background: var(--blanc); border-radius: 14px; overflow: hidden; box-shadow: var(--ombre); text-decoration: none; color: inherit; transition: transform 0.3s, box-shadow 0.3s; }
+    .actus-slide:hover, .actus-slide:focus-visible { transform: translateY(-5px); box-shadow: 0 10px 38px rgba(27,58,92,0.16); }
+    .actus-slide:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+    .actus-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(135deg, var(--bleu), var(--vert)); }
+    .actus-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(.22,.8,.3,1); }
+    .actus-slide:hover .actus-media img { transform: scale(1.07); }
+    .actus-media.no-img::after { content: ''; position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: url('logo.jpeg') center/cover no-repeat; border: 3px solid rgba(255,255,255,0.85); }
+    .actus-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 22px; }
+    .actus-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .actus-cat { background: var(--vert-p); color: var(--vert); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+    .actus-date { font-size: 0.75rem; color: var(--gris-l); white-space: nowrap; }
+    .actus-body h3 { font-family: var(--serif); font-size: 1.08rem; line-height: 1.35; color: var(--bleu); font-weight: 600; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .actus-body p { font-size: 0.85rem; line-height: 1.65; color: var(--gris-l); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px; }
+    .actus-more { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--vert); }
+    .actus-more .ico { transition: transform 0.25s; }
+    .actus-slide:hover .actus-more .ico { transform: translateX(5px); }
+    .actus-arrow { position: absolute; top: 38%; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--blanc); color: var(--bleu); font-size: 1.3rem; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 22px rgba(27,58,92,0.22); transition: background 0.2s, color 0.2s, transform 0.2s; }
+    .actus-arrow:hover { background: var(--vert); color: #fff; transform: scale(1.08); }
+    .actus-arrow.prev { left: -22px; }
+    .actus-arrow.next { right: -22px; }
+    .actus-dots { display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .actus-dots button { position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: #C5D5CA; cursor: pointer; transition: width 0.3s, background 0.3s; }
+    .actus-dots button::before { content: ''; position: absolute; inset: -12px -5px; }
+    .actus-dots button.active { width: 28px; background: linear-gradient(90deg, var(--vert), var(--ocre)); }
+    .actus-skel { pointer-events: none; }
+    .actus-skel .actus-media, .actus-skel .sk { background: linear-gradient(90deg, #E6ECE7 25%, #F3F6F3 50%, #E6ECE7 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+    .actus-skel .sk { height: 12px; border-radius: 6px; margin-bottom: 12px; }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    @media (max-width: 1024px) {
+      .actus-slide { flex-basis: calc((100% - 24px) / 2); }
+      .actus-arrow.prev { left: -10px; } .actus-arrow.next { right: -10px; }
+    }
+    @media (max-width: 768px) {
+      .actus-arrow { display: none; }
+      .actus-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .actus-slide { flex-basis: 84%; }
+    }
+
     /* ===== POURQUOI NOUS ===== */
     .section-why { background: var(--vert-p); }
     .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
@@ -283,6 +335,7 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       .scroll-hint { animation: none; }
+      .actus-skel .actus-media, .actus-skel .sk { animation: none; }
       .hero-bg, .motif-drift, .hero-glow, .hero-float, .ha, .hero-eyebrow::before, .action-img::before, .action-img::after { animation: none !important; }
     }
     @media (max-width: 768px) {
@@ -447,7 +500,6 @@
         <h2 class="section-title" id="actions-title">Nos domaines d'action</h2>
         <div class="divider"></div>
       </div>
-      <a href="actualites.html" class="btn-primary">Voir toutes les actualités</a>
     </div>
     <div class="actions-grid">
       <article class="action-card reveal">
@@ -475,6 +527,34 @@
         </div>
       </article>
     </div>
+  </section>
+
+  <!-- ACTUALITES -->
+  <section class="section-actus" id="actus" aria-labelledby="actus-title">
+    <div class="actus-header reveal">
+      <div>
+        <p class="section-label">À la une</p>
+        <h2 class="section-title" id="actus-title">Dernières actualités</h2>
+        <div class="divider" style="margin-bottom:0;"></div>
+      </div>
+      <div class="actus-tools">
+        <button type="button" class="actus-pause" id="actus-pause" aria-label="Mettre le défilement automatique en pause">
+          <svg class="ico ic-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>
+          <svg class="ico ic-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <a href="actualites.html" class="btn-primary">Voir toutes les actualités</a>
+      </div>
+    </div>
+    <div class="actus-carousel" role="region" aria-roledescription="carrousel" aria-label="Dernières actualités">
+      <button type="button" class="actus-arrow prev" id="actus-prev" aria-label="Actualité précédente"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="actus-track" id="actus-track" role="list" tabindex="0" aria-busy="true" aria-label="Liste des actualités, faites défiler horizontalement">
+        <div class="actus-slide actus-skel" aria-hidden="true"><div class="actus-media"></div><div class="actus-body"><div class="sk" style="width:40%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div></div></div>
+        <div class="actus-slide actus-skel" aria-hidden="true"><div class="actus-media"></div><div class="actus-body"><div class="sk" style="width:40%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div></div></div>
+        <div class="actus-slide actus-skel" aria-hidden="true"><div class="actus-media"></div><div class="actus-body"><div class="sk" style="width:40%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div></div></div>
+      </div>
+      <button type="button" class="actus-arrow next" id="actus-next" aria-label="Actualité suivante"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="actus-dots" id="actus-dots" aria-label="Choisir une actualité"></div>
   </section>
 
   <!-- POURQUOI NOUS -->
@@ -623,6 +703,186 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(el => observer.observe(el));
+
+    // ===== CARROUSEL ACTUALITES =====
+    (function () {
+      const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6XLcj8iu1iy58ZRi0qrlDuqrX6sT67gtdzHAKTomQ-p7Kg7Sfnowwuc7NgAhAj45Wzo6T-vVvI5jJ/pub?gid=2141550801&single=true&output=csv';
+      const MAX = 6, GAP = 24, DELAY = 5500;
+      const section = document.getElementById('actus');
+      const track = document.getElementById('actus-track');
+      const dotsEl = document.getElementById('actus-dots');
+      const prevBtn = document.getElementById('actus-prev');
+      const nextBtn = document.getElementById('actus-next');
+      const pauseBtn = document.getElementById('actus-pause');
+      if (!section || !track) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) section.classList.add('no-auto');
+
+      let step = 0, pages = 1, hovering = false, focused = false, inView = false, userPaused = false, raf = 0;
+
+      function parseCSV(text) {
+        const rows = []; let row = [], cur = '', q = false;
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (q) {
+            if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+            else cur += c;
+          } else if (c === '"') q = true;
+          else if (c === ',') { row.push(cur); cur = ''; }
+          else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; rows.push(row); row = []; }
+          else cur += c;
+        }
+        if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+        if (!rows.length) return [];
+        const h = rows[0].map(x => x.trim().toLowerCase());
+        return rows.slice(1).map(r => { const o = {}; h.forEach((k, i) => { o[k] = (r[i] || '').trim(); }); return o; }).filter(o => o.titre);
+      }
+
+      function fmtDate(d) {
+        const t = new Date(d);
+        return isNaN(t) ? '' : t.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      }
+
+      function excerpt(txt) {
+        const t = (txt || '').replace(/\s+/g, ' ').trim();
+        if (t.length <= 150) return t;
+        return t.slice(0, 150).replace(/\s+\S*$/, '') + '…';
+      }
+
+      function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+
+      function buildSlide(a) {
+        const link = el('a', 'actus-slide');
+        link.href = 'actualites.html';
+        link.setAttribute('role', 'listitem');
+        const media = el('div', 'actus-media');
+        const okImg = a.image && !/^\s*(javascript|data|vbscript):/i.test(a.image);
+        if (okImg) {
+          const img = new Image();
+          img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.src = a.image;
+          img.addEventListener('error', () => { img.remove(); media.classList.add('no-img'); });
+          media.appendChild(img);
+        } else media.classList.add('no-img');
+        const body = el('div', 'actus-body');
+        const meta = el('div', 'actus-meta');
+        meta.appendChild(el('span', 'actus-cat', a.categorie || 'Actualité'));
+        const d = fmtDate(a.date);
+        if (d) meta.appendChild(el('span', 'actus-date', d));
+        body.appendChild(meta);
+        body.appendChild(el('h3', '', a.titre));
+        const ex = excerpt(a.contenu);
+        if (ex) body.appendChild(el('p', '', ex));
+        const more = el('span', 'actus-more', 'Lire la suite');
+        more.insertAdjacentHTML('beforeend', '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+        body.appendChild(more);
+        link.appendChild(media); link.appendChild(body);
+        return link;
+      }
+
+      function activeIndex() {
+        if (!step) return 0;
+        return Math.max(0, Math.min(pages - 1, Math.round(track.scrollLeft / step)));
+      }
+
+      function updateDots() {
+        const i = activeIndex();
+        dotsEl.querySelectorAll('button').forEach((b, k) => {
+          b.classList.toggle('active', k === i);
+          if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+      }
+
+      function goTo(i) {
+        const max = track.scrollWidth - track.clientWidth;
+        track.scrollTo({ left: Math.min(i * step, max), behavior: reduce ? 'auto' : 'smooth' });
+      }
+
+      function buildDots() {
+        if (dotsEl.children.length === pages) return;
+        dotsEl.textContent = '';
+        for (let i = 0; i < pages; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Aller à l\'actualité ' + (i + 1));
+          b.addEventListener('click', () => goTo(i));
+          dotsEl.appendChild(b);
+        }
+      }
+
+      function layout() {
+        const first = track.querySelector('.actus-slide:not(.actus-skel)');
+        if (!first) return;
+        step = first.offsetWidth + GAP;
+        const max = track.scrollWidth - track.clientWidth;
+        pages = max > 4 ? Math.round(max / step) + 1 : 1;
+        section.classList.toggle('is-static', pages <= 1);
+        buildDots();
+        updateDots();
+      }
+
+      function render(list) {
+        track.textContent = '';
+        list.forEach(a => track.appendChild(buildSlide(a)));
+        track.removeAttribute('aria-busy');
+        layout();
+      }
+
+      // Navigation
+      prevBtn.addEventListener('click', () => goTo((activeIndex() - 1 + pages) % pages));
+      nextBtn.addEventListener('click', () => goTo((activeIndex() + 1) % pages));
+      track.addEventListener('scroll', () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = 0; updateDots(); });
+      }, { passive: true });
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo((activeIndex() + 1) % pages); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo((activeIndex() - 1 + pages) % pages); }
+      });
+      let rz;
+      window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
+
+      // Lecture automatique (stoppée au survol, focus, toucher, onglet masqué, hors écran, ou pause)
+      section.addEventListener('mouseenter', () => { hovering = true; });
+      section.addEventListener('mouseleave', () => { hovering = false; });
+      section.addEventListener('focusin', () => { focused = true; });
+      section.addEventListener('focusout', () => { focused = false; });
+      let tt;
+      track.addEventListener('touchstart', () => { clearTimeout(tt); hovering = true; }, { passive: true });
+      track.addEventListener('touchend', () => { tt = setTimeout(() => { hovering = false; }, 4000); }, { passive: true });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: 0.3 }).observe(section);
+      } else inView = true;
+      pauseBtn.addEventListener('click', () => {
+        userPaused = !userPaused;
+        pauseBtn.classList.toggle('is-paused', userPaused);
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Reprendre le défilement automatique' : 'Mettre le défilement automatique en pause');
+      });
+      setInterval(() => {
+        if (reduce || userPaused || hovering || focused || !inView || document.hidden || pages <= 1) return;
+        goTo((activeIndex() + 1) % pages);
+      }, DELAY);
+
+      // Chargement : si erreur ou vide, la section disparait (pas de message moche sur l'accueil)
+      (async function load() {
+        try {
+          const res = await fetch(CSV_URL);
+          if (!res.ok) throw new Error('http');
+          const list = parseCSV(await res.text())
+            .map(r => ({ ...r, _t: new Date(r.date).getTime() }))
+            .sort((a, b) => (isNaN(b._t) ? -Infinity : b._t) - (isNaN(a._t) ? -Infinity : a._t))
+            .slice(0, MAX);
+          if (!list.length) { section.hidden = true; return; }
+          render(list);
+        } catch (e) {
+          section.hidden = true;
+        }
+      })();
+    })();
   </script>
 </body>
 </html>
