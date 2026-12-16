@@ -738,9 +738,23 @@
         return rows.slice(1).map(r => { const o = {}; h.forEach((k, i) => { o[k] = (r[i] || '').trim(); }); return o; }).filter(o => o.titre);
       }
 
+      const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const slugify = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const MOIS = { janvier: 0, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5, juillet: 6, aout: 7, septembre: 8, octobre: 9, novembre: 10, decembre: 11 };
+      function parseDate(s) {
+        s = (s || '').trim(); if (!s) return null; let m;
+        if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], m[2] - 1, +m[3]);
+        if ((m = s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))) return new Date(+m[3], m[2] - 1, +m[1]);
+        const n = fold(s);
+        if ((m = n.match(/(\d{1,2})?\s*(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(\d{4})/))) return new Date(+m[3], MOIS[m[2]], m[1] ? +m[1] : 1);
+        if ((m = s.match(/(\d{4})/))) return new Date(+m[1], 0, 1);
+        return null;
+      }
       function fmtDate(d) {
-        const t = new Date(d);
-        return isNaN(t) ? '' : t.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        const t = parseDate(d);
+        if (!t) return '';
+        if (/^\s*\d{4}\s*$/.test(d)) return d.trim();
+        return t.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
       }
 
       function excerpt(txt) {
@@ -758,7 +772,7 @@
 
       function buildSlide(a) {
         const link = el('a', 'actus-slide');
-        link.href = 'actualites.html';
+        link.href = 'actualites.html?slug=' + encodeURIComponent(slugify(a.slug || a.titre));
         link.setAttribute('role', 'listitem');
         const media = el('div', 'actus-media');
         const okImg = a.image && !/^\s*(javascript|data|vbscript):/i.test(a.image);
@@ -873,7 +887,7 @@
           const res = await fetch(CSV_URL);
           if (!res.ok) throw new Error('http');
           const list = parseCSV(await res.text())
-            .map(r => ({ ...r, _t: new Date(r.date).getTime() }))
+            .map(r => ({ ...r, _t: (parseDate(r.date) || new Date(NaN)).getTime() }))
             .sort((a, b) => (isNaN(b._t) ? -Infinity : b._t) - (isNaN(a._t) ? -Infinity : a._t))
             .slice(0, MAX);
           if (!list.length) { section.hidden = true; return; }
