@@ -1,658 +1,481 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faire un don - ONG Sabouyô | Djougou, Bénin</title>
+<meta name="description" content="Soutenez l'ONG Sabouyô pour la paix, l'égalité et le développement durable à Djougou. Choisissez un montant et contactez-nous directement par e-mail ou WhatsApp.">
+<link rel="canonical" href="https://sabouyo.org/don.html">
+<link rel="icon" href="favicon.jpeg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faire un don - ONG Sabouyô">
+<meta property="og:description" content="Chaque geste compte. Soutenez les actions de l'ONG Sabouyô à Djougou.">
+<meta property="og:url" content="https://sabouyo.org/don.html">
+<meta property="og:image" content="https://sabouyo.org/hero.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NGO","name":"ONG Sabouyô","url":"https://sabouyo.org","logo":"https://sabouyo.org/logo.jpeg","email":"ongsabouyo@yahoo.com","address":{"@type":"PostalAddress","streetAddress":"Quartier Baparape, Arrondissement III","addressLocality":"Djougou","addressCountry":"BJ"},"potentialAction":{"@type":"DonateAction","target":"https://sabouyo.org/don.html"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B3A5C;--green:#2E7D4F;--deep:#0F2340;--mint:#e9f5ee;--ink:#1d2733;--muted:#5d6b7a;--line:#e3e9ef;--gold:#e8b44a;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:#f6f9fb;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 
-  <!-- ===== SEO PRIMAIRE ===== -->
-  <title>Faire un don | ONG Sabouyô - Soutenir nos actions au Bénin</title>
-  <meta name="description" content="Soutenez l'ONG Sabouyô : choisissez un montant, une cause, et envoyez un message officiel pré-rempli via WhatsApp ou email. Don sécurisé, transparent et traçable." />
-  <meta name="keywords" content="don ONG Sabouyô, soutenir ONG Bénin, don paix, développement durable Bénin, WhatsApp don, faire un don transparent" />
-  <meta name="author" content="ONG Sabouyô" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <link rel="canonical" href="https://sabouyo.org/don.html" />
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+nav.sc{box-shadow:0 8px 30px rgba(15,35,64,.12)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:1.25rem}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:4px;align-items:center}
+.links a{padding:8px 12px;border-radius:10px;font-size:.92rem;font-weight:500;color:var(--navy);transition:.25s}
+.links a:hover{background:var(--mint);color:var(--green)}
+.links a.on{background:var(--green);color:#fff}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);margin:5px auto;transition:.3s}
+@media(max-width:980px){
+.burger{display:block}
+.links{position:fixed;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:14px;gap:4px;transform:translateY(-130%);transition:.4s;box-shadow:0 20px 40px rgba(0,0,0,.12)}
+.links.open{transform:none}
+.links a{width:100%;padding:12px 14px}
+}
 
-  <!-- ===== OPEN GRAPH ===== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sabouyo.org/don.html" />
-  <meta property="og:site_name" content="ONG Sabouyô" />
-  <meta property="og:title" content="Faire un don | ONG Sabouyô" />
-  <meta property="og:description" content="Choisissez un montant et une cause. Un message officiel est généré automatiquement et peut être envoyé via WhatsApp ou email. Transparence & redevabilité." />
-  <meta property="og:image" content="https://sabouyo.org/hero.jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="fr_FR" />
+/* HERO */
+.page-hero{position:relative;padding:150px 0 150px;background:linear-gradient(135deg,var(--deep),var(--navy) 55%,#245a45);color:#fff;overflow:hidden;text-align:center}
+.page-hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:float 12s ease-in-out infinite}
+.o1{width:340px;height:340px;background:var(--green);top:-80px;left:-60px}
+.o2{width:280px;height:280px;background:#3b7ab8;bottom:-60px;right:8%;animation-delay:-4s}
+.o3{width:200px;height:200px;background:var(--gold);top:30%;right:-40px;opacity:.25;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.15)}}
+.page-hero .wrap{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.heart{display:inline-block;color:#ff6b81;animation:beat 1.3s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.25)}}
+.page-hero h1{font-size:clamp(2.3rem,6vw,4.2rem);margin:22px auto 16px;max-width:860px}
+.shine{background:linear-gradient(90deg,#fff 20%,var(--gold) 45%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.page-hero p{max-width:640px;margin:0 auto 30px;color:#dbe7f3;font-size:1.1rem}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.diag{position:absolute;bottom:-1px;left:0;width:100%;height:90px;z-index:3}
 
-  <!-- ===== TWITTER CARD ===== -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Faire un don | ONG Sabouyô" />
-  <meta name="twitter:description" content="Don rapide : montant + cause + message officiel généré automatiquement. Envoi via WhatsApp ou email." />
-  <meta name="twitter:image" content="https://sabouyo.org/hero.jpeg" />
+/* BUTTONS */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:14px;font-weight:600;font-size:1rem;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s;font-family:inherit}
+.btn-g{background:var(--green);color:#fff;box-shadow:0 12px 28px rgba(46,125,79,.4)}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(46,125,79,.5)}
+.btn-w{background:#fff;color:var(--navy)}
+.btn-w:hover{transform:translateY(-3px)}
+.btn-o{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-o:hover{background:var(--navy);color:#fff;transform:translateY(-3px)}
+.btn .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rp .7s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.btn-g::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sweep 3.5s infinite}
+@keyframes sweep{to{left:160%}}
 
-  <!-- ===== JSON-LD SCHEMA ===== -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "DonateAction",
-    "name": "Soutenir l'ONG Sabouyô",
-    "url": "https://sabouyo.org/don.html",
-    "description": "Don financier pour soutenir les actions de l'ONG Sabouyô en faveur de la paix, l'égalité et le développement durable au Bénin.",
-    "agent": {
-      "@type": "NGO",
-      "name": "ONG Sabouyô",
-      "url": "https://sabouyo.org",
-      "logo": "https://sabouyo.org/logo.jpeg"
-    }
-  }
-  </script>
+/* TRUST */
+.trust{margin-top:-60px;position:relative;z-index:5}
+.trust-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tcard{background:#fff;border-radius:var(--r);padding:22px 18px;text-align:center;box-shadow:0 14px 40px rgba(15,35,64,.1);transition:.35s;border:1px solid var(--line)}
+.tcard:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(46,125,79,.2)}
+.tcard .ic{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;background:linear-gradient(135deg,var(--mint),#d3eddc);display:grid;place-items:center;font-size:1.5rem;transition:.4s}
+.tcard:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.tcard h3{font-family:'Inter',sans-serif;font-size:.98rem;color:var(--navy);margin-bottom:4px}
+.tcard p{font-size:.85rem;color:var(--muted)}
+@media(max-width:900px){.trust-g{grid-template-columns:repeat(2,1fr)}}
 
-  <!-- ===== FAVICON & THEME ===== -->
-  <link rel="icon" type="image/jpeg" href="favicon.jpeg" />
-  <meta name="theme-color" content="#1B3A5C" />
+/* SECTIONS */
+section{padding:90px 0}
+.eyebrow{display:block;color:var(--green);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:10px}
+.sec-h{text-align:center;max-width:700px;margin:0 auto 50px}
+.sec-h h2{font-size:clamp(1.8rem,4vw,2.7rem);color:var(--navy);margin-bottom:12px}
+.sec-h p{color:var(--muted)}
+.bar{width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--gold));margin:14px auto 0}
 
-  <!-- ===== FONTS ===== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+/* DONATE */
+.don-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:start}
+@media(max-width:940px){.don-grid{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:26px;padding:34px;box-shadow:0 20px 60px rgba(15,35,64,.1);border:1px solid var(--line)}
+.panel h3{font-size:1.5rem;color:var(--navy);margin-bottom:6px}
+.panel>p{color:var(--muted);margin-bottom:22px;font-size:.95rem}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:900px}
+@media(max-width:520px){.amts{grid-template-columns:repeat(2,1fr)}}
+.amt{position:relative;background:#f6f9fb;border:2px solid var(--line);border-radius:16px;padding:20px 10px;text-align:center;cursor:pointer;transition:transform .2s,border-color .3s,background .3s,box-shadow .3s;font-family:inherit;transform-style:preserve-3d}
+.amt b{display:block;font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--navy)}
+.amt small{color:var(--muted);font-size:.78rem}
+.amt:hover{border-color:var(--green);box-shadow:0 10px 24px rgba(46,125,79,.18)}
+.amt.sel{background:linear-gradient(135deg,var(--green),#3a9b63);border-color:var(--green);box-shadow:0 16px 34px rgba(46,125,79,.45)}
+.amt.sel b,.amt.sel small{color:#fff}
+.amt.sel::after{content:"✓";position:absolute;top:8px;right:10px;color:#fff;font-weight:700;animation:pop .4s}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.amt.pop{animation:bump .45s}
+@keyframes bump{50%{transform:scale(1.1)}}
+.free{margin-top:18px;display:flex;align-items:center;gap:10px;background:#f6f9fb;border:2px solid var(--line);border-radius:16px;padding:6px 8px 6px 18px;transition:.3s}
+.free:focus-within{border-color:var(--green);box-shadow:0 0 0 5px rgba(46,125,79,.15)}
+.free label{font-weight:600;color:var(--navy);font-size:.9rem;white-space:nowrap}
+.free input{flex:1;min-width:0;border:0;background:transparent;font:600 1.3rem 'Inter';padding:10px 6px;outline:none;color:var(--navy)}
+.free span{font-weight:700;color:var(--green);padding-right:10px}
+.field{margin-top:18px}
+.field label{display:block;font-weight:600;font-size:.88rem;color:var(--navy);margin-bottom:6px}
+.field input{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font:500 1rem 'Inter';background:#f6f9fb;outline:none;transition:.3s}
+.field input:focus{border-color:var(--green);box-shadow:0 0 0 5px rgba(46,125,79,.15);background:#fff}
+.chan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+@media(max-width:520px){.chan{grid-template-columns:1fr}}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 12px 28px rgba(37,211,102,.4);justify-content:center}
+.btn-wa:hover{transform:translateY(-3px)}
+.btn-mail{background:var(--navy);color:#fff;box-shadow:0 12px 28px rgba(27,58,92,.35);justify-content:center}
+.btn-mail:hover{transform:translateY(-3px)}
+.note{margin-top:14px;font-size:.82rem;color:var(--muted);text-align:center}
+.err{color:#c0392b;font-size:.85rem;margin-top:8px;min-height:1.2em;text-align:center;font-weight:500}
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      font-family: 'Inter', sans-serif;
-      color: #333333;
-      background: #F5F7F2;
-      overflow-x: hidden;
-    }
-    :root {
-      --bleu:   #1B3A5C;
-      --vert:   #2E7D4F;
-      --vert-p: #E8F0E9;
-      --blanc:  #FFFFFF;
-      --fond:   #F5F7F2;
-      --gris:   #333333;
-      --gris-l: #6B7280;
-      --serif:  'Playfair Display', Georgia, serif;
-      --sans:   'Inter', sans-serif;
-      --ombre:  0 4px 24px rgba(27,58,92,0.10);
-    }
+/* PREVIEW */
+.preview{position:sticky;top:100px;background:linear-gradient(160deg,var(--deep),var(--navy) 60%,#1f6b45);color:#fff;border-radius:26px;padding:34px;overflow:hidden;box-shadow:0 26px 60px rgba(15,35,64,.35)}
+.preview::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(232,180,74,.35),transparent 70%);top:-90px;right:-70px;animation:float 9s infinite}
+.preview h3{font-size:1.1rem;font-family:'Inter';font-weight:600;color:#cfe0ee;text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;position:relative}
+.ring{position:relative;width:210px;height:210px;margin:0 auto 18px}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring .bg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:12}
+.ring .fg{fill:none;stroke:url(#gr);stroke-width:12;stroke-linecap:round;stroke-dasharray:578;stroke-dashoffset:578;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.9,.3,1)}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .mid b{font-family:'Playfair Display';font-size:2.8rem;line-height:1}
+.ring .mid small{color:#cfe0ee;font-size:.95rem;margin-top:6px;display:block}
+.impact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;text-align:center;backdrop-filter:blur(6px);position:relative;min-height:84px;display:grid;place-content:center}
+.impact strong{display:block;color:var(--gold);margin-bottom:4px;transition:.3s}
+.impact span{font-size:.9rem;color:#e3eef8}
+.fx{margin-top:14px;text-align:center;font-size:.78rem;color:#aebfd0;position:relative}
 
-    /* ===== NAV ===== */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      background: rgba(27,58,92,0.97);
-      backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5%; height: 70px;
-      transition: box-shadow 0.3s;
-    }
-    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.25); }
-    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .nav-logo img { height: 44px; width: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--vert); }
-    .nav-logo span { font-family: var(--serif); font-size: 1.15rem; color: #fff; font-weight: 700; letter-spacing: 0.02em; }
-    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
-    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 6px 12px; border-radius: 4px; transition: color 0.2s, background 0.2s; }
-    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
-    .nav-links a.active { color: #7EC8A0; }
-    .btn-don { background: var(--vert) !important; color: #fff !important; padding: 8px 20px !important; border-radius: 6px !important; font-weight: 600 !important; transition: background 0.2s, transform 0.15s !important; }
-    .btn-don:hover { background: #246040 !important; transform: translateY(-1px); }
-    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
-    .burger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
-    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .burger.open span:nth-child(2) { opacity: 0; }
-    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--bleu); padding: 20px 5% 30px; z-index: 999; flex-direction: column; gap: 4px; }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 1rem; font-weight: 500; padding: 12px 16px; border-radius: 6px; transition: background 0.2s; }
-    .mobile-menu a:hover { background: rgba(255,255,255,0.1); color: #fff; }
-    .mobile-menu .btn-don { background: var(--vert) !important; color: #fff !important; text-align: center; margin-top: 8px; font-weight: 600 !important; }
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+.steps::before{content:"";position:absolute;top:44px;left:16%;right:16%;height:3px;background:repeating-linear-gradient(90deg,var(--green) 0 10px,transparent 10px 20px);opacity:.4}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.steps::before{display:none}}
+.step{background:#fff;border-radius:22px;padding:34px 26px;text-align:center;box-shadow:0 12px 36px rgba(15,35,64,.08);border:1px solid var(--line);position:relative;transition:.4s}
+.step:hover{transform:translateY(-10px);box-shadow:0 24px 54px rgba(46,125,79,.2)}
+.num{width:60px;height:60px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,var(--green),#3fae70);color:#fff;font:700 1.6rem 'Playfair Display';display:grid;place-items:center;box-shadow:0 0 0 8px var(--mint);position:relative;z-index:2}
+.step:hover .num{animation:spin .8s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.step h3{font-family:'Inter';font-size:1.1rem;color:var(--navy);margin-bottom:8px}
+.step p{color:var(--muted);font-size:.93rem}
 
-    /* ===== PAGE HERO ===== */
-    .page-hero { margin-top: 70px; position: relative; padding: 100px 5% 110px; overflow: hidden; }
-    .page-hero-bg { position: absolute; inset: 0; background: url('hero.jpeg') center/cover no-repeat; }
-    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(27,58,92,0.93) 0%, rgba(27,58,92,0.80) 60%, rgba(46,125,79,0.70) 100%); }
-    .page-hero-inner { position: relative; z-index: 2; max-width: 700px; }
-    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
-    .breadcrumb a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
-    .breadcrumb a:hover { color: #7EC8A0; }
-    .breadcrumb span { color: rgba(255,255,255,0.35); }
-    .page-hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 20px; }
-    .page-hero h1 em { font-style: normal; color: #7EC8A0; }
-    .page-hero p { font-size: 1.05rem; color: rgba(255,255,255,0.82); line-height: 1.75; max-width: 580px; }
-    .page-hero-diagonal { position: absolute; bottom: -2px; left: 0; right: 0; z-index: 3; line-height: 0; }
-    .page-hero-diagonal svg { width: 100%; }
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;transition:.3s}
+.q:hover{box-shadow:0 10px 26px rgba(15,35,64,.08)}
+.q button{width:100%;text-align:left;background:none;border:0;padding:20px 24px;font:600 1.02rem 'Inter';color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer}
+.q .pl{width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:1.3rem;transition:.4s;flex:none}
+.q.open .pl{transform:rotate(135deg);background:var(--green);color:#fff}
+.q .a{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.q .a p{padding:0 24px 22px;color:var(--muted)}
+.q.open{border-color:var(--green)}
 
-    /* ===== MAIN ===== */
-    main { padding: 60px 5% 40px; max-width: 1200px; margin: 0 auto; }
-    .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vert); margin-bottom: 10px; }
-    .section-title { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; color: var(--bleu); line-height: 1.2; margin-bottom: 16px; }
-    .section-sub { font-size: 1rem; color: var(--gris-l); line-height: 1.75; max-width: 640px; margin-bottom: 40px; }
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--navy),#245a45);color:#fff;border-radius:30px;padding:60px 30px;text-align:center;position:relative;overflow:hidden}
+.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);animation:float 10s infinite}
+.cta::before{width:300px;height:300px;top:-120px;left:-80px}
+.cta::after{width:240px;height:240px;bottom:-100px;right:-60px;animation-delay:-5s}
+.cta h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:12px;position:relative}
+.cta p{color:#d6e5f2;margin-bottom:26px;position:relative}
+.cta .hero-cta{position:relative}
 
-    /* ===== FORMULAIRE ===== */
-    .form-wrapper { background: var(--blanc); border-radius: 12px; padding: 40px; box-shadow: var(--ombre); }
-    
-    .form-step { margin-bottom: 40px; }
-    .form-step h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--bleu); margin-bottom: 20px; }
+/* FOOTER */
+footer{background:var(--deep);color:#b9c8d8;padding:70px 0 0}
+.f-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+@media(max-width:900px){.f-g{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.f-g{grid-template-columns:1fr}}
+footer h4{color:#fff;font-family:'Playfair Display';margin-bottom:16px;font-size:1.1rem}
+footer a{display:block;padding:4px 0;transition:.25s;font-size:.93rem}
+footer a:hover{color:#fff;transform:translateX(5px)}
+.f-brand{display:flex;gap:12px;align-items:center;margin-bottom:14px;color:#fff;font:700 1.25rem 'Playfair Display'}
+.f-brand img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.f-bot{margin-top:50px;border-top:1px solid rgba(255,255,255,.1);padding:22px 0;text-align:center;font-size:.85rem}
+.f-bot a{display:inline;color:var(--gold);font-weight:600}
 
-    /* Montants */
-    .montants-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
-    .montant-btn {
-      padding: 16px 12px;
-      border: 2px solid #e0e0e0;
-      background: var(--blanc);
-      color: var(--gris);
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .montant-btn:hover { border-color: var(--vert); color: var(--vert); }
-    .montant-btn.active { background: var(--vert); color: #fff; border-color: var(--vert); }
+/* REVEAL */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
 
-    .montant-custom-input {
-      padding: 12px 14px;
-      border: 2px solid #e0e0e0;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      width: 100%;
-      transition: border-color 0.2s;
-    }
-    .montant-custom-input:focus { outline: none; border-color: var(--vert); }
-
-    /* Causes */
-    .causes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
-    .cause-btn {
-      padding: 14px 16px;
-      border: 2px solid #e0e0e0;
-      background: var(--blanc);
-      color: var(--gris);
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: left;
-    }
-    .cause-btn:hover { border-color: var(--vert); color: var(--vert); }
-    .cause-btn.active { background: var(--vert); color: #fff; border-color: var(--vert); }
-
-    /* Form fields */
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--gris); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border: 2px solid #e0e0e0; border-radius: 6px; font-family: var(--sans); font-size: 0.95rem; color: var(--gris); transition: border-color 0.2s; }
-    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--vert); }
-    .form-group textarea { min-height: 100px; resize: vertical; }
-
-    /* Preview */
-    .preview-section { background: #f9f9f9; border-left: 4px solid var(--vert); padding: 20px; border-radius: 6px; margin: 24px 0; }
-    .preview-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gris-l); margin-bottom: 10px; }
-    .preview-box { background: var(--blanc); border: 1px solid #e0e0e0; border-radius: 6px; padding: 16px; font-size: 0.85rem; line-height: 1.6; color: var(--gris); font-family: 'Courier New', monospace; white-space: pre-wrap; word-wrap: break-word; max-height: 300px; overflow-y: auto; }
-
-    /* Action buttons */
-    .action-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
-    .btn-action {
-      padding: 14px 18px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-whatsapp { background: #25D366; color: #fff; }
-    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.3); }
-    .btn-email { background: var(--bleu); color: #fff; }
-    .btn-email:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(27,58,92,0.3); }
-
-    .form-state { font-size: 0.85rem; margin-top: 12px; color: #28a745; font-weight: 500; }
-
-    /* ===== TRANSPARENCE ===== */
-    .transparency-section { background: var(--vert-p); border-radius: 12px; padding: 40px; margin: 60px 0; }
-    .transparency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 32px; }
-    .transparency-card { background: var(--blanc); border-radius: 10px; padding: 24px; text-align: center; box-shadow: var(--ombre); }
-    .transparency-card h4 { font-family: var(--serif); font-size: 1.1rem; color: var(--bleu); font-weight: 700; margin-bottom: 12px; }
-    .transparency-card p { font-size: 0.9rem; color: var(--gris-l); line-height: 1.6; }
-
-    /* ===== FAQ ===== */
-    .faq-section { background: var(--blanc); border-radius: 12px; padding: 40px; margin-bottom: 60px; }
-    .faq-section h2 { font-family: var(--serif); font-size: 1.8rem; color: var(--bleu); font-weight: 700; margin-bottom: 32px; }
-    .faq-item { border-bottom: 1px solid #e0e0e0; padding: 20px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-question { font-weight: 700; color: var(--bleu); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; user-select: none; transition: color 0.2s; }
-    .faq-question:hover { color: var(--vert); }
-    .faq-toggle { font-size: 1.2rem; transition: transform 0.3s; }
-    .faq-item.active .faq-toggle { transform: rotate(180deg); }
-    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--gris-l); font-size: 0.95rem; line-height: 1.7; margin-top: 12px; }
-    .faq-item.active .faq-answer { max-height: 500px; overflow: visible; }
-
-    /* ===== REVEAL ===== */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ===== FOOTER ===== */
-    footer { background: #0F2340; color: rgba(255,255,255,0.75); padding: 60px 5% 30px; }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .footer-brand img { height: 52px; width: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--vert); margin-bottom: 14px; }
-    .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 240px; margin-bottom: 16px; }
-    .footer-contact-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; margin-bottom: 8px; }
-    .footer-contact-item span:first-child { color: var(--vert); flex-shrink: 0; }
-    footer h4 { font-family: var(--serif); font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 18px; }
-    footer ul { list-style: none; }
-    footer ul li { margin-bottom: 10px; }
-    footer ul a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
-    footer ul a:hover { color: #7EC8A0; }
-    .footer-social { display: flex; gap: 10px; margin-top: 16px; }
-    .footer-social a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; font-weight: 700; transition: border-color 0.2s, color 0.2s, background 0.2s; }
-    .footer-social a:hover { border-color: var(--vert); color: #7EC8A0; background: rgba(46,125,79,0.15); }
-    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; font-size: 0.78rem; color: rgba(255,255,255,0.4); flex-wrap: wrap; gap: 8px; }
-    .footer-bottom a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
-    .footer-bottom a:hover { color: #7EC8A0; }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 1024px) {
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      nav { padding: 0 4%; }
-      .nav-links { display: none; }
-      .burger { display: flex; }
-      main { padding: 40px 4% 30px; }
-      .page-hero { padding: 80px 5% 90px; }
-      .page-hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
-      .form-wrapper { padding: 24px; }
-      .montants-grid { grid-template-columns: repeat(3, 1fr); }
-      .causes-grid { grid-template-columns: 1fr; }
-      .action-buttons { grid-template-columns: 1fr; }
-      .transparency-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-    }
-    @media (max-width: 480px) {
-      .montants-grid { grid-template-columns: repeat(2, 1fr); }
-      .transparency-grid { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; text-align: center; }
-    }
-  </style>
+/* TOAST + CONFETTI */
+#cf{position:fixed;inset:0;pointer-events:none;z-index:999}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-  <!-- ===== NAV ===== -->
-  <nav id="navbar">
-    <a href="index.html" class="nav-logo">
-      <img src="logo.jpeg" alt="ONG Sabouyô" />
-      <span>Sabouyô</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="apropos.html">À propos</a></li>
-      <li><a href="statuts.html">Statuts</a></li>
-      <li><a href="equipe.html">Équipe</a></li>
-      <li><a href="actualites.html">Actualités</a></li>
-      <li><a href="galerie.html">Galerie</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="don.html" class="btn-don">Faire un don</a></li>
-    </ul>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">Accueil</a>
-    <a href="apropos.html">À propos</a>
-    <a href="statuts.html">Statuts</a>
-    <a href="equipe.html">Équipe</a>
-    <a href="actualites.html">Actualités</a>
-    <a href="galerie.html">Galerie</a>
-    <a href="contact.html">Contact</a>
-    <a href="don.html" class="btn-don">Faire un don</a>
+<nav id="nav">
+ <div class="wrap nav-in">
+  <a href="index.html" class="brand"><img src="logo.jpeg" alt="Logo ONG Sabouyô" width="42" height="42">Sabouyô</a>
+  <button class="burger" id="bg" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="links" id="lk">
+   <a href="index.html">Accueil</a>
+   <a href="apropos.html">À propos</a>
+   <a href="statuts.html">Statuts</a>
+   <a href="equipe.html">Équipe</a>
+   <a href="actualites.html">Actualités</a>
+   <a href="galerie.html">Galerie</a>
+   <a href="don.html" class="on">Faire un don</a>
+   <a href="contact.html">Contact</a>
   </div>
+ </div>
+</nav>
 
-  <!-- ===== PAGE HERO ===== -->
-  <div class="page-hero">
-    <div class="page-hero-bg" role="img" aria-label="Soutenez l'ONG Sabouyô"></div>
-    <div class="page-hero-overlay"></div>
-    <div class="page-hero-inner">
-      <nav class="breadcrumb" aria-label="Fil d'Ariane">
-        <a href="index.html">Accueil</a>
-        <span>›</span>
-        <span>Faire un don</span>
-      </nav>
-      <h1>Faire un <em>don</em></h1>
-      <p>Choisissez un montant et une cause. Le message officiel est généré automatiquement : vous pouvez l'envoyer via WhatsApp (recommandé) ou par email.</p>
-    </div>
-    <div class="page-hero-diagonal" aria-hidden="true">
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,60 L1440,0 L1440,60 Z" fill="#ffffff"/>
-      </svg>
-    </div>
+<header class="page-hero">
+ <canvas id="pc"></canvas>
+ <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+ <div class="wrap">
+  <span class="badge"><span class="heart">❤</span> Soutenir Sabouyô</span>
+  <h1 id="hT">Votre générosité fait <span class="shine">naître le changement</span></h1>
+  <p id="hP">Chaque don, grand ou petit, nous aide à agir pour la paix, l'égalité et le développement durable à Djougou et au-delà.</p>
+  <div class="hero-cta">
+   <a href="#donner" class="btn btn-g">Je fais un don →</a>
+   <a href="#comment" class="btn btn-w">Comment ça marche</a>
   </div>
+ </div>
+ <svg class="diag" viewBox="0 0 1440 90" preserveAspectRatio="none"><polygon points="0,90 1440,0 1440,90" fill="#f6f9fb"/></svg>
+</header>
 
-  <!-- ===== MAIN ===== -->
-  <main>
-    
-    <!-- FORMULAIRE -->
-    <p class="section-label">Don sécurisé • Message officiel • Confirmation</p>
-    <h1 class="section-title">Soutenir l'ONG Sabouyô</h1>
-    <p class="section-sub">Votre contribution renforce notre capacité à agir pour la paix, l'égalité et le développement durable dans le département de la Donga et au-delà.</p>
+<div class="trust">
+ <div class="wrap trust-g">
+  <div class="tcard rv"><div class="ic">🤝</div><h3>Contact direct</h3><p>Vous échangez avec l'ONG, sans intermédiaire</p></div>
+  <div class="tcard rv d1"><div class="ic">🔒</div><h3>Zéro paiement en ligne</h3><p>Aucune donnée bancaire demandée</p></div>
+  <div class="tcard rv d2"><div class="ic">📜</div><h3>Transparence</h3><p>Nos statuts sont publics sur le site</p></div>
+  <div class="tcard rv d3"><div class="ic">📍</div><h3>Ancrée à Djougou</h3><p>Une ONG locale, proche du terrain</p></div>
+ </div>
+</div>
 
-    <div class="form-wrapper reveal">
-      
-      <!-- ÉTAPE 1: MONTANT -->
-      <div class="form-step">
-        <h3>1) Montant (XOF)</h3>
-        <div class="montants-grid">
-          <button class="montant-btn" data-montant="25000">25 000 XOF</button>
-          <button class="montant-btn" data-montant="50000">50 000 XOF</button>
-          <button class="montant-btn" data-montant="100000">100 000 XOF</button>
-          <button class="montant-btn" data-montant="250000">250 000 XOF</button>
-          <button class="montant-btn" data-montant="500000">500 000 XOF</button>
-        </div>
-        <div class="form-group">
-          <label>Autre montant (XOF)</label>
-          <input type="number" id="montant-custom" placeholder="Entrez un montant..." />
-        </div>
-      </div>
-
-      <!-- ÉTAPE 2: CAUSE -->
-      <div class="form-step">
-        <h3>2) Cause à financer</h3>
-        <div class="causes-grid">
-          <button class="cause-btn" data-cause="Don général" data-desc="Priorités terrain">🎯 Don général</button>
-          <button class="cause-btn" data-cause="Paix & Cohésion" data-desc="Actions de paix et dialogue">☮️ Paix & Cohésion</button>
-          <button class="cause-btn" data-cause="Femmes & Égalité" data-desc="Autonomisation des femmes">♀️ Femmes & Égalité</button>
-          <button class="cause-btn" data-cause="Environnement" data-desc="Entrepreneuriat vert">🌿 Environnement</button>
-        </div>
-      </div>
-
-      <!-- ÉTAPE 3: INFOS -->
-      <div class="form-step">
-        <h3>3) Informations (optionnel)</h3>
-        <div class="form-group">
-          <label>Nom & Prénom</label>
-          <input type="text" id="donor-name" placeholder="Votre nom complet" />
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="donor-email" placeholder="Votre email (optionnel)" />
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea id="donor-message" placeholder="Message optionnel..."></textarea>
-        </div>
-      </div>
-
-      <!-- APERÇU -->
-      <div class="preview-section">
-        <div class="preview-label">📋 Aperçu du message</div>
-        <div class="preview-box" id="previewBox">Préparation du message...</div>
-      </div>
-
-      <!-- ACTIONS -->
-      <div class="action-buttons">
-        <button class="btn-action btn-whatsapp" id="btnWhatsApp">💬 Envoyer sur WhatsApp</button>
-        <button class="btn-action btn-email" id="btnEmail">📧 Envoyer par email</button>
-      </div>
-
-      <div class="form-state" id="formState"></div>
+<section id="donner">
+ <div class="wrap">
+  <div class="sec-h rv"><span class="eyebrow">Je donne</span><h2>Choisissez votre geste</h2><p>Sélectionnez un montant, puis contactez-nous : nous vous indiquons les modalités de paiement.</p><div class="bar"></div></div>
+  <div class="don-grid">
+   <div class="panel rv">
+    <h3>Montant du don</h3>
+    <p>Montants en euros, avec équivalent en FCFA.</p>
+    <div class="amts" id="amts"></div>
+    <div class="free">
+     <label for="free">Autre montant</label>
+     <input type="number" id="free" min="1" step="1" placeholder="0" inputmode="numeric">
+     <span>€</span>
     </div>
-
-    <!-- TRANSPARENCE & REDEVABILITÉ -->
-    <section class="transparency-section reveal">
-      <h2 class="section-title" style="color: var(--bleu); margin-bottom: 32px;">Transparence & redevabilité</h2>
-      <div class="transparency-grid">
-        <div class="transparency-card">
-          <h4>Traçabilité</h4>
-          <p>Chaque don est pris en compte avec le contexte (cause + montant) pour un suivi transparent.</p>
-        </div>
-        <div class="transparency-card">
-          <h4>Priorité terrain</h4>
-          <p>Les actions sont orientées vers les besoins réels des communautés : paix, égalité, environnement.</p>
-        </div>
-        <div class="transparency-card">
-          <h4>Impact</h4>
-          <p>Les dons soutiennent des actions concrètes : sensibilisations, appuis et interventions directes.</p>
-        </div>
-        <div class="transparency-card">
-          <h4>Dialogue</h4>
-          <p>Vous pouvez demander des précisions : le responsable des dons confirme la procédure et l'affectation.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq-section reveal">
-      <h2 class="section-title">FAQ - Questions fréquentes</h2>
-      
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>Comment se déroule le don via WhatsApp ?</span>
-          <span class="faq-toggle">▼</span>
-        </div>
-        <div class="faq-answer">Vous choisissez un montant et une cause, puis vous envoyez le message généré via WhatsApp. Le responsable des dons vous confirme le moyen de paiement et la procédure.</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>Puis-je faire un don sans indiquer mon nom ?</span>
-          <span class="faq-toggle">▼</span>
-        </div>
-        <div class="faq-answer">Oui. Les champs "Nom", "Email" et "Message" sont optionnels. Le suivi se fait grâce au contexte "cause + montant".</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>Puis-je envoyer le don par email au lieu de WhatsApp ?</span>
-          <span class="faq-toggle">▼</span>
-        </div>
-        <div class="faq-answer">Oui. Vous pouvez cliquer sur "Envoyer par email". WhatsApp reste recommandé pour un suivi plus rapide.</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>Comment Sabouyô confirme-t-elle la réception et l'affectation ?</span>
-          <span class="faq-toggle">▼</span>
-        </div>
-        <div class="faq-answer">Après l'envoi de votre message, le responsable des dons vous confirme la procédure et le moyen de paiement, puis vous répond sur l'affectation (cause choisie) et les modalités de suivi.</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>Quels sont les moyens de paiement acceptés ?</span>
-          <span class="faq-toggle">▼</span>
-        </div>
-        <div class="faq-answer">Le responsable des dons vous précisera les moyens de paiement disponibles lors de la confirmation : virement, mobile money, cash, ou autre selon vos préférences.</div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <img loading="lazy" src="logo.jpeg" alt="ONG Sabouyô" />
-        <p>Promouvoir la paix, l'égalité et le développement durable dans les départements au Bénin.</p>
-        <div class="footer-contact-item"><span>📍</span><span>Quartier Baparape, Arrondissement III, Djougou, Donga</span></div>
-        <div class="footer-contact-item"><span>📞</span><span>97 91 77 77 &nbsp;/&nbsp; 96 75 57 05</span></div>
-        <div class="footer-contact-item"><span>✉️</span><span>ongsabouyo@yahoo.com</span></div>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/people/Sabouy%C3%B4-Ong/61555397842797/" target="_blank" rel="noopener noreferrer" aria-label="Page Facebook ONG Sabouyô">f</a>
-        </div>
-      </div>
-      <div>
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="apropos.html">À propos</a></li>
-          <li><a href="statuts.html">Statuts légaux</a></li>
-          <li><a href="equipe.html">Notre équipe</a></li>
-          <li><a href="actualites.html">Actualités</a></li>
-          <li><a href="galerie.html">Galerie</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Documents officiels</h4>
-        <ul>
-          <li><a href="Statut de l'ONG SABOUYÔ.pdf" target="_blank" rel="noopener">Statuts de l'ONG</a></li>
-          <li><a href="ONG SABOUYO REGLEMENT INTERIEUR.pdf" target="_blank" rel="noopener">Règlement intérieur</a></li>
-        </ul>
-        <br/>
-        <h4>Nos axes</h4>
-        <ul>
-          <li><a href="apropos.html#mission">Paix &amp; Cohésion</a></li>
-          <li><a href="apropos.html#mission">Femmes &amp; Égalité</a></li>
-          <li><a href="apropos.html#mission">Environnement</a></li>
-          <li><a href="apropos.html#mission">Protection des vulnérables</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Agir</h4>
-        <ul>
-          <li><a href="don.html">Faire un don</a></li>
-          <li><a href="contact.html">Nous contacter</a></li>
-          <li><a href="contact.html">Devenir partenaire</a></li>
-          <li><a href="contact.html">Adhérer à l'ONG</a></li>
-        </ul>
-      </div>
+    <div class="field">
+     <label for="nm">Votre nom (optionnel)</label>
+     <input type="text" id="nm" placeholder="Ex : Aïcha Mohamed" autocomplete="name">
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 ONG Sabouyô - sabouyo.org. Tous droits réservés.</span>
-      <span>Site réalisé par <a href="https://wa.me/2290191175358?text=Bonjour%20DineTech%2C%20j%27ai%20visit%C3%A9%20le%20site%20de%20l%27ONG%20Sabouy%C3%B4%20et%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20cr%C3%A9ation%20d%27un%20site%20web%20pour%20mon%20organisation.%20Pouvez-vous%20me%20contacter%20%3F" target="_blank" rel="noopener noreferrer">DineTech</a> · Djougou, Bénin</span>
+    <div class="chan">
+     <button class="btn btn-wa" id="bWa">💬 Par WhatsApp</button>
+     <button class="btn btn-mail" id="bMa">✉️ Par e-mail</button>
     </div>
-  </footer>
+    <div class="err" id="err"></div>
+    <p class="note">Aucun paiement n'est effectué sur ce site. Un message pré-rempli s'ouvre, vous n'avez qu'à l'envoyer.</p>
+   </div>
 
-  <script>
-    /* ===== STATE ===== */
-    let selectedMontant = null;
-    let selectedCause = 'Don général';
-    const SABOUYO_WA = '22997917777';
-    const SABOUYO_EMAIL = 'ongsabouyo@yahoo.com';
+   <aside class="preview rv d2">
+    <h3>Aperçu de votre don</h3>
+    <div class="ring">
+     <svg viewBox="0 0 200 200"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8b44a"/><stop offset="1" stop-color="#5fd394"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="92"/><circle class="fg" id="fg" cx="100" cy="100" r="92"/></svg>
+     <div class="mid"><b id="pE">0 €</b><small id="pF">0 FCFA</small></div>
+    </div>
+    <div class="impact"><strong id="iT">Choisissez un montant</strong><span id="iD">Votre geste prendra tout son sens ici.</span></div>
+    <div class="fx" id="fx"></div>
+   </aside>
+  </div>
+ </div>
+</section>
 
-    /* ===== MONTANTS ===== */
-    document.querySelectorAll('.montant-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.montant-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedMontant = btn.dataset.montant;
-        document.getElementById('montant-custom').value = '';
-        updatePreview();
-      });
-    });
+<section id="comment" style="background:#fff">
+ <div class="wrap">
+  <div class="sec-h rv"><span class="eyebrow">Simple et sûr</span><h2>Donner en 3 étapes</h2><div class="bar"></div></div>
+  <div class="steps">
+   <div class="step rv"><div class="num">1</div><h3>Choisissez un montant</h3><p>Sélectionnez une carte ou saisissez votre propre montant en euros.</p></div>
+   <div class="step rv d1"><div class="num">2</div><h3>Contactez l'ONG</h3><p>Un message pré-rempli part par WhatsApp ou e-mail vers Sabouyô.</p></div>
+   <div class="step rv d2"><div class="num">3</div><h3>Recevez les modalités</h3><p>Nous vous indiquons comment effectuer votre don en toute simplicité.</p></div>
+  </div>
+ </div>
+</section>
 
-    document.getElementById('montant-custom').addEventListener('input', (e) => {
-      document.querySelectorAll('.montant-btn').forEach(b => b.classList.remove('active'));
-      if (e.target.value) selectedMontant = e.target.value;
-      updatePreview();
-    });
+<section>
+ <div class="wrap">
+  <div class="sec-h rv"><span class="eyebrow">Questions fréquentes</span><h2>Vous vous demandez...</h2><div class="bar"></div></div>
+  <div class="faq" id="faq">
+   <div class="q rv"><button><span>Puis-je payer directement sur le site ?</span><i class="pl">+</i></button><div class="a"><p>Non. Pour votre sécurité, aucun paiement en ligne n'est proposé. Vous nous contactez, puis nous vous communiquons les modalités de paiement.</p></div></div>
+   <div class="q rv d1"><button><span>Pourquoi les montants sont en euros ?</span><i class="pl">+</i></button><div class="a"><p>Pour faciliter les dons depuis l'étranger. L'équivalent en FCFA est affiché sous chaque montant, sur la base du taux fixe 1 € = 655,957 FCFA.</p></div></div>
+   <div class="q rv d2"><button><span>Puis-je donner un autre montant ?</span><i class="pl">+</i></button><div class="a"><p>Bien sûr. Utilisez le champ « Autre montant » : tout geste est le bienvenu.</p></div></div>
+   <div class="q rv d3"><button><span>Comment vous joindre rapidement ?</span><i class="pl">+</i></button><div class="a"><p>Par WhatsApp ou par e-mail depuis cette page, ou par téléphone au <span id="tel1">97 91 77 77</span> ou <span id="tel2">96 75 57 05</span>.</p></div></div>
+  </div>
+ </div>
+</section>
 
-    /* ===== CAUSES ===== */
-    document.querySelectorAll('.cause-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cause-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedCause = btn.dataset.cause;
-        updatePreview();
-      });
-    });
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="cta rv">
+   <h2>Ensemble, bâtissons un avenir plus juste</h2>
+   <p>Une question avant de donner ? Notre équipe vous répond avec plaisir.</p>
+   <div class="hero-cta"><a href="#donner" class="btn btn-g">Faire un don</a><a href="contact.html" class="btn btn-w">Nous contacter</a></div>
+  </div>
+ </div>
+</section>
 
-    /* ===== PREVIEW ===== */
-    function buildMessage() {
-      const name = document.getElementById('donor-name').value || 'Non renseigné';
-      const email = document.getElementById('donor-email').value || '';
-      const msg = document.getElementById('donor-message').value || '';
-      const montant = selectedMontant || '-';
+<footer>
+ <div class="wrap">
+  <div class="f-g">
+   <div>
+    <div class="f-brand"><img src="logo.jpeg" alt="Logo Sabouyô" loading="lazy" width="46" height="46">ONG Sabouyô</div>
+    <p style="max-width:340px;font-size:.93rem">Paix, égalité et développement durable. Quartier Baparape, Arrondissement III, Djougou, Bénin.</p>
+   </div>
+   <div><h4>Navigation</h4><a href="index.html">Accueil</a><a href="apropos.html">À propos</a><a href="statuts.html">Statuts</a><a href="equipe.html">Équipe</a></div>
+   <div><h4>Découvrir</h4><a href="actualites.html">Actualités</a><a href="galerie.html">Galerie</a><a href="don.html">Faire un don</a><a href="contact.html">Contact</a></div>
+   <div><h4>Contact</h4><a href="mailto:ongsabouyo@yahoo.com">ongsabouyo@yahoo.com</a><a href="tel:+2290197917777">97 91 77 77</a><a href="tel:+2290196755705">96 75 57 05</a></div>
+  </div>
+  <div class="f-bot">© 2026 ONG Sabouyô. Tous droits réservés. Site conçu par <a href="https://wa.me/2290191175358" target="_blank" rel="noopener">DineTech</a></div>
+ </div>
+</footer>
+<canvas id="cf"></canvas>
 
-      const parts = [];
-      parts.push('Bonjour,');
-      parts.push('Je souhaite faire un don à l\'ONG Sabouyô (Paix, Environnement, Développement Durable).');
-      parts.push('');
-      parts.push('- INFORMATIONS -');
-      parts.push('Nom & Prénom : ' + name);
-      parts.push('Cause / Affectation : ' + selectedCause);
-      parts.push('Montant : ' + montant + ' XOF');
-      if (email) parts.push('Email : ' + email);
-      parts.push('');
-      if (msg) parts.push('- MESSAGE -\n' + msg + '\n');
-      parts.push('Merci de me confirmer le moyen de paiement et la procédure.');
-      return parts.join('\n');
-    }
+<script>
+/* ===== CONFIG ===== */
+// Colle ici le lien CSV publié de l'onglet "reglages" (colonnes : cle, valeur). Vide = valeurs par défaut.
+const REGLAGES_URL = "";
+const CFG = {
+  taux: 655.957,
+  montants: [5,10,25,50,100,200],
+  email: "ongsabouyo@yahoo.com",
+  whatsapp: "2290197917777",
+  titre: "",
+  intro: "",
+  tel1: "", tel2: ""
+};
+const TIERS = [
+  {min:1,  t:"Un geste qui compte",            d:"Chaque contribution nous rapproche de nos objectifs."},
+  {min:25, t:"Vous soutenez nos activités",    d:"Votre don aide à faire vivre nos actions sur le terrain."},
+  {min:50, t:"Vous renforcez nos actions",     d:"Un soutien solide pour nos projets de développement."},
+  {min:100,t:"Vous devenez un pilier",         d:"Merci de porter nos projets aussi loin avec nous."}
+];
 
-    function updatePreview() {
-      document.getElementById('previewBox').textContent = buildMessage();
-    }
+/* ===== UTILS ===== */
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const fcfa=e=>e*CFG.taux;
+let cur=0, shown=0;
 
-    ['input', 'change'].forEach(ev => {
-      document.getElementById('donor-name').addEventListener(ev, updatePreview);
-      document.getElementById('donor-email').addEventListener(ev, updatePreview);
-      document.getElementById('donor-message').addEventListener(ev, updatePreview);
-    });
+/* ===== SHEET REGLAGES ===== */
+function parseCSV(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=""}else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=""}else if(ch!='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+async function loadCfg(){
+  if(!REGLAGES_URL)return;
+  try{
+    const res=await fetch(REGLAGES_URL,{cache:"no-store"});const rows=parseCSV(await res.text());
+    const m={};rows.slice(1).forEach(r=>{if(r[0])m[r[0].trim().toLowerCase()]=(r[1]||"").trim()});
+    if(m.don_titre)CFG.titre=m.don_titre; if(m.don_intro)CFG.intro=m.don_intro;
+    if(m.taux_eur_fcfa&&+m.taux_eur_fcfa>0)CFG.taux=+m.taux_eur_fcfa;
+    if(m.montants){const a=m.montants.split(/[;,]/).map(x=>+x.trim()).filter(x=>x>0);if(a.length)CFG.montants=a}
+    if(m.email)CFG.email=m.email; if(m.whatsapp)CFG.whatsapp=m.whatsapp.replace(/\D/g,"");
+    if(m.tel1)CFG.tel1=m.tel1; if(m.tel2)CFG.tel2=m.tel2;
+  }catch(e){}
+}
 
-    updatePreview();
+/* ===== RENDER ===== */
+function render(){
+  if(CFG.titre)$("#hT").textContent=CFG.titre;
+  if(CFG.intro)$("#hP").textContent=CFG.intro;
+  if(CFG.tel1)$("#tel1").textContent=CFG.tel1; if(CFG.tel2)$("#tel2").textContent=CFG.tel2;
+  $("#fx").textContent="Taux utilisé : 1 € = "+CFG.taux.toString().replace(".",",")+" FCFA";
+  const box=$("#amts");box.innerHTML="";
+  CFG.montants.forEach(m=>{
+    const b=document.createElement("button");b.type="button";b.className="amt";b.dataset.v=m;
+    b.innerHTML="<b>"+m+" €</b><small>≈ "+fmt(fcfa(m))+" FCFA</small>";
+    b.addEventListener("click",e=>{select(m,b);burst(e.clientX,e.clientY,26)});
+    tilt(b);box.appendChild(b);
+  });
+}
+function select(v,btn){
+  cur=v;document.querySelectorAll(".amt").forEach(x=>x.classList.remove("sel"));
+  if(btn){btn.classList.add("sel");btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop");$("#free").value=""}
+  update();$("#err").textContent="";
+}
+function update(){
+  const to=cur,from=shown,t0=performance.now(),dur=800;
+  (function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3),v=from+(to-from)*e;
+    $("#pE").textContent=fmt(v)+" €";$("#pF").textContent=fmt(fcfa(v))+" FCFA";
+    if(p<1)requestAnimationFrame(step);else shown=to})(t0);
+  $("#fg").style.strokeDashoffset=578-578*Math.min(1,cur/100);
+  let tier=null;TIERS.forEach(x=>{if(cur>=x.min)tier=x});
+  $("#iT").textContent=tier?tier.t:"Choisissez un montant";
+  $("#iD").textContent=tier?tier.d:"Votre geste prendra tout son sens ici.";
+}
+$("#free").addEventListener("input",e=>{
+  const v=parseFloat(e.target.value);
+  document.querySelectorAll(".amt").forEach(x=>x.classList.remove("sel"));
+  cur=v>0?v:0;update();
+});
 
-    /* ===== SEND ACTIONS ===== */
-    document.getElementById('btnWhatsApp').addEventListener('click', () => {
-      const msg = buildMessage();
-      window.open(`https://wa.me/${SABOUYO_WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-      document.getElementById('formState').textContent = '✅ WhatsApp s\'ouvre avec votre don.';
-      setTimeout(() => { document.getElementById('formState').textContent = ''; }, 2200);
-    });
+/* ===== ENVOI ===== */
+function msg(){
+  const n=$("#nm").value.trim();
+  return "Bonjour ONG Sabouyô,"+(n?" je m'appelle "+n+" et":"")+" je souhaite faire un don de "+fmt(cur)+" € (environ "+fmt(fcfa(cur))+" FCFA). Pouvez-vous m'indiquer les modalités de paiement ? Merci.";
+}
+function ok(){if(!(cur>0)){$("#err").textContent="Choisissez ou saisissez un montant d'abord.";return false}return true}
+$("#bWa").addEventListener("click",e=>{if(!ok())return;burst(e.clientX,e.clientY,70);setTimeout(()=>window.open("https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(msg()),"_blank","noopener"),500)});
+$("#bMa").addEventListener("click",e=>{if(!ok())return;burst(e.clientX,e.clientY,70);setTimeout(()=>{location.href="mailto:"+CFG.email+"?subject="+encodeURIComponent("Don à l'ONG Sabouyô")+"&body="+encodeURIComponent(msg())},500)});
 
-    document.getElementById('btnEmail').addEventListener('click', () => {
-      const name = document.getElementById('donor-name').value;
-      const msg = buildMessage();
-      const subject = (name ? (name + ' - ') : '') + 'Don à l\'ONG Sabouyô';
-      const mailto = `mailto:${SABOUYO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-      window.location.href = mailto;
-      document.getElementById('formState').textContent = '✅ Email préparé (ouverture de votre client mail).';
-      setTimeout(() => { document.getElementById('formState').textContent = ''; }, 2200);
-    });
+/* ===== TILT 3D ===== */
+function tilt(el){
+  el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="rotateY("+x*14+"deg) rotateX("+-y*14+"deg) translateY(-4px)"});
+  el.addEventListener("mouseleave",()=>el.style.transform="");
+}
 
-    /* ===== FAQ TOGGLE ===== */
-    document.querySelectorAll('.faq-question').forEach(q => {
-      q.addEventListener('click', () => {
-        q.parentElement.classList.toggle('active');
-      });
-    });
+/* ===== RIPPLE ===== */
+document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement("span");d.className="rp";d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";b.appendChild(d);setTimeout(()=>d.remove(),700)});
 
-    /* ===== NAV SCROLL ===== */
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
+/* ===== CONFETTI ===== */
+const cf=$("#cf"),cx=cf.getContext("2d");let parts=[],run=false;
+function sz(){cf.width=innerWidth;cf.height=innerHeight}sz();addEventListener("resize",sz);
+function burst(x,y,n){
+  const col=["#2E7D4F","#e8b44a","#5fd394","#1B3A5C","#ff6b81","#fff"];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=3+Math.random()*7;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,g:.22,r:3+Math.random()*4,c:col[i%col.length],l:1,rot:Math.random()*6,vr:(Math.random()-.5)*.4})}
+  if(!run){run=true;loop()}
+}
+function loop(){
+  cx.clearRect(0,0,cf.width,cf.height);
+  parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.l-=.012;p.rot+=p.vr;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});
+  if(parts.length)requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,cf.width,cf.height)}
+}
 
-    /* ===== BURGER MENU ===== */
-    const burger = document.getElementById('burger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    burger.addEventListener('click', () => {
-      const isOpen = burger.classList.toggle('open');
-      mobileMenu.classList.toggle('open', isOpen);
-      burger.setAttribute('aria-expanded', isOpen);
-    });
+/* ===== PARTICULES HERO ===== */
+(function(){
+  const c=$("#pc"),x=c.getContext("2d");let w,h,P=[];
+  function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;P=Array.from({length:Math.min(70,Math.floor(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.5,vx:(Math.random()-.5)*.4,vy:-.2-Math.random()*.5,a:.2+Math.random()*.5}))}
+  rs();addEventListener("resize",rs);
+  let mx=-999,my=-999;c.parentElement.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  (function draw(){
+    x.clearRect(0,0,w,h);
+    P.forEach(p=>{const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110){p.x+=dx/d*2;p.y+=dy/d*2}
+      p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=h+10;p.x=Math.random()*w}if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle="rgba(255,255,255,"+p.a+")";x.fill()});
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<95){x.strokeStyle="rgba(255,255,255,"+(.14*(1-d/95))+")";x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+    requestAnimationFrame(draw)})();
+})();
 
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        burger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        burger.setAttribute('aria-expanded', false);
-      });
-    });
+/* ===== FAQ ===== */
+document.querySelectorAll(".q button").forEach(b=>b.addEventListener("click",()=>{
+  const q=b.parentElement,a=q.querySelector(".a"),open=q.classList.contains("open");
+  document.querySelectorAll(".q.open").forEach(o=>{o.classList.remove("open");o.querySelector(".a").style.maxHeight=0});
+  if(!open){q.classList.add("open");a.style.maxHeight=a.scrollHeight+"px"}
+}));
 
-    /* ===== REVEAL SCROLL ===== */
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
-  </script>
+/* ===== NAV + REVEAL ===== */
+addEventListener("scroll",()=>$("#nav").classList.toggle("sc",scrollY>20),{passive:true});
+$("#bg").addEventListener("click",()=>$("#lk").classList.toggle("open"));
+document.querySelectorAll("#lk a").forEach(a=>a.addEventListener("click",()=>$("#lk").classList.remove("open")));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
+/* ===== INIT ===== */
+render();loadCfg().then(render);
+</script>
 </body>
 </html>
