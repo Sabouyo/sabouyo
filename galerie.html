@@ -234,6 +234,29 @@
     .lb-actions .btn-line { color: #fff; border-color: rgba(255,255,255,.5); }
     .lb-actions .btn-line:hover { background: #fff; color: var(--bleu); }
     @media (max-width: 700px) { .lb-stage { padding: 0 8px; } .lb-nav { background: rgba(8,18,32,.55); } .lb-prev { left: 6px; } .lb-next { right: 6px; } .lb-thumbs button { width: 56px; height: 42px; } .mosaic { grid-auto-rows: 230px; } }
+    /* ===== ANIMATIONS GALERIE ===== */
+    .al img { opacity: 0; filter: blur(10px); transition: transform 1s ease, opacity .9s ease, filter .9s ease; }
+    .al img.ld { opacity: 1; filter: none; }
+    .al.reveal { transition: opacity .8s ease calc(var(--i, 0) * 90ms), transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 90ms), box-shadow .4s; }
+    .al.reveal.visible { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, opacity .4s; }
+    .al::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .35s;
+      background: radial-gradient(300px circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.22), transparent 60%); }
+    .al:hover::before, .al:focus-visible::before { opacity: 1; }
+    .al-count, .al-info { z-index: 2; }
+    .al-count { transition: transform .35s cubic-bezier(.2,.7,.2,1), background .25s; }
+    .al:hover .al-count { transform: scale(1.1) rotate(-3deg); background: #fff; }
+    .al-cat { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    .al:hover .al-cat { transform: translateY(-3px); }
+    .pill.active { animation: pillPop .45s cubic-bezier(.2,.7,.2,1); }
+    @keyframes pillPop { 0% { transform: scale(.9); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    .lb.open .lb-top { animation: lbDown .55s cubic-bezier(.2,.7,.2,1) both; }
+    .lb.open .lb-thumbs button { animation: lbPop .5s cubic-bezier(.2,.7,.2,1) both; }
+    .lb.open .lb-thumbs button:nth-child(2) { animation-delay: .05s; } .lb.open .lb-thumbs button:nth-child(3) { animation-delay: .1s; }
+    .lb.open .lb-thumbs button:nth-child(4) { animation-delay: .15s; } .lb.open .lb-thumbs button:nth-child(n+5) { animation-delay: .2s; }
+    @keyframes lbDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+    @keyframes lbPop { from { opacity: 0; transform: translateY(14px) scale(.85); } to { opacity: .45; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .al img { opacity: 1; filter: none; } }
+
     /* ===== FOOTER ===== */
     footer { background: #0F2340; color: rgba(255,255,255,0.75); padding: 60px 5% 30px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
@@ -257,6 +280,7 @@
     @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
     @media (max-width: 480px) { .footer-bottom { flex-direction: column; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="animations.css" />
 </head>
 <body>
 
@@ -297,7 +321,7 @@
     <div class="page-hero-bg" role="img" aria-label="Galerie"></div>
     <div class="page-hero-overlay"></div>
     <div class="page-hero-inner">
-      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><span>Galerie</span></nav>
+      <div class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><span>Galerie</span></div>
       <h1>Notre <em>galerie</em></h1>
       <p>Revivez en images nos actions sur le terrain : un album par action, à parcourir, partager et savourer.</p>
     </div>
@@ -379,6 +403,7 @@
     </div>
   </footer>
 
+  <script src="animations.js"></script>
   <script>
 (function(){
 
@@ -436,7 +461,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show')
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);}
   catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(_){}x.remove();}
-  toast('Lien copié');
+  toast('Lien copié');if(window.SAB) SAB.burst(innerWidth/2,innerHeight-70,28);
 }
 function shareHTML(){
   return '<a class="sh sh-wa" data-sh="wa" href="#" target="_blank" rel="noopener noreferrer">'+IC.wa+'WhatsApp</a>'+
@@ -450,7 +475,21 @@ function wireShare(root,url,text){
   if(cp) cp.onclick=()=>copyText(url);
 }
 const io=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
-function reveal(root){(root||document).querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));}
+function tiltCards(root){
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  (root||document).querySelectorAll('.al').forEach(c=>{
+    if(c.dataset.t) return; c.dataset.t='1';
+    c.addEventListener('pointermove',e=>{
+      if(!c.classList.contains('visible')) return;
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transition='transform .12s ease-out, box-shadow .4s';
+      c.style.transform='perspective(1000px) translateY(-6px) rotateX('+((.5-y)*8).toFixed(2)+'deg) rotateY('+((x-.5)*8).toFixed(2)+'deg)';
+      c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+    });
+    c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.transition='';});
+  });
+}
+function reveal(root){(root||document).querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));tiltCards(root);}
 const navbar=$('navbar');
 window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>40),{passive:true});
 const burger=$('burger'),mobileMenu=$('mobileMenu');
@@ -476,7 +515,7 @@ function build(rows){
 }
 function filtered(){const nq=fold(q).trim();return AL.filter(a=>(cat==='Tout'||a.cat===cat)&&(!nq||a.hay.includes(nq)));}
 function cardHTML(a,n){
-  return '<article class="al reveal" style="--i:'+(n%4)+'" tabindex="0" role="button" data-slug="'+a.slug+'" aria-label="Ouvrir l\'album '+esc(a.titre)+'"><img src="'+esc(a.imgs[0].src)+'" alt="'+esc(a.titre)+'" loading="lazy" decoding="async"><div class="al-ov"></div><span class="al-count">'+a.imgs.length+' photo'+(a.imgs.length>1?'s':'')+'</span><div class="al-info"><span class="al-cat">'+esc(a.cat)+'</span><h3>'+esc(a.titre)+'</h3>'+(a.dateRaw?'<span class="al-date">'+esc(fmtDate(a.dateRaw))+'</span>':'')+'<span class="al-open">Ouvrir l\'album →</span></div></article>';
+  return '<article class="al reveal" style="--i:'+(n%4)+'" tabindex="0" role="button" data-slug="'+a.slug+'" aria-label="Ouvrir l\'album '+esc(a.titre)+'"><img src="'+esc(a.imgs[0].src)+'" alt="'+esc(a.titre)+'" loading="lazy" decoding="async" onload="this.classList.add(\'ld\')" onerror="this.style.display=\'none\'"><div class="al-ov"></div><span class="al-count">'+a.imgs.length+' photo'+(a.imgs.length>1?'s':'')+'</span><div class="al-info"><span class="al-cat">'+esc(a.cat)+'</span><h3>'+esc(a.titre)+'</h3>'+(a.dateRaw?'<span class="al-date">'+esc(fmtDate(a.dateRaw))+'</span>':'')+'<span class="al-open">Ouvrir l\'album →</span></div></article>';
 }
 function pills(){
   const cats=['Tout'].concat([...new Set(AL.map(a=>a.cat))]);
