@@ -247,6 +247,44 @@
     @media (max-width: 1024px) { .eng-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 760px) { .fm-box { grid-template-columns: 1fr; } .fm-photo { min-height: 320px; } .fm-body { padding: 28px 24px; } }
     @media (max-width: 600px) { .team { grid-template-columns: repeat(2, 1fr); gap: 14px; } .mb.lead { grid-column: span 2; aspect-ratio: 4 / 5; } .mb-info { padding: 14px; } .mb-nom { font-size: .98rem; } .mb.lead .mb-nom { font-size: 1.35rem; } .eng-grid { grid-template-columns: 1fr; } }
+    /* ===== ANIMATIONS EQUIPE ===== */
+    .mb .ini { z-index: -3; }
+    .mb img { opacity: 0; filter: blur(10px); transition: transform 1s ease, opacity .9s ease, filter .9s ease; }
+    .mb img.ld { opacity: 1; filter: none; }
+    .mb.reveal.visible { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, opacity .4s; }
+    .mb::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .35s;
+      background: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.24), transparent 60%); }
+    .mb:hover::after, .mb:focus-visible::after { opacity: 1; }
+    .mb-info { z-index: 2; }
+    .mb-nom, .mb-poste { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    .mb:hover .mb-nom, .mb:focus-visible .mb-nom { transform: translateY(-4px); }
+    .eq-sec h2 .n { animation: eqPulse 3.2s ease-in-out infinite; }
+    @keyframes eqPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(46,125,79,.0); } 50% { box-shadow: 0 0 0 7px rgba(46,125,79,.14); } }
+    .fm-box.sw .fm-body > * { animation: fmUp .65s cubic-bezier(.2,.7,.2,1) both; }
+    .fm-box.sw .fm-body > *:nth-child(2) { animation-delay: .08s; }
+    .fm-box.sw .fm-body > *:nth-child(3) { animation-delay: .16s; }
+    .fm-box.sw .fm-body > *:nth-child(4) { animation-delay: .24s; }
+    .fm-box.sw .fm-body > *:nth-child(5) { animation-delay: .32s; }
+    .fm-box.sw .fm-photo img, .fm-box.sw .fm-photo .ini { animation: fmZoom 1.1s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes fmUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes fmZoom { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+    .eng-card.reveal { transition: opacity .8s ease calc(var(--i, 0) * 120ms), transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 120ms), box-shadow .35s; position: relative; overflow: hidden; }
+    .eng-card.reveal.visible { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, opacity .35s; }
+    .eng-card.reveal.visible:hover { transform: translateY(-8px); box-shadow: 0 20px 44px rgba(27,58,92,.18); }
+    .eng-card::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--vert), #7EC8A0); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .eng-card:hover::before { transform: scaleX(1); }
+    .eng-icon { display: inline-block; animation: engFloat 4s ease-in-out infinite; }
+    .eng-card:nth-child(2) .eng-icon { animation-delay: -1.3s; }
+    .eng-card:nth-child(3) .eng-icon { animation-delay: -2.6s; }
+    @keyframes engFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(6deg); } }
+    .section-cta-eq { position: relative; overflow: hidden; isolation: isolate; }
+    .section-cta-eq::before, .section-cta-eq::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; animation: sabFloat 14s ease-in-out infinite; }
+    .section-cta-eq::before { width: 520px; height: 520px; top: -220px; left: -140px; background: radial-gradient(circle, rgba(46,125,79,.5), transparent 65%); }
+    .section-cta-eq::after { width: 440px; height: 440px; bottom: -200px; right: -100px; background: radial-gradient(circle, rgba(126,200,160,.3), transparent 65%); animation-delay: -6s; }
+    .btn-primary { position: relative; overflow: hidden; }
+    .btn-primary::after { content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255,255,255,.32), transparent); transform: skewX(-20deg); animation: sabSweep 4.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .mb img { opacity: 1; filter: none; } }
+
     /* ===== FOOTER ===== */
     footer { background: #0F2340; color: rgba(255,255,255,0.75); padding: 60px 5% 30px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
@@ -270,6 +308,7 @@
     @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
     @media (max-width: 480px) { .footer-bottom { flex-direction: column; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="animations.css" />
 </head>
 <body>
 
@@ -339,17 +378,17 @@
       <div class="divider" style="margin:16px auto 0;"></div>
     </div>
     <div class="eng-grid">
-      <div class="eng-card reveal">
+      <div class="eng-card reveal from-left" style="--i:0">
         <div class="eng-icon">🌍</div>
         <h4>Ancrage local</h4>
         <p>Chaque membre de l'équipe est issu des communautés qu'il sert. Nous connaissons les réalités du terrain parce que nous en faisons partie.</p>
       </div>
-      <div class="eng-card reveal">
+      <div class="eng-card reveal zoom" style="--i:1">
         <div class="eng-icon">💡</div>
         <h4>Leadership féminin</h4>
         <p>L'ONG Sabouyô est fièrement dirigée par des femmes engagées, incarnant au quotidien les valeurs d'égalité et d'autonomisation qu'elle promeut.</p>
       </div>
-      <div class="eng-card reveal">
+      <div class="eng-card reveal from-right" style="--i:2">
         <div class="eng-icon">🤝</div>
         <h4>Bénévolat et conviction</h4>
         <p>Nos dirigeants exercent leurs fonctions à titre gracieux, animés par la seule conviction que leur engagement peut transformer des vies.</p>
@@ -364,7 +403,7 @@
       <h2 class="section-title" id="cta-eq-title">Vous souhaitez rejoindre l'équipe ?</h2>
       <div class="divider"></div>
       <p class="section-sub">L'ONG Sabouyô est ouverte à toute personne partageant ses valeurs et souhaitant contribuer à sa mission. Contactez-nous pour en savoir plus sur les modalités d'adhésion.</p>
-      <a href="contact.html" class="btn-primary">Nous contacter</a>
+      <a href="contact.html" class="btn btn-primary">Nous contacter</a>
     </div>
   </section>
 
@@ -427,6 +466,7 @@
     </div>
   </footer>
 
+  <script src="animations.js"></script>
   <script>
 (function(){
 
@@ -557,9 +597,22 @@ function build(rows){
 function card(m,k,lead,n){
   const bio=m.bio.replace(/\s+/g,' ');
   return '<article class="mb reveal'+(lead?' lead':'')+'" style="--i:'+(n%4)+'" tabindex="0" role="button" data-k="'+k+'" aria-label="Voir le profil de '+esc(m.nom)+'">'+
-    (m.photo?'<img src="'+esc(m.photo)+'" alt="'+esc(m.nom)+(m.poste?', '+esc(m.poste):'')+'" loading="lazy" decoding="async">':'<div class="ini">'+esc(ini(m.nom))+'</div>')+
+    '<div class="ini">'+esc(ini(m.nom))+'</div>'+(m.photo?'<img src="'+esc(m.photo)+'" alt="'+esc(m.nom)+(m.poste?', '+esc(m.poste):'')+'" loading="lazy" decoding="async" onload="this.classList.add(\'ld\')" onerror="this.style.display=\'none\'">':'')+
     '<div class="mb-ov"></div><div class="mb-info"><div class="mb-nom">'+esc(m.nom)+'</div>'+(m.poste?'<div class="mb-poste">'+esc(m.poste)+'</div>':'')+
     (bio?'<div class="mb-bio">'+esc(bio.length>150?bio.slice(0,150).replace(/\s+\S*$/,'')+'...':bio)+'</div>':'')+'<div class="mb-more">Voir le profil +</div></div></article>';
+}
+function tiltCards(root){
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.querySelectorAll('.mb').forEach(c=>{
+    c.addEventListener('pointermove',e=>{
+      if(!c.classList.contains('visible')) return;
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transition='transform .12s ease-out, box-shadow .4s';
+      c.style.transform='perspective(900px) translateY(-8px) rotateX('+((.5-y)*9).toFixed(2)+'deg) rotateY('+((x-.5)*9).toFixed(2)+'deg)';
+      c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+    });
+    c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.transition='';});
+  });
 }
 function render(groups){
   ORDER=[];let html='';const multi=groups.length>1;const tot=groups.reduce((n,g)=>n+g.list.length,0);
@@ -568,7 +621,7 @@ function render(groups){
     html+='<section class="eq-sec reveal">'+(multi?'<h2>'+esc(g.cat||'Autres membres')+'<span class="n">'+g.list.length+' membre'+(g.list.length>1?'s':'')+'</span></h2>':'')+'<div class="team">'+cards+'</div></section>';
   });
   $('eq').innerHTML=html||'<div class="state"><b>Aucun membre à afficher</b>Revenez bientôt.</div>';
-  reveal($('eq'));
+  reveal($('eq'));tiltCards($('eq'));
 }
 function fill(k,dir){
   cur=(k+ORDER.length)%ORDER.length;const m=ORDER[cur];
@@ -576,6 +629,7 @@ function fill(k,dir){
   $('fmNom').textContent=m.nom;$('fmPoste').textContent=m.poste;
   $('fmCat').textContent=m.cat||'Équipe';$('fmCat').parentNode.classList.toggle('hide',false);
   $('fmText').innerHTML=m.bio?m.bio.split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p>Membre engagé de l\'ONG Sabouyô.</p>';
+  const bx=document.querySelector('.fm-box');bx.classList.remove('sw');void bx.offsetWidth;bx.classList.add('sw');
   history.replaceState(null,'','#'+slugify(m.nom));
   const multi=ORDER.length>1;$('fmPrev').classList.toggle('hide',!multi);$('fmNext').classList.toggle('hide',!multi);
 }
