@@ -516,7 +516,7 @@ function openArticle(slug,push){
     '<h1>'+esc(a.titre)+'</h1>'+(a.image?'<div class="art-cover"><img src="'+esc(a.image)+'" alt="'+esc(a.titre)+'" decoding="async"></div>':'')+
     '<div class="art-body">'+body(a.contenu)+'</div>'+
     '<div class="art-actions"><div><h4>Partager cette actualité</h4><div class="row" id="shRow">'+shareHTML()+'</div></div>'+
-    '<div class="row">'+(GAL.has(a.slug)?'<a class="btn btn-line" href="galerie.html#'+a.slug+'">Voir la galerie photos</a>':'')+'<a class="btn btn-green" href="don.html">Soutenir cette action</a></div></div>'+
+    '<div class="row">'+(GAL.has(a.slug)?'<a class="btn btn-line" href="galerie.html#'+a.slug+'">Voir la galerie photos</a>':'')+'<a class="btn btn-green" href="don.html?slug='+encodeURIComponent(a.slug)+'">Soutenir cette action</a></div></div>'+
     (rel.length?'<div class="related"><h3>À lire aussi</h3><div class="grid">'+rel.map(cardHTML).join('')+'</div></div>':'')+'</article>';
   wireShare($('shRow'),url,a.titre);
   $('back').onclick=()=>showList(true);
