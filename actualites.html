@@ -238,6 +238,30 @@
     .related .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
     @media (max-width: 900px) { .feat { grid-template-columns: 1fr; } .feat-img { min-height: 250px; } .feat-body { padding: 28px; } }
     @media (max-width: 480px) { .art-actions { padding: 20px; } .sh { padding: 10px 14px; } }
+    /* ===== ANIMATIONS ACTUALITES ===== */
+    #progress { display: none; }
+    .card-img img, .feat-img img { opacity: 0; filter: blur(10px); transition: transform .8s, opacity .9s ease, filter .9s ease; }
+    .feat-img img { transition: transform 1.2s ease, opacity .9s ease, filter .9s ease; }
+    .card-img img.ld, .feat-img img.ld { opacity: 1; filter: none; }
+    .card.reveal { transition: opacity .8s ease calc(var(--i, 0) * 90ms), transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 90ms), box-shadow .4s; }
+    .card.reveal.visible { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, opacity .4s; }
+    .card::before, .feat::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .35s;
+      background: radial-gradient(300px circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.2), transparent 60%); }
+    .card:hover::before, .feat:hover::before { opacity: 1; }
+    .feat { position: relative; }
+    .feat-badge { animation: badgePulse 2.6s ease-in-out infinite; }
+    @keyframes badgePulse { 0%,100% { box-shadow: 0 6px 18px rgba(46,125,79,.35), 0 0 0 0 rgba(46,125,79,.45); } 50% { box-shadow: 0 6px 18px rgba(46,125,79,.35), 0 0 0 9px rgba(46,125,79,0); } }
+    .pill.active { animation: pillPop .45s cubic-bezier(.2,.7,.2,1); }
+    @keyframes pillPop { 0% { transform: scale(.9); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    #vue-article .art > * { animation: artUp .7s cubic-bezier(.2,.7,.2,1) both; }
+    #vue-article .art > *:nth-child(2) { animation-delay: .07s; }
+    #vue-article .art > *:nth-child(3) { animation-delay: .14s; }
+    #vue-article .art > *:nth-child(4) { animation-delay: .21s; }
+    #vue-article .art > *:nth-child(5) { animation-delay: .28s; }
+    #vue-article .art > *:nth-child(n+6) { animation-delay: .35s; }
+    @keyframes artUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .card-img img, .feat-img img { opacity: 1; filter: none; } }
+
     /* ===== FOOTER ===== */
     footer { background: #0F2340; color: rgba(255,255,255,0.75); padding: 60px 5% 30px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
@@ -261,6 +285,7 @@
     @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
     @media (max-width: 480px) { .footer-bottom { flex-direction: column; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="animations.css" />
 </head>
 <body>
 
@@ -379,6 +404,7 @@
     </div>
   </footer>
 
+  <script src="animations.js"></script>
   <script>
 (function(){
 
@@ -436,7 +462,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show')
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);}
   catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(_){}x.remove();}
-  toast('Lien copié');
+  toast('Lien copié');if(window.SAB) SAB.burst(innerWidth/2,innerHeight-70,28);
 }
 function shareHTML(){
   return '<a class="sh sh-wa" data-sh="wa" href="#" target="_blank" rel="noopener noreferrer">'+IC.wa+'WhatsApp</a>'+
@@ -450,7 +476,22 @@ function wireShare(root,url,text){
   if(cp) cp.onclick=()=>copyText(url);
 }
 const io=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
-function reveal(root){(root||document).querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));}
+function tiltCards(root){
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  (root||document).querySelectorAll('.card,.feat').forEach(c=>{
+    if(c.dataset.t) return; c.dataset.t='1';
+    const big=c.classList.contains('feat'),amp=big?3:8,lift=big?-4:-8;
+    c.addEventListener('pointermove',e=>{
+      if(!c.classList.contains('visible')) return;
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transition='transform .12s ease-out, box-shadow .4s';
+      c.style.transform='perspective(1000px) translateY('+lift+'px) rotateX('+((.5-y)*amp).toFixed(2)+'deg) rotateY('+((x-.5)*amp).toFixed(2)+'deg)';
+      c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+    });
+    c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.transition='';});
+  });
+}
+function reveal(root){(root||document).querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));tiltCards(root);}
 const navbar=$('navbar');
 window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>40),{passive:true});
 const burger=$('burger'),mobileMenu=$('mobileMenu');
@@ -477,7 +518,7 @@ function build(rows){
   return list.sort((a,b)=>b.ts-a.ts||a.i-b.i);
 }
 const ex=(s,n)=>{s=s.replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'...':s;};
-function imgBlock(a,eager){return a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.titre)+'" '+(eager?'':'loading="lazy" ')+'decoding="async">':'<div class="ph">'+esc(a.titre.charAt(0))+'</div>';}
+function imgBlock(a,eager){return a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.titre)+'" '+(eager?'':'loading="lazy" ')+'decoding="async" onload="this.classList.add(\'ld\')" onerror="this.style.display=\'none\'">':'<div class="ph">'+esc(a.titre.charAt(0))+'</div>';}
 function featHTML(a){
   return '<a class="feat reveal" href="actualites.html?slug='+a.slug+'" data-slug="'+a.slug+'"><div class="feat-img"><span class="feat-badge">À la une</span>'+imgBlock(a,true)+'</div><div class="feat-body"><div class="meta"><span class="chip">'+esc(a.cat)+'</span><span>'+esc(fmtDate(a.dateRaw))+'</span><span>• '+a.min+' min de lecture</span></div><h2>'+esc(a.titre)+'</h2><p>'+esc(ex(a.contenu,230))+'</p><span class="more">Lire l\'article <i>→</i></span></div></a>';
 }
