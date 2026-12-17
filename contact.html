@@ -3,16 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- ===== SEO PRIMAIRE ===== -->
   <title>Contact | ONG Sabouyô | Nous rejoindre · Paix · Développement Durable</title>
   <meta name="description" content="Contactez l'ONG Sabouyô à Djougou, Bénin. Envoyez un message via WhatsApp ou Email, rejoignez un pôle d'action, ou demandez un partenariat pour la paix et le développement durable." />
   <meta name="keywords" content="contact ONG Sabouyô, WhatsApp Sabouyô, email Sabouyô, adhérer ONG Sabouyô, partenariat Sabouyô, rejoindre pôle Djougou, ONG Bénin contact" />
   <meta name="author" content="ONG Sabouyô" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://sabouyo.org/contact.html" />
-
-  <!-- ===== OPEN GRAPH ===== -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sabouyo.org/contact.html" />
   <meta property="og:site_name" content="ONG Sabouyô" />
@@ -22,56 +18,36 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="fr_FR" />
-
-  <!-- ===== TWITTER CARD ===== -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Contact | ONG Sabouyô" />
   <meta name="twitter:description" content="Contactez l'ONG Sabouyô via WhatsApp ou Email. Rejoignez nos pôles d'action." />
   <meta name="twitter:image" content="https://sabouyo.org/hero.jpeg" />
-
-  <!-- ===== JSON-LD SCHEMA ===== -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "NGO",
-        "name": "ONG Sabouyô",
-        "url": "https://sabouyo.org",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "Contact officiel",
-            "telephone": "+22997917777",
-            "email": "ongsabouyo@yahoo.com",
-            "areaServed": "BJ",
-            "availableLanguage": ["fr"]
-          }
-        ]
-      },
-      {
-        "@type": "WebPage",
-        "name": "Contact",
-        "url": "https://sabouyo.org/contact.html",
-        "isPartOf": {
-          "@type": "WebSite",
-          "url": "https://sabouyo.org/"
-        },
-        "inLanguage": "fr"
-      }
-    ]
+    "@type": "ContactPage",
+    "name": "Contact - ONG Sabouyô",
+    "url": "https://sabouyo.org/contact.html",
+    "mainEntity": {
+      "@type": "NGO",
+      "name": "ONG Sabouyô",
+      "url": "https://sabouyo.org",
+      "logo": "https://sabouyo.org/logo.jpeg",
+      "email": "ongsabouyo@yahoo.com",
+      "telephone": "+22997917777",
+      "address": { "@type": "PostalAddress", "streetAddress": "Quartier Baparape, Arrondissement III", "addressLocality": "Djougou", "addressRegion": "Donga", "addressCountry": "BJ" },
+      "contactPoint": [
+        { "@type": "ContactPoint", "telephone": "+22997917777", "contactType": "customer service", "availableLanguage": "French" },
+        { "@type": "ContactPoint", "telephone": "+22996755705", "contactType": "customer service", "availableLanguage": "French" }
+      ]
+    }
   }
   </script>
-
-  <!-- ===== FAVICON & THEME ===== -->
   <link rel="icon" type="image/jpeg" href="favicon.jpeg" />
   <meta name="theme-color" content="#1B3A5C" />
-
-  <!-- ===== FONTS ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
@@ -124,10 +100,28 @@
     .mobile-menu a:hover { background: rgba(255,255,255,0.1); color: #fff; }
     .mobile-menu .btn-don { background: var(--vert) !important; color: #fff !important; text-align: center; margin-top: 8px; font-weight: 600 !important; }
 
-    /* ===== PAGE HERO ===== */
-    .page-hero { margin-top: 70px; position: relative; padding: 100px 5% 110px; overflow: hidden; }
-    .page-hero-bg { position: absolute; inset: 0; background: url('hero.jpeg') center/cover no-repeat; }
-    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(27,58,92,0.93) 0%, rgba(27,58,92,0.80) 60%, rgba(46,125,79,0.70) 100%); }
+    /* ===== PAGE HERO (banner interne) ===== */
+    .page-hero {
+      margin-top: 70px;
+      position: relative;
+      padding: 100px 5% 110px;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('hero.jpeg') center/cover no-repeat;
+    }
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(27,58,92,0.92) 0%,
+        rgba(27,58,92,0.78) 60%,
+        rgba(46,125,79,0.70) 100%
+      );
+    }
     .page-hero-inner { position: relative; z-index: 2; max-width: 700px; }
     .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
     .breadcrumb a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
@@ -136,60 +130,156 @@
     .page-hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 20px; }
     .page-hero h1 em { font-style: normal; color: #7EC8A0; }
     .page-hero p { font-size: 1.05rem; color: rgba(255,255,255,0.82); line-height: 1.75; max-width: 580px; }
-    .page-hero-diagonal { position: absolute; bottom: -2px; left: 0; right: 0; line-height: 0; z-index: 3; }
+    .page-hero-diagonal { position: absolute; bottom: -2px; left: 0; right: 0; z-index: 3; line-height: 0; }
     .page-hero-diagonal svg { width: 100%; }
 
-    /* ===== MAIN SECTIONS ===== */
-    main { padding: 60px 5% 40px; max-width: 1200px; margin: 0 auto; }
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 5%; }
     .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vert); margin-bottom: 10px; }
     .section-title { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; color: var(--bleu); line-height: 1.2; margin-bottom: 16px; }
+    .section-sub { font-size: 1rem; color: var(--gris-l); line-height: 1.75; max-width: 640px; }
     .divider { width: 48px; height: 3px; background: linear-gradient(to right, var(--vert), var(--bleu)); border-radius: 2px; margin: 16px 0 36px; }
 
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 50px; }
-    .contact-col { }
-    .contact-col h2 { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--bleu); margin-bottom: 30px; }
-    .contact-info { display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px; }
-    .info-block { }
-    .info-block h4 { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris-l); margin-bottom: 8px; }
-    .info-block p { color: var(--gris); line-height: 1.6; }
-    .info-block a { color: var(--vert); text-decoration: none; font-weight: 500; transition: color 0.2s; }
-    .info-block a:hover { color: var(--bleu); }
 
-    /* ===== FORM SECTION ===== */
-    .form-wrapper { background: var(--blanc); padding: 36px; border-radius: 12px; box-shadow: var(--ombre); }
-    .form-group { margin-bottom: 20px; }
-    .form-group label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--gris); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #e0e0e0; border-radius: 6px; font-family: var(--sans); font-size: 0.95rem; color: var(--gris); transition: border-color 0.2s, box-shadow 0.2s; }
-    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(46,125,79,0.1); }
-    .form-group textarea { resize: vertical; min-height: 120px; }
+    /* ===== SHARED UI ===== */
+    body.noscroll { overflow: hidden; }
+    .hide { display: none !important; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+    .page-hero-inner > * { animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) both; }
+    .page-hero-inner > *:nth-child(2) { animation-delay: .12s; }
+    .page-hero-inner > *:nth-child(3) { animation-delay: .24s; }
+    .page-hero-bg { animation: kenburns 18s ease-out both; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 80ms); }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+    section.main { background: var(--fond); padding: 56px 5% 90px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 36px; }
+    .search { position: relative; flex: 1 1 260px; max-width: 380px; }
+    .search input { width: 100%; padding: 13px 18px 13px 46px; border: 1.5px solid #dfe5dc; border-radius: 50px; font: inherit; font-size: .92rem; background: #fff; transition: border-color .2s, box-shadow .2s; }
+    .search input:focus { outline: none; border-color: var(--vert); box-shadow: 0 0 0 4px rgba(46,125,79,.12); }
+    .search svg { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--gris-l); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { border: 1.5px solid #dfe5dc; background: #fff; color: var(--bleu); padding: 9px 18px; border-radius: 50px; font: 600 .82rem var(--sans); cursor: pointer; transition: all .25s; }
+    .pill:hover { border-color: var(--vert); transform: translateY(-2px); }
+    .pill.active { background: var(--bleu); border-color: var(--bleu); color: #fff; box-shadow: 0 6px 18px rgba(27,58,92,.25); }
+    .pill small { opacity: .6; margin-left: 6px; font-weight: 500; }
+    .skel { border-radius: 18px; background: linear-gradient(90deg, #e7ece4 25%, #f3f6f1 37%, #e7ece4 63%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+    .state { text-align: center; padding: 70px 20px; color: var(--gris-l); grid-column: 1 / -1; }
+    .state b { display: block; font-family: var(--serif); font-size: 1.35rem; color: var(--bleu); margin-bottom: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: 50px; font: 600 .9rem var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s, color .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-green { background: var(--vert); color: #fff; box-shadow: 0 8px 22px rgba(46,125,79,.3); }
+    .btn-green:hover { background: #246040; }
+    .btn-line { background: transparent; color: var(--bleu); border: 1.5px solid var(--bleu); }
+    .btn-line:hover { background: var(--bleu); color: #fff; }
+    .sh { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 50px; border: 0; cursor: pointer; color: #fff; font: 600 .85rem var(--sans); text-decoration: none; transition: transform .2s, filter .2s; }
+    .sh:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .sh-wa { background: #25D366; } .sh-fb { background: #1877F2; } .sh-cp { background: var(--bleu); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { display: inline-block; background: var(--vert-p); color: var(--vert); font-weight: 700; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 50px; }
+    .more-wrap { text-align: center; margin-top: 46px; }
+    .toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 40px); background: var(--bleu); color: #fff; padding: 12px 24px; border-radius: 50px; font-size: .88rem; opacity: 0; transition: .35s; z-index: 3000; pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ===== CHANNEL TOGGLE ===== */
-    .channel-toggle { display: flex; gap: 12px; margin-bottom: 24px; }
-    .channel-btn { flex: 1; padding: 12px; border: 2px solid #e0e0e0; background: var(--blanc); border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--gris); transition: all 0.2s; }
-    .channel-btn:hover { border-color: var(--vert); }
-    .channel-btn.active { background: var(--vert); color: #fff; border-color: var(--vert); }
 
-    /* ===== PREVIEW BOX ===== */
-    .preview-box { background: #f9f9f9; border-left: 4px solid var(--vert); padding: 20px; border-radius: 6px; margin: 24px 0; font-size: 0.875rem; line-height: 1.6; color: var(--gris); font-family: 'Courier New', monospace; white-space: pre-wrap; word-wrap: break-word; max-height: 300px; overflow-y: auto; }
-    .preview-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gris-l); margin-bottom: 8px; }
+    /* ===== PAGE CONTACT ===== */
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .sec-head .section-sub { margin: 0 auto; }
+    .sec-head .divider { margin: 16px auto 0; }
+    .objs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; perspective: 1000px; }
+    @media (max-width: 900px) { .objs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .objs { grid-template-columns: 1fr; } }
+    .obj { display: flex; gap: 16px; align-items: center; text-align: left; background: #fff; border: 2px solid #e6ece3; border-radius: 20px; padding: 20px; cursor: pointer; font-family: var(--sans); text-decoration: none; color: inherit; transition: transform .25s ease, border-color .3s, box-shadow .3s, background .3s; transform-style: preserve-3d; box-shadow: var(--ombre); }
+    .obj:hover { border-color: var(--vert); box-shadow: 0 16px 38px rgba(46,125,79,.18); }
+    .obj .ic { width: 56px; height: 56px; border-radius: 18px; background: var(--vert-p); color: var(--vert); display: grid; place-items: center; flex: none; transition: background .3s, color .3s, transform .5s; }
+    .obj .ic svg { width: 26px; height: 26px; }
+    .obj:hover .ic { transform: rotate(-8deg) scale(1.08); }
+    .obj b { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--bleu); margin-bottom: 2px; }
+    .obj small { color: var(--gris-l); font-size: .8rem; line-height: 1.4; display: block; }
+    .obj.on { background: linear-gradient(135deg, var(--vert), #3d9a63); border-color: var(--vert); box-shadow: 0 16px 36px rgba(46,125,79,.4); }
+    .obj.on b, .obj.on small { color: #fff; }
+    .obj.on .ic { background: rgba(255,255,255,.2); color: #fff; }
 
-    /* ===== ACTION BUTTONS ===== */
-    .form-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-    .btn-base { padding: 12px 24px; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-    .btn-primary { background: var(--vert); color: #fff; }
-    .btn-primary:hover { background: #246040; transform: translateY(-2px); }
-    .btn-secondary { background: var(--blanc); color: var(--vert); border: 2px solid var(--vert); }
-    .btn-secondary:hover { background: var(--vert-p); }
+    .c-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 34px; align-items: start; }
+    @media (max-width: 960px) { .c-grid { grid-template-columns: 1fr; } }
+    .form-box { position: relative; background: #fff; border-radius: 26px; padding: 36px; box-shadow: var(--ombre); border: 1px solid #e6ece3; overflow: hidden; }
+    @media (max-width: 560px) { .form-box { padding: 24px 18px; } }
+    .form-box h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--bleu); margin-bottom: 4px; }
+    .form-box .sub { color: var(--gris-l); font-size: .92rem; margin-bottom: 24px; }
+    .fg { margin-bottom: 20px; }
+    .fg > label, .fg > .lbl { display: block; font-weight: 600; font-size: .85rem; color: var(--bleu); margin-bottom: 8px; }
+    .fg input[type=text], .fg input[type=email], .fg input[type=tel], .fg select, .fg textarea { width: 100%; padding: 14px 18px; border: 1.5px solid #dfe5dc; border-radius: 14px; font: inherit; font-size: .95rem; background: #fff; color: #333; transition: border-color .2s, box-shadow .2s; }
+    .fg textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--vert); box-shadow: 0 0 0 4px rgba(46,125,79,.12); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+    .xtra { display: none; }
+    .xtra.show { display: block; animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+    .polesx { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .polesx { grid-template-columns: 1fr; } }
+    .pk { position: relative; }
+    .pk input { position: absolute; opacity: 0; inset: 0; cursor: pointer; width: 100%; height: 100%; }
+    .pk span { display: block; padding: 12px 14px 12px 42px; border: 1.5px solid #dfe5dc; border-radius: 14px; font-size: .86rem; font-weight: 500; color: var(--bleu); background: #fff; position: relative; transition: .25s; }
+    .pk span::before { content: ""; position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border: 2px solid #c5d0c2; border-radius: 6px; transition: .25s; }
+    .pk input:checked + span { border-color: var(--vert); background: var(--vert-p); }
+    .pk input:checked + span::before { background: var(--vert); border-color: var(--vert); }
+    .pk input:checked + span::after { content: "✓"; position: absolute; left: 18px; top: 50%; margin-top: -9px; color: #fff; font-size: .72rem; font-weight: 700; line-height: 18px; }
+    .pk input:focus-visible + span { box-shadow: 0 0 0 4px rgba(46,125,79,.18); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .pv-l { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--vert); margin-bottom: 8px; }
+    .pv-box { background: #F5F7F2; border: 1.5px dashed #c9d6c6; border-radius: 16px; padding: 16px 18px; font-size: .84rem; line-height: 1.7; color: #4a5a52; white-space: pre-wrap; max-height: 260px; overflow: auto; margin-bottom: 22px; }
+    .send { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .send { grid-template-columns: 1fr; } }
+    .send .btn, .acts .btn { position: relative; overflow: hidden; padding: 15px 22px; }
+    .btn-wa { background: #25D366; color: #fff; box-shadow: 0 8px 22px rgba(37,211,102,.35); }
+    .btn-wa:hover { background: #1ebe5b; }
+    .copyrow { text-align: center; margin-top: 14px; }
+    .btn .rp { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); transform: scale(0); animation: rp .7s ease-out forwards; pointer-events: none; }
+    @keyframes rp { to { transform: scale(4); opacity: 0; } }
+    .err { color: #b3261e; font-size: .85rem; font-weight: 500; text-align: center; min-height: 1.3em; margin-top: 12px; }
+    .note { font-size: .8rem; color: var(--gris-l); text-align: center; margin-top: 4px; }
 
-    .form-state { font-size: 0.85rem; margin-top: 12px; color: #28a745; font-weight: 500; }
+    .done { position: absolute; inset: 0; background: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; z-index: 5; }
+    .done.show { display: flex; animation: fadeUp .5s both; }
+    .done svg.ck { width: 92px; height: 92px; margin-bottom: 18px; }
+    .done svg.ck circle { fill: var(--vert-p); stroke: var(--vert); stroke-width: 3; stroke-dasharray: 260; stroke-dashoffset: 260; }
+    .done svg.ck path { fill: none; stroke: var(--vert); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; }
+    .done.show svg.ck circle { animation: dr .7s .1s forwards; }
+    .done.show svg.ck path { animation: dr .5s .6s forwards; }
+    @keyframes dr { to { stroke-dashoffset: 0; } }
+    .done h3 { margin-bottom: 8px; }
+    .done p { color: var(--gris-l); max-width: 380px; line-height: 1.7; font-size: .92rem; }
+    .refb { display: inline-block; margin: 14px 0 20px; background: var(--vert-p); color: var(--vert); font-weight: 700; letter-spacing: .08em; padding: 8px 18px; border-radius: 50px; font-size: .9rem; }
+    .acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 
-    /* ===== ADHÉSION/PARTENARIAT ===== */
-    .poles-section { margin-top: 60px; padding-top: 40px; border-top: 1px solid #e0e0e0; }
-    .poles-section h2 { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--bleu); margin-bottom: 30px; }
-    .poles-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 24px 0; }
-    .pole-check { display: flex; align-items: center; gap: 10px; }
-    .pole-check input { cursor: pointer; width: 18px; height: 18px; accent-color: var(--vert); }
-    .pole-check label { cursor: pointer; font-size: 0.95rem; }
+    .info { display: grid; gap: 16px; position: sticky; top: 96px; }
+    @media (max-width: 960px) { .info { position: static; } }
+    .ib { background: #fff; border: 1px solid #e6ece3; border-radius: 20px; padding: 20px 22px; box-shadow: var(--ombre); transition: transform .3s, box-shadow .3s; }
+    .ib:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(46,125,79,.16); }
+    .ib h4 { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.02rem; color: var(--bleu); margin-bottom: 10px; }
+    .ib h4 i { width: 34px; height: 34px; border-radius: 11px; background: var(--vert-p); color: var(--vert); display: grid; place-items: center; font-style: normal; }
+    .ib h4 i svg { width: 18px; height: 18px; }
+    .ib p { color: var(--gris-l); font-size: .9rem; line-height: 1.7; }
+    .ib .line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; flex-wrap: wrap; }
+    .ib .line b { font-weight: 600; color: #333; font-size: .92rem; }
+    .qa { display: flex; gap: 6px; }
+    .qa a, .qa button { border: 1.5px solid #dfe5dc; background: #fff; color: var(--bleu); font: 600 .75rem var(--sans); padding: 6px 12px; border-radius: 50px; cursor: pointer; text-decoration: none; transition: .2s; }
+    .qa a:hover, .qa button:hover { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+    .open-b { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .8rem; padding: 5px 14px; border-radius: 50px; margin-bottom: 10px; }
+    .open-b::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: pulse 1.6s infinite; }
+    .open-b.o { background: #e6f5ec; color: #1f7a45; }
+    .open-b.c { background: #fbeceb; color: #b3261e; }
+    @keyframes pulse { 50% { opacity: .35; transform: scale(1.4); } }
+
+    .map-box { border-radius: 26px; overflow: hidden; box-shadow: var(--ombre); border: 1px solid #e6ece3; background: var(--vert-p); }
+    .map-box iframe { display: block; width: 100%; height: 400px; border: 0; }
+    .map-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 22px; background: #fff; }
+    .map-bar p { color: var(--gris-l); font-size: .9rem; }
+    #cf { position: fixed; inset: 0; pointer-events: none; z-index: 3000; }
+    #progress { position: fixed; top: 70px; left: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--vert), #7EC8A0); z-index: 1001; }
 
     /* ===== FOOTER ===== */
     footer { background: #0F2340; color: rgba(255,255,255,0.75); padding: 60px 5% 30px; }
@@ -197,7 +287,7 @@
     .footer-brand img { height: 52px; width: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--vert); margin-bottom: 14px; }
     .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 240px; margin-bottom: 16px; }
     .footer-contact-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; margin-bottom: 8px; }
-    .footer-contact-item span:first-child { color: var(--vert); flex-shrink: 0; }
+    .footer-contact-item span:first-child { color: var(--vert); font-size: 1rem; flex-shrink: 0; }
     footer h4 { font-family: var(--serif); font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 18px; }
     footer ul { list-style: none; }
     footer ul li { margin-bottom: 10px; }
@@ -210,29 +300,9 @@
     .footer-bottom a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
     .footer-bottom a:hover { color: #7EC8A0; }
 
-    /* ===== REVEAL ANIMATION ===== */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 1024px) {
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      nav { padding: 0 4%; }
-      .nav-links { display: none; }
-      .burger { display: flex; }
-      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-      .form-wrapper { padding: 24px; }
-      .poles-list { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-      main { padding: 40px 4% 30px; }
-      .page-hero { padding: 80px 5% 90px; }
-      .page-hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
-    }
-    @media (max-width: 480px) {
-      .footer-bottom { flex-direction: column; text-align: center; }
-    }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+    @media (max-width: 480px) { .footer-bottom { flex-direction: column; text-align: center; } }
   </style>
 </head>
 <body>
@@ -240,8 +310,8 @@
   <!-- ===== NAV ===== -->
   <nav id="navbar">
     <a href="index.html" class="nav-logo">
-      <img src="logo.jpeg" alt="ONG Sabouyô" />
-      <span>Sabouyô</span>
+      <img src="logo.jpeg" alt="Logo ONG Sabouyô" />
+      <span>ONG Sabouyô</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Accueil</a></li>
@@ -253,13 +323,12 @@
       <li><a href="contact.html" class="active">Contact</a></li>
       <li><a href="don.html" class="btn-don">Faire un don</a></li>
     </ul>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
     </button>
   </nav>
 
+  <!-- ===== MOBILE MENU ===== -->
   <div class="mobile-menu" id="mobileMenu">
     <a href="index.html">Accueil</a>
     <a href="apropos.html">À propos</a>
@@ -271,174 +340,156 @@
     <a href="don.html" class="btn-don">Faire un don</a>
   </div>
 
-  <!-- ===== PAGE HERO ===== -->
+  <div id="progress"></div>
+
   <div class="page-hero">
     <div class="page-hero-bg" role="img" aria-label="Contactez l'ONG Sabouyô à Djougou, Bénin"></div>
     <div class="page-hero-overlay"></div>
     <div class="page-hero-inner">
-      <nav class="breadcrumb" aria-label="Fil d'Ariane">
-        <a href="index.html">Accueil</a>
-        <span>›</span>
-        <span>Contact</span>
-      </nav>
+      <div class="breadcrumb"><a href="index.html">Accueil</a><span>›</span><span>Contact</span></div>
       <h1>Nous <em>contacter</em></h1>
       <p>Nous sommes à votre écoute pour discuter de partenariats, adhésions et collaborations pour la paix et le développement durable au Bénin.</p>
     </div>
-    <div class="page-hero-diagonal" aria-hidden="true">
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,60 L1440,0 L1440,60 Z" fill="#ffffff"/>
-      </svg>
-    </div>
+    <div class="page-hero-diagonal" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,60 L1440,0 L1440,60 Z" fill="#FFFFFF"/></svg></div>
   </div>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main>
-
-    <!-- CONTACT INFO + FORM -->
-    <div class="contact-grid">
-
-      <!-- LEFT: INFO -->
-      <div class="contact-col reveal">
-        <p class="section-label">Coordonnées</p>
-        <h2 class="section-title">Nous joindre</h2>
+  <section aria-label="Objet de votre message" style="background:#fff;padding-bottom:60px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="section-label">Comment pouvons-nous vous aider ?</div>
+        <h2 class="section-title">Choisissez l'objet de votre message</h2>
+        <p class="section-sub">Le formulaire s'adapte à votre demande et prépare un message prêt à l'envoi.</p>
         <div class="divider"></div>
-
-        <div class="contact-info">
-          <div class="info-block">
-            <h4>📞 Téléphone</h4>
-            <p><a href="tel:+22997917777">+229 97 91 77 77</a><br/><a href="tel:+22996755705">+229 96 75 57 05</a></p>
-          </div>
-
-          <div class="info-block">
-            <h4>💬 WhatsApp</h4>
-            <p><a href="https://wa.me/22997917777?text=Bonjour%20Sabouy%C3%B4%2C%20je%20souhaite%20vous%20contacter." target="_blank" rel="noopener">Disponible 24h/24</a></p>
-          </div>
-
-          <div class="info-block">
-            <h4>✉️ Email</h4>
-            <p><a href="mailto:ongsabouyo@yahoo.com">ongsabouyo@yahoo.com</a></p>
-          </div>
-
-          <div class="info-block">
-            <h4>📍 Adresse</h4>
-            <p>Quartier Baparape, Arrondissement III<br/>Djougou, Département de la Donga<br/>Bénin</p>
-          </div>
-
-          <div class="info-block">
-            <h4>⏰ Disponibilité</h4>
-            <p>Lundi à vendredi : 8h – 18h<br/>Samedi : 9h – 13h<br/>Dimanche : Fermé</p>
-          </div>
-        </div>
       </div>
-
-      <!-- RIGHT: FORM -->
-      <div class="contact-col reveal">
-        <p class="section-label">Communication</p>
-        <h2 class="section-title">Envoyez un message</h2>
-        <div class="divider"></div>
-
-        <div class="form-wrapper">
-          <div class="form-group">
-            <label>Nom & Prénom</label>
-            <input type="text" id="fullName" placeholder="Votre nom complet" />
-          </div>
-
-          <div class="form-group">
-            <label>Objet du message</label>
-            <input type="text" id="subject" placeholder="Ex: Partenariat, Adhésion, Information..." />
-          </div>
-
-          <div class="form-group">
-            <label>Votre message</label>
-            <textarea id="message" placeholder="Décrivez votre demande..."></textarea>
-          </div>
-
-          <!-- CHANNEL SELECTOR -->
-          <div class="channel-toggle">
-            <button class="channel-btn active" id="chWA">💬 WhatsApp</button>
-            <button class="channel-btn" id="chMail">📧 Email</button>
-          </div>
-
-          <!-- PREVIEW -->
-          <div>
-            <div class="preview-label">📋 Aperçu du message</div>
-            <div class="preview-box" id="previewBox">Préparation du message...</div>
-          </div>
-
-          <!-- ACTIONS -->
-          <div class="form-actions">
-            <button class="btn-base btn-primary" id="btnSend">Envoyer sur WhatsApp</button>
-            <button class="btn-base btn-secondary" id="btnCopy">Copier le message</button>
-          </div>
-
-          <div class="form-state" id="formState"></div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ===== ADHÉSION / PARTENARIAT ===== -->
-    <div class="poles-section reveal">
-      <p class="section-label">Engagement & Partenariat</p>
-      <h2 class="section-title">Rejoindre un pôle ou s'engager</h2>
-      <div class="divider"></div>
-      <p style="color: var(--gris); line-height: 1.6; max-width: 700px; margin-bottom: 30px;">
-        L'ONG Sabouyô fonctionne autour de pôles thématiques. Sélectionnez celui(ceux) qui correspond(ent) à vos intérêts et compétences.
-      </p>
-
-      <div id="polesList" class="poles-list">
-        <div class="pole-check">
-          <input type="checkbox" id="pole1" value="Paix & Cohésion sociale" />
-          <label for="pole1">Paix & Cohésion sociale</label>
-        </div>
-        <div class="pole-check">
-          <input type="checkbox" id="pole2" value="Femmes & Égalité des genres" />
-          <label for="pole2">Femmes & Égalité</label>
-        </div>
-        <div class="pole-check">
-          <input type="checkbox" id="pole3" value="Environnement & Développement durable" />
-          <label for="pole3">Environnement</label>
-        </div>
-        <div class="pole-check">
-          <input type="checkbox" id="pole4" value="Protection des personnes vulnérables" />
-          <label for="pole4">Protection vulnérables</label>
-        </div>
-      </div>
-
-      <div class="form-wrapper" style="margin-top: 36px;">
-        <div class="form-group">
-          <label>Compétences / Domaine d'expertise</label>
-          <input type="text" id="skills" placeholder="Ex: Logistique, Communication, Santé, Agriculture..." />
-        </div>
-
-        <div class="form-group">
-          <label>Disponibilité</label>
-          <input type="text" id="availability" placeholder="Ex: 2 jours/semaine, Weekends, Flexible..." />
-        </div>
-
-        <!-- PREVIEW ADHÉSION -->
-        <div>
-          <div class="preview-label">📋 Aperçu de votre demande</div>
-          <div class="preview-box" id="previewJoin">Préparation de la demande...</div>
-        </div>
-
-        <!-- ACTIONS ADHÉSION -->
-        <div class="form-actions">
-          <button class="btn-base btn-primary" id="btnJoinWA">S'engager via WhatsApp</button>
-          <button class="btn-base btn-secondary" id="btnCopyJoin">Copier la demande</button>
-        </div>
-
-        <div class="form-state" id="joinState"></div>
+      <div class="objs" id="objs">
+        <button class="obj reveal" type="button" data-o="general"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span><b>Question générale</b><small>Une information, une demande</small></span></button>
+        <button class="obj reveal" style="--i:1" type="button" data-o="adhesion"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M19 8v6M16 11h6"/></svg></span><span><b>Adhésion</b><small>Rejoindre l'ONG et un pôle</small></span></button>
+        <button class="obj reveal" style="--i:2" type="button" data-o="benevolat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span><b>Bénévolat</b><small>Donner de votre temps</small></span></button>
+        <button class="obj reveal" type="button" data-o="partenariat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><b>Partenariat</b><small>Collaborer avec nous</small></span></button>
+        <button class="obj reveal" style="--i:1" type="button" data-o="presse"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5zM17 8h3v9a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg></span><span><b>Presse et médias</b><small>Interview, reportage</small></span></button>
+        <a class="obj reveal" style="--i:2" href="don.html#donner"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2.5M16 8a2.5 2.5 0 1 0-4-2.5"/></svg></span><span><b>Faire un don</b><small>Page dédiée au soutien</small></span></a>
       </div>
     </div>
+  </section>
 
-  </main>
+  <section class="main" id="formulaire" aria-label="Formulaire de contact">
+    <div class="wrap c-grid">
+      <div class="form-box reveal" id="formBox">
+        <div class="done" id="done" aria-live="polite">
+          <svg class="ck" viewBox="0 0 100 100"><circle cx="50" cy="50" r="41"/><path d="M32 52l12 12 24-26"/></svg>
+          <h3>Votre message est prêt !</h3>
+          <p id="doneTxt">Il s'ouvre dans votre application. Il ne reste qu'à l'envoyer.</p>
+          <span class="refb" id="doneRef"></span>
+          <div class="acts">
+            <button class="btn btn-green" id="again" type="button">Nouveau message</button>
+            <button class="btn btn-line" id="reopen" type="button">Rouvrir l'envoi</button>
+          </div>
+        </div>
 
-  <!-- ===== FOOTER ===== -->
+        <h3 id="fT">Question générale</h3>
+        <p class="sub">Remplissez les champs, vérifiez l'aperçu, puis envoyez par WhatsApp ou e-mail.</p>
+
+        <div class="fg two">
+          <div><label for="cn" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">Nom et prénom</label><input type="text" id="cn" placeholder="Votre nom complet" autocomplete="name"></div>
+          <div><label for="cc" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">E-mail ou téléphone (optionnel)</label><input type="text" id="cc" placeholder="Pour vous répondre" autocomplete="email"></div>
+        </div>
+
+        <div class="xtra" id="x-poles">
+          <div class="fg"><span class="lbl">Pôle(s) qui vous intéressent</span>
+            <div class="polesx" id="polesX">
+              <label class="pk"><input type="checkbox" value="Paix &amp; Cohésion sociale"><span>Paix &amp; Cohésion sociale</span></label>
+              <label class="pk"><input type="checkbox" value="Femmes &amp; Égalité des genres"><span>Femmes &amp; Égalité des genres</span></label>
+              <label class="pk"><input type="checkbox" value="Environnement &amp; Développement durable"><span>Environnement &amp; Développement durable</span></label>
+              <label class="pk"><input type="checkbox" value="Protection des personnes vulnérables"><span>Protection des personnes vulnérables</span></label>
+            </div>
+          </div>
+          <div class="fg two">
+            <div><label for="sk" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">Compétences / domaine</label><input type="text" id="sk" placeholder="Ex : Communication, Santé, Agriculture"></div>
+            <div><label for="av" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">Disponibilité</label><input type="text" id="av" placeholder="Ex : 2 jours/semaine, week-ends"></div>
+          </div>
+        </div>
+
+        <div class="xtra" id="x-part">
+          <div class="fg two">
+            <div><label for="org" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">Organisation</label><input type="text" id="org" placeholder="Nom de votre structure"></div>
+            <div><label for="ptype" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">Type de partenariat</label>
+              <select id="ptype"><option value="">À préciser</option><option>Financier</option><option>Technique</option><option>Institutionnel</option><option>Autre</option></select></div>
+          </div>
+        </div>
+
+        <div class="xtra" id="x-presse">
+          <div class="fg two">
+            <div><label for="media" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">Média ou organe</label><input type="text" id="media" placeholder="Nom du média"></div>
+            <div><label for="delai" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">Délai souhaité</label><input type="text" id="delai" placeholder="Ex : avant vendredi"></div>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label for="cm">Votre message</label>
+          <textarea id="cm" placeholder="Décrivez votre demande..."></textarea>
+        </div>
+        <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="pv-l">Aperçu du message qui sera envoyé</div>
+        <div class="pv-box" id="pv"></div>
+
+        <div class="send">
+          <button class="btn btn-wa" id="bWa" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.5A9 9 0 1 1 21 12z"/></svg>Envoyer par WhatsApp</button>
+          <button class="btn btn-green" id="bMail" type="button">✉ Envoyer par e-mail</button>
+        </div>
+        <div class="copyrow"><button class="btn btn-line" id="bCopy" type="button">Copier le message</button></div>
+        <div class="err" id="err" role="alert"></div>
+        <p class="note">Votre messagerie ou WhatsApp s'ouvre avec le message prêt, il ne reste qu'à l'envoyer.</p>
+      </div>
+
+      <aside class="info" aria-label="Coordonnées">
+        <div class="ib reveal"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>Téléphone</h4>
+          <div class="line"><b>+229 97 91 77 77</b><div class="qa"><a href="tel:+22997917777">Appeler</a><button type="button" data-copy="+229 97 91 77 77">Copier</button></div></div>
+          <div class="line"><b>+229 96 75 57 05</b><div class="qa"><a href="tel:+22996755705">Appeler</a><button type="button" data-copy="+229 96 75 57 05">Copier</button></div></div>
+        </div>
+        <div class="ib reveal"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.5A9 9 0 1 1 21 12z"/></svg></i>WhatsApp</h4>
+          <div class="line"><b>Disponible 24h/24</b><div class="qa"><a href="https://wa.me/22997917777?text=Bonjour%20Sabouy%C3%B4%2C%20je%20souhaite%20vous%20contacter." target="_blank" rel="noopener">Écrire</a></div></div>
+        </div>
+        <div class="ib reveal"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i>E-mail</h4>
+          <div class="line"><b>ongsabouyo@yahoo.com</b><div class="qa"><a href="mailto:ongsabouyo@yahoo.com">Écrire</a><button type="button" data-copy="ongsabouyo@yahoo.com">Copier</button></div></div>
+        </div>
+        <div class="ib reveal"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>Adresse</h4>
+          <p>Quartier Baparape, Arrondissement III<br>Djougou, Département de la Donga, Bénin</p>
+          <div class="qa" style="margin-top:10px"><a href="https://www.google.com/maps/dir/?api=1&destination=Quartier+Baparape+Djougou+Benin" target="_blank" rel="noopener">Itinéraire</a><button type="button" data-copy="Quartier Baparape, Arrondissement III, Djougou, Département de la Donga, Bénin">Copier</button></div>
+        </div>
+        <div class="ib reveal"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Disponibilité</h4>
+          <span class="open-b o" id="openB">Ouvert maintenant</span>
+          <p>Lundi à vendredi : 8h - 18h<br>Samedi : 9h - 13h<br>Dimanche : fermé</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section aria-label="Nous trouver" style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="section-label">Nous trouver</div>
+        <h2 class="section-title">À Djougou, au quartier Baparape</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="map-box reveal">
+        <iframe title="Carte de localisation de l'ONG Sabouyô à Djougou" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Quartier+Baparape+Djougou+Benin&output=embed"></iframe>
+        <div class="map-bar">
+          <p>Quartier Baparape, Arrondissement III, Djougou</p>
+          <div class="row"><a class="btn btn-green" href="https://www.google.com/maps/dir/?api=1&destination=Quartier+Baparape+Djougou+Benin" target="_blank" rel="noopener">Itinéraire</a><a class="btn btn-line" href="https://www.facebook.com/people/Sabouy%C3%B4-Ong/61555397842797/" target="_blank" rel="noopener noreferrer">Notre page Facebook</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="cf"></canvas>
+
+    <!-- ===== FOOTER ===== -->
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img loading="lazy" src="logo.jpeg" alt="ONG Sabouyô" />
+        <img src="logo.jpeg" alt="ONG Sabouyô - Paix, Environnement, Développement, Bénin" />
         <p>Promouvoir la paix, l'égalité et le développement durable dans les départements au Bénin.</p>
         <div class="footer-contact-item"><span>📍</span><span>Quartier Baparape, Arrondissement III, Djougou, Donga</span></div>
         <div class="footer-contact-item"><span>📞</span><span>97 91 77 77 &nbsp;/&nbsp; 96 75 57 05</span></div>
@@ -491,215 +542,214 @@
   </footer>
 
   <script>
-    /* ===== CONFIG ===== */
-    const SABOUYO_WA = '22997917777';
-    const SABOUYO_EMAIL = 'ongsabouyo@yahoo.com';
+(function(){
 
-    /* ===== UTILS ===== */
-    function safeText(str) {
-      return (str || '').trim().replace(/[<>\"']/g, '');
-    }
+const URL_ACTU='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6XLcj8iu1iy58ZRi0qrlDuqrX6sT67gtdzHAKTomQ-p7Kg7Sfnowwuc7NgAhAj45Wzo6T-vVvI5jJ/pub?gid=2141550801&single=true&output=csv';
+const URL_GAL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6XLcj8iu1iy58ZRi0qrlDuqrX6sT67gtdzHAKTomQ-p7Kg7Sfnowwuc7NgAhAj45Wzo6T-vVvI5jJ/pub?gid=2134386451&single=true&output=csv';
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const slugify=s=>fold(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'');
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(cur);cur='';}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(cur);cur='';rows.push(row);row=[]; }
+    else cur+=c;
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  if(!rows.length) return [];
+  const h=rows[0].map(x=>fold(x).trim());
+  return rows.slice(1).filter(r=>r.some(x=>x.trim())).map(r=>{const o={};h.forEach((k,i)=>{o[k]=(r[i]||'').trim();});return o;});
+}
+const MOIS={janvier:0,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,aout:7,septembre:8,octobre:9,novembre:10,decembre:11};
+function parseDate(s){
+  s=(s||'').trim(); if(!s) return null; let m;
+  if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1],m[2]-1,+m[3]);
+  if((m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))) return new Date(+m[3],m[2]-1,+m[1]);
+  const n=fold(s);
+  if((m=n.match(/(\d{1,2})?\s*(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(\d{4})/))) return new Date(+m[3],MOIS[m[2]],m[1]?+m[1]:1);
+  if((m=s.match(/(\d{4})/))) return new Date(+m[1],0,1);
+  return null;
+}
+function fmtDate(s){
+  const d=parseDate(s); if(!d) return s||'';
+  if(/^\s*\d{4}\s*$/.test(s)) return s.trim();
+  return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+}
+function imgUrl(u){
+  u=(u||'').trim(); if(!u) return '';
+  const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
+  if(m) return 'https://lh3.googleusercontent.com/d/'+m[1];
+  if(/^\s*(javascript|data|vbscript):/i.test(u)) return '';
+  return u;
+}
 
-    function nowStamp() {
-      const d = new Date();
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = d.getFullYear();
-      const hours = String(d.getHours()).padStart(2, '0');
-      const mins = String(d.getMinutes()).padStart(2, '0');
-      return `${day}/${month}/${year} à ${hours}:${mins}`;
-    }
+const $=id=>document.getElementById(id);
+const IC={
+  wa:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>',
+  fb:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.5-3.3h-3.2V8.6c0-.9.3-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.5H7.7V14h2.7v8h3.1z"/></svg>',
+  cp:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.1 0l3-3a5 5 0 00-7.1-7.1l-1.7 1.7M14 11a5 5 0 00-7.1 0l-3 3A5 5 0 1011 21l1.7-1.7"/></svg>'
+};
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200);}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);}
+  catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(_){}x.remove();}
+  toast('Lien copié');
+}
+function shareHTML(){
+  return '<a class="sh sh-wa" data-sh="wa" href="#" target="_blank" rel="noopener noreferrer">'+IC.wa+'WhatsApp</a>'+
+         '<a class="sh sh-fb" data-sh="fb" href="#" target="_blank" rel="noopener noreferrer">'+IC.fb+'Facebook</a>'+
+         '<button class="sh sh-cp" data-sh="cp" type="button">'+IC.cp+'Copier le lien</button>';
+}
+function wireShare(root,url,text){
+  const wa=root.querySelector('[data-sh=wa]'),fb=root.querySelector('[data-sh=fb]'),cp=root.querySelector('[data-sh=cp]');
+  if(wa) wa.href='https://wa.me/?text='+encodeURIComponent(text+' - '+url);
+  if(fb) fb.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+  if(cp) cp.onclick=()=>copyText(url);
+}
+const io=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+function reveal(root){(root||document).querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));}
+const navbar=$('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+const burger=$('burger'),mobileMenu=$('mobileMenu');
+burger.addEventListener('click',()=>{const o=burger.classList.toggle('open');mobileMenu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');mobileMenu.classList.remove('open');burger.setAttribute('aria-expanded',false);}));
+async function getCSV(url){const r=await fetch(url);if(!r.ok) throw new Error('csv');return parseCSV(await r.text());}
 
-    function waLink(text) {
-      return `https://wa.me/${SABOUYO_WA}?text=${encodeURIComponent(text)}`;
-    }
+const WA='22997917777',MAIL='ongsabouyo@yahoo.com',T0=Date.now();
+const OBJ={
+  general:{t:'Question générale',intro:'Je vous contacte via le site officiel (sabouyo.org).',x:null,req:true},
+  adhesion:{t:'Adhésion à l\'ONG',intro:'Je souhaite adhérer à l\'ONG Sabouyô et rejoindre un pôle.',x:'x-poles',req:false},
+  benevolat:{t:'Bénévolat',intro:'Je souhaite m\'engager comme bénévole au sein de l\'ONG Sabouyô.',x:'x-poles',req:false},
+  partenariat:{t:'Partenariat',intro:'Je souhaite discuter d\'un partenariat avec l\'ONG Sabouyô.',x:'x-part',req:true},
+  presse:{t:'Presse et médias',intro:'Je vous contacte au nom d\'un média via le site officiel (sabouyo.org).',x:'x-presse',req:true}
+};
+let obj='general',lastUrl='',ref='SAB-'+(function(){const d=new Date();return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');})()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+const clean=s=>(s||'').trim().replace(/[<>]/g,'');
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' à '+p(d.getHours())+':'+p(d.getMinutes());};
+function poles(){return [...document.querySelectorAll('#polesX input:checked')].map(i=>i.value.replace(/&amp;/g,'&'));}
 
-    function copyText(text, stateEl) {
-      navigator.clipboard.writeText(text).then(() => {
-        if (stateEl) {
-          stateEl.textContent = '✅ Copié dans le presse-papiers!';
-          setTimeout(() => { stateEl.textContent = ''; }, 2000);
-        }
-      }).catch(() => {
-        if (stateEl) stateEl.textContent = '❌ Erreur lors de la copie.';
-      });
-    }
+function build(){
+  const o=OBJ[obj],L=[];
+  L.push('Bonjour ONG Sabouyô,',o.intro,'','- INFORMATIONS -');
+  L.push('Nom & Prénom : '+(clean($('cn').value)||'Non renseigné'));
+  const c=clean($('cc').value);if(c) L.push('Contact : '+c);
+  L.push('Objet : '+o.t,'Réf : '+ref,'Date/Heure : '+stamp());
+  if(obj==='adhesion'||obj==='benevolat'){
+    const p=poles();
+    L.push('','- PÔLES -','Pôle(s) choisi(s) : '+(p.length?p.join(', '):'À préciser'),'','- PROFIL -','Compétences : '+(clean($('sk').value)||'À préciser'),'Disponibilité : '+(clean($('av').value)||'À préciser'));
+  }
+  if(obj==='partenariat') L.push('','- PARTENARIAT -','Organisation : '+(clean($('org').value)||'À préciser'),'Type : '+($('ptype').value||'À préciser'));
+  if(obj==='presse') L.push('','- PRESSE -','Média : '+(clean($('media').value)||'À préciser'),'Délai souhaité : '+(clean($('delai').value)||'À préciser'));
+  L.push('','- MESSAGE -',clean($('cm').value)||(o.req?'Merci de préciser votre demande.':'Je reste disponible pour échanger.'),'','Cordialement.');
+  return L.join('\n');
+}
+function refresh(){$('pv').textContent=build();}
+function setObj(k,scroll){
+  if(!OBJ[k]) k='general';
+  obj=k;
+  document.querySelectorAll('.obj[data-o]').forEach(b=>b.classList.toggle('on',b.dataset.o===k));
+  ['x-poles','x-part','x-presse'].forEach(id=>$(id).classList.remove('show'));
+  if(OBJ[k].x) $(OBJ[k].x).classList.add('show');
+  $('fT').textContent=OBJ[k].t;
+  $('cm').placeholder=k==='presse'?'Votre demande : sujet, format, questions...':k==='partenariat'?'Présentez votre proposition de collaboration...':k==='general'?'Décrivez votre demande...':'Un mot de motivation (optionnel)...';
+  try{history.replaceState(null,'','?objet='+k);}catch(e){}
+  refresh();
+  if(scroll) $('formulaire').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.obj[data-o]').forEach(b=>{tilt(b);b.addEventListener('click',()=>setObj(b.dataset.o,true));});
+document.querySelectorAll('input,select,textarea').forEach(el=>{el.addEventListener('input',refresh);el.addEventListener('change',refresh);});
 
-    /* ===== NAV ===== */
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
+/* ===== Envoi ===== */
+function check(){
+  const e=$('err');
+  if($('website').value){return 'bot';}
+  if(!clean($('cn').value)){e.textContent='Indiquez votre nom.';$('cn').focus();return false;}
+  if(OBJ[obj].req&&!clean($('cm').value)){e.textContent='Écrivez votre message.';$('cm').focus();return false;}
+  if(Date.now()-T0<3000){e.textContent='Un instant, relisez votre message avant l\'envoi.';return false;}
+  e.textContent='';return true;
+}
+function subj(){return OBJ[obj].t+' - '+clean($('cn').value);}
+function go(kind,ev){
+  const ok=check();if(!ok) return;
+  if(ok==='bot'){showDone(kind);return;}
+  const msg=build();
+  burst(ev.clientX,ev.clientY,70);
+  if(kind==='wa'){lastUrl='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);window.open(lastUrl,'_blank','noopener');}
+  else{lastUrl='mailto:'+MAIL+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(msg);location.href=lastUrl;}
+  showDone(kind);
+}
+function showDone(kind){
+  $('doneRef').textContent='Réf : '+ref;
+  $('doneTxt').textContent=kind==='wa'?'WhatsApp s\'ouvre avec votre message. Il ne reste qu\'à l\'envoyer.':'Votre messagerie s\'ouvre avec votre message. Il ne reste qu\'à l\'envoyer.';
+  $('done').classList.add('show');
+}
+$('bWa').addEventListener('click',e=>go('wa',e));
+$('bMail').addEventListener('click',e=>go('mail',e));
+$('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(build());}catch(e){const x=document.createElement('textarea');x.value=build();document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(_){}x.remove();}toast('Message copié');});
+$('reopen').addEventListener('click',()=>{if(!lastUrl) return;if(lastUrl.indexOf('mailto:')===0) location.href=lastUrl;else window.open(lastUrl,'_blank','noopener');});
+$('again').addEventListener('click',()=>{
+  $('done').classList.remove('show');
+  ['cm','sk','av','org','media','delai'].forEach(id=>$(id).value='');
+  $('ptype').value='';document.querySelectorAll('#polesX input').forEach(i=>i.checked=false);
+  ref='SAB-'+ref.slice(4,11)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  refresh();
+});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.copy;
+  try{await navigator.clipboard.writeText(t);}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(_){}x.remove();}
+  toast('Copié : '+t);
+}));
 
-    const burger = document.getElementById('burger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    burger.addEventListener('click', () => {
-      const isOpen = burger.classList.toggle('open');
-      mobileMenu.classList.toggle('open', isOpen);
-      burger.setAttribute('aria-expanded', isOpen);
-    });
+/* ===== Ouvert / fermé (heure du Bénin, UTC+1) ===== */
+function openState(){
+  const d=new Date(Date.now()+3600000),day=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();
+  let o=false;
+  if(day>=1&&day<=5) o=m>=480&&m<1080;
+  else if(day===6) o=m>=540&&m<780;
+  const b=$('openB');b.className='open-b '+(o?'o':'c');b.textContent=o?'Ouvert maintenant':'Fermé actuellement';
+}
+openState();setInterval(openState,60000);
 
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        burger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        burger.setAttribute('aria-expanded', false);
-      });
-    });
+/* ===== Effets ===== */
+function tilt(el){
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg) translateY(-3px)';});
+  el.addEventListener('mouseleave',()=>{el.style.transform='';});
+}
+document.querySelectorAll('a.obj').forEach(tilt);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.btn');if(!b) return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');
+  d.className='rp';d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+  b.appendChild(d);setTimeout(()=>d.remove(),700);
+});
+const cf=$('cf'),cx=cf.getContext('2d');let parts=[],run=false;
+function sz(){cf.width=innerWidth;cf.height=innerHeight;}sz();addEventListener('resize',sz);
+function burst(x,y,n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const col=['#2E7D4F','#7EC8A0','#1B3A5C','#E8F0E9','#FFFFFF'];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=3+Math.random()*7;parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,r:3+Math.random()*4,c:col[i%col.length],l:1,rot:Math.random()*6,vr:(Math.random()-.5)*.4});}
+  if(!run){run=true;loop();}
+}
+function loop(){
+  cx.clearRect(0,0,cf.width,cf.height);
+  parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.99;p.l-=.012;p.rot+=p.vr;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();});
+  if(parts.length) requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,cf.width,cf.height);}
+}
+addEventListener('scroll',()=>{const d=document.documentElement,p=d.scrollTop/(d.scrollHeight-d.clientHeight||1);$('progress').style.width=(p*100)+'%';},{passive:true});
 
-    /* ===== REVEAL ON SCROLL ===== */
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
+/* ===== Init ===== */
+const q=new URLSearchParams(location.search).get('objet');
+if(q==='don'){location.replace('don.html#donner');}
+setObj(q&&OBJ[q]?q:'general',!!(q&&OBJ[q]));
+reveal(document);
 
-    /* ===== FORM: CONTACT MESSAGE ===== */
-    const fullName = document.getElementById('fullName');
-    const subject = document.getElementById('subject');
-    const message = document.getElementById('message');
-    const previewBox = document.getElementById('previewBox');
-    const chWA = document.getElementById('chWA');
-    const chMail = document.getElementById('chMail');
-    const btnSend = document.getElementById('btnSend');
-    const btnCopy = document.getElementById('btnCopy');
-    const formState = document.getElementById('formState');
-
-    let contactChannel = 'wa';
-
-    function setContactChannel(ch) {
-      contactChannel = ch;
-      chWA.classList.toggle('active', ch === 'wa');
-      chMail.classList.toggle('active', ch === 'mail');
-      btnSend.textContent = ch === 'wa' ? 'Envoyer sur WhatsApp' : 'Préparer l\'Email';
-      updateContactPreview();
-    }
-
-    chWA.addEventListener('click', () => setContactChannel('wa'));
-    chMail.addEventListener('click', () => setContactChannel('mail'));
-
-    function buildContactMessage() {
-      const n = safeText(fullName.value);
-      const s = safeText(subject.value) || 'À préciser';
-      const m = safeText(message.value);
-
-      const parts = [];
-      parts.push('Bonjour ONG Sabouyô,');
-      parts.push('Je vous contacte via le site officiel (sabouyo.org).');
-      parts.push('');
-      parts.push('- INFORMATIONS -');
-      parts.push('Nom & Prénom : ' + (n || 'Non renseigné'));
-      parts.push('Objet : ' + s);
-      parts.push('Date/Heure : ' + nowStamp());
-      parts.push('');
-      parts.push('- MESSAGE -');
-      parts.push(m || 'Merci de préciser votre demande.');
-      parts.push('');
-      parts.push('Cordialement.');
-      return parts.join('\n');
-    }
-
-    function updateContactPreview() {
-      previewBox.textContent = buildContactMessage();
-    }
-
-    ['input', 'change', 'keyup'].forEach(ev => {
-      fullName.addEventListener(ev, updateContactPreview);
-      subject.addEventListener(ev, updateContactPreview);
-      message.addEventListener(ev, updateContactPreview);
-    });
-
-    btnSend.addEventListener('click', () => {
-      const msg = buildContactMessage();
-      if (contactChannel === 'wa') {
-        window.open(waLink(msg), '_blank', 'noopener');
-        formState.textContent = '✅ WhatsApp s\'ouvre avec votre message.';
-      } else {
-        const n = safeText(fullName.value);
-        const subj = (n ? (n + ' - ') : '') + safeText(subject.value || 'Contact');
-        const mailto = `mailto:${SABOUYO_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
-        window.location.href = mailto;
-        formState.textContent = '✅ Email préparé (ouverture de votre client mail).';
-      }
-      setTimeout(() => { formState.textContent = ''; }, 2200);
-    });
-
-    btnCopy.addEventListener('click', () => copyText(buildContactMessage(), formState));
-
-    setContactChannel('wa');
-    updateContactPreview();
-
-    /* ===== FORM: JOIN/ADHÉSION ===== */
-    const skills = document.getElementById('skills');
-    const availability = document.getElementById('availability');
-    const previewJoin = document.getElementById('previewJoin');
-    const btnJoinWA = document.getElementById('btnJoinWA');
-    const btnCopyJoin = document.getElementById('btnCopyJoin');
-    const joinState = document.getElementById('joinState');
-
-    function getSelectedPoles() {
-      const items = [];
-      document.querySelectorAll('#polesList input[type="checkbox"]').forEach(cb => {
-        if (cb.checked) items.push(cb.value);
-      });
-      return items;
-    }
-
-    function buildJoinMessage() {
-      const n = safeText(fullName.value);
-      const poles = getSelectedPoles();
-      const sk = safeText(skills.value);
-      const av = safeText(availability.value);
-
-      const parts = [];
-      parts.push('Bonjour ONG Sabouyô,');
-      parts.push('Je souhaite rejoindre un pôle et m\'engager au sein de votre organisation.');
-      parts.push('Message envoyé via le site officiel (sabouyo.org).');
-      parts.push('');
-      parts.push('- IDENTITÉ -');
-      parts.push('Nom & Prénom : ' + (n || 'Non renseigné'));
-      parts.push('Date/Heure : ' + nowStamp());
-      parts.push('');
-      parts.push('- PÔLES -');
-      parts.push('Pôle(s) choisi(s) : ' + (poles.length ? poles.join(', ') : 'À préciser'));
-      parts.push('');
-      parts.push('- PROFIL -');
-      parts.push('Compétences : ' + (sk || 'À préciser'));
-      parts.push('Disponibilité : ' + (av || 'À préciser'));
-      parts.push('');
-      parts.push('Merci et cordialement.');
-      return parts.join('\n');
-    }
-
-    function updateJoinPreview() {
-      previewJoin.textContent = buildJoinMessage();
-    }
-
-    document.querySelectorAll('#polesList input[type="checkbox"]').forEach(cb => {
-      cb.addEventListener('change', updateJoinPreview);
-    });
-
-    ['input', 'change', 'keyup'].forEach(ev => {
-      fullName.addEventListener(ev, updateJoinPreview);
-      skills.addEventListener(ev, updateJoinPreview);
-      availability.addEventListener(ev, updateJoinPreview);
-    });
-
-    btnJoinWA.addEventListener('click', () => {
-      window.open(waLink(buildJoinMessage()), '_blank', 'noopener');
-      joinState.textContent = '✅ WhatsApp s\'ouvre avec votre demande d\'engagement.';
-      setTimeout(() => { joinState.textContent = ''; }, 2200);
-    });
-
-    btnCopyJoin.addEventListener('click', () => copyText(buildJoinMessage(), joinState));
-
-    updateJoinPreview();
-  </script>
-
+})();
+</script>
 </body>
 </html>
