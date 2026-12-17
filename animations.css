@@ -1,0 +1,91 @@
+/* =====================================================================
+   ONG SABOUYO - KIT D'ANIMATIONS COMMUN (animations.css) v1
+   A charger APRES le <style> de la page. Fonctionne avec animations.js
+   ===================================================================== */
+
+/* ---------- Entrée de page ---------- */
+body { animation: sabIn .7s ease both; }
+@keyframes sabIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- HERO : calques animés ---------- */
+.page-hero { isolation: isolate; }
+.page-hero-bg { top: -40px; bottom: -40px; translate: 0 var(--py, 0px); will-change: translate, transform; }
+.sab-parts { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.sab-spot { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 40%), rgba(126,200,160,.24), transparent 62%); }
+.page-hero:hover .sab-spot { opacity: 1; }
+.sab-orb { position: absolute; z-index: 1; border-radius: 50%; filter: blur(70px); pointer-events: none; animation: sabFloat 14s ease-in-out infinite; }
+.sab-orb.o1 { width: 340px; height: 340px; background: rgba(46,125,79,.55); top: -90px; left: -80px; }
+.sab-orb.o2 { width: 280px; height: 280px; background: rgba(126,200,160,.28); bottom: -80px; right: 6%; animation-delay: -6s; }
+@keyframes sabFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(46px,-34px) scale(1.18); } }
+.page-hero-inner { z-index: 2; }
+
+/* ---------- Titre : mots qui montent en cascade ---------- */
+.sab-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.sab-i { display: inline-block; }
+.sab-split .sab-i { opacity: 0; transform: translateY(115%) rotate(5deg); animation: sabWord .95s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) forwards; }
+@keyframes sabWord { to { opacity: 1; transform: none; } }
+.page-hero h1 em .sab-i { background: linear-gradient(90deg, #7EC8A0 0%, #ffffff 45%, #7EC8A0 90%); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  animation: sabWord .95s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) forwards, sabShine 5s linear 1.2s infinite; }
+@keyframes sabShine { to { background-position: -250% 0; } }
+
+/* ---------- Fil d'Ariane animé ---------- */
+.sab-bc { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sab-bc a, .sab-bc > span:last-child { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 50px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: rgba(255,255,255,.88); font-weight: 600; font-size: .78rem; text-decoration: none; transition: background .3s, transform .3s, border-color .3s, color .3s; }
+.sab-bc a svg { width: 14px; height: 14px; transition: transform .35s; }
+.sab-bc a:hover { background: var(--vert); border-color: var(--vert); color: #fff; transform: translateX(-4px); }
+.sab-bc a:hover svg { transform: scale(1.2) rotate(-8deg); }
+.sab-bc > span:last-child { background: rgba(126,200,160,.2); border-color: rgba(126,200,160,.5); color: #fff; }
+.sab-bc > span:nth-child(2) { color: rgba(255,255,255,.55); animation: sabNudge 1.8s ease-in-out infinite; }
+@keyframes sabNudge { 50% { transform: translateX(4px); } }
+
+/* ---------- Titres de section : le filet se dessine ---------- */
+.reveal .divider { width: 0; transition: width .9s cubic-bezier(.2,.8,.2,1) .35s; }
+.reveal.visible .divider { width: 48px; }
+.sec-head.reveal .divider { margin-left: auto; margin-right: auto; }
+
+/* ---------- Variantes d'apparition (à combiner avec .reveal) ---------- */
+.reveal.from-left { transform: translateX(-46px); }
+.reveal.from-right { transform: translateX(46px); }
+.reveal.zoom { transform: scale(.92); }
+.reveal.from-left.visible, .reveal.from-right.visible, .reveal.zoom.visible { transform: none; }
+
+/* ---------- Boutons : ripple + reflet ---------- */
+.btn { position: relative; overflow: hidden; }
+.btn .sab-rp { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); transform: scale(0); animation: sabRp .7s ease-out forwards; pointer-events: none; }
+@keyframes sabRp { to { transform: scale(4); opacity: 0; } }
+.btn-green::after { content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.32), transparent); transform: skewX(-20deg); animation: sabSweep 4.2s ease-in-out infinite; }
+@keyframes sabSweep { 0%,55% { left: -120%; } 100% { left: 170%; } }
+
+/* ---------- Cartes 3D ---------- */
+[data-tilt] { transition: transform .2s ease, box-shadow .3s ease; will-change: transform; }
+
+/* ---------- Barre de progression + retour en haut ---------- */
+#sabProg { position: fixed; top: 70px; left: 0; height: 4px; width: 0; z-index: 1001; background: linear-gradient(90deg, var(--vert), #7EC8A0); box-shadow: 0 0 12px rgba(126,200,160,.6); }
+.sab-top { position: fixed; right: 20px; bottom: 24px; width: 52px; height: 52px; border: 0; border-radius: 50%; cursor: pointer; z-index: 900;
+  background: var(--bleu); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 28px rgba(27,58,92,.35);
+  opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none; transition: opacity .35s, transform .35s, background .25s; }
+.sab-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.sab-top:hover { background: var(--vert); transform: translateY(-4px); }
+.sab-top svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.sab-top svg.ring circle { fill: none; stroke-width: 3; }
+.sab-top svg.ring .bg { stroke: rgba(255,255,255,.18); }
+.sab-top svg.ring .fg { stroke: #7EC8A0; stroke-linecap: round; stroke-dasharray: 151; stroke-dashoffset: 151; }
+.sab-top svg.ar { width: 20px; height: 20px; position: relative; }
+
+/* ---------- Confettis ---------- */
+#sabCf { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3000; }
+
+/* ---------- Accessibilité + mobile ---------- */
+@media (max-width: 640px) { .sab-orb { display: none; } .sab-top { right: 14px; bottom: 16px; width: 46px; height: 46px; } }
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  .sab-split .sab-i, .page-hero h1 em .sab-i { opacity: 1; transform: none; animation: none; }
+  .sab-orb, .sab-spot, .sab-parts, #sabCf { display: none; }
+  .reveal .divider { width: 48px; transition: none; }
+  .page-hero-bg { translate: none; }
+}

@@ -237,8 +237,6 @@
     .btn-wa { background: #25D366; color: #fff; box-shadow: 0 8px 22px rgba(37,211,102,.35); }
     .btn-wa:hover { background: #1ebe5b; }
     .copyrow { text-align: center; margin-top: 14px; }
-    .btn .rp { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); transform: scale(0); animation: rp .7s ease-out forwards; pointer-events: none; }
-    @keyframes rp { to { transform: scale(4); opacity: 0; } }
     .err { color: #b3261e; font-size: .85rem; font-weight: 500; text-align: center; min-height: 1.3em; margin-top: 12px; }
     .note { font-size: .8rem; color: var(--gris-l); text-align: center; margin-top: 4px; }
 
@@ -278,8 +276,6 @@
     .map-box iframe { display: block; width: 100%; height: 400px; border: 0; }
     .map-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 22px; background: #fff; }
     .map-bar p { color: var(--gris-l); font-size: .9rem; }
-    #cf { position: fixed; inset: 0; pointer-events: none; z-index: 3000; }
-    #progress { position: fixed; top: 70px; left: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--vert), #7EC8A0); z-index: 1001; }
 
     /* ===== FOOTER ===== */
     footer { background: #0F2340; color: rgba(255,255,255,0.75); padding: 60px 5% 30px; }
@@ -304,6 +300,7 @@
     @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
     @media (max-width: 480px) { .footer-bottom { flex-direction: column; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="animations.css" />
 </head>
 <body>
 
@@ -339,8 +336,6 @@
     <a href="contact.html" class="active">Contact</a>
     <a href="don.html" class="btn-don">Faire un don</a>
   </div>
-
-  <div id="progress"></div>
 
   <div class="page-hero">
     <div class="page-hero-bg" role="img" aria-label="Contactez l'ONG Sabouyô à Djougou, Bénin"></div>
@@ -483,7 +478,6 @@
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <canvas id="cf"></canvas>
 
     <!-- ===== FOOTER ===== -->
   <footer>
@@ -541,6 +535,7 @@
     </div>
   </footer>
 
+  <script src="animations.js"></script>
   <script>
 (function(){
 
@@ -620,6 +615,7 @@ burger.addEventListener('click',()=>{const o=burger.classList.toggle('open');mob
 mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');mobileMenu.classList.remove('open');burger.setAttribute('aria-expanded',false);}));
 async function getCSV(url){const r=await fetch(url);if(!r.ok) throw new Error('csv');return parseCSV(await r.text());}
 
+const burst=(x,y,n)=>SAB.burst(x,y,n),tilt=el=>SAB.tilt(el);
 const WA='22997917777',MAIL='ongsabouyo@yahoo.com',T0=Date.now();
 const OBJ={
   general:{t:'Question générale',intro:'Je vous contacte via le site officiel (sabouyo.org).',x:null,req:true},
@@ -715,33 +711,7 @@ function openState(){
 }
 openState();setInterval(openState,60000);
 
-/* ===== Effets ===== */
-function tilt(el){
-  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg) translateY(-3px)';});
-  el.addEventListener('mouseleave',()=>{el.style.transform='';});
-}
 document.querySelectorAll('a.obj').forEach(tilt);
-document.addEventListener('click',e=>{
-  const b=e.target.closest('.btn');if(!b) return;
-  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');
-  d.className='rp';d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
-  b.appendChild(d);setTimeout(()=>d.remove(),700);
-});
-const cf=$('cf'),cx=cf.getContext('2d');let parts=[],run=false;
-function sz(){cf.width=innerWidth;cf.height=innerHeight;}sz();addEventListener('resize',sz);
-function burst(x,y,n){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const col=['#2E7D4F','#7EC8A0','#1B3A5C','#E8F0E9','#FFFFFF'];
-  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=3+Math.random()*7;parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,r:3+Math.random()*4,c:col[i%col.length],l:1,rot:Math.random()*6,vr:(Math.random()-.5)*.4});}
-  if(!run){run=true;loop();}
-}
-function loop(){
-  cx.clearRect(0,0,cf.width,cf.height);
-  parts=parts.filter(p=>p.l>0);
-  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.99;p.l-=.012;p.rot+=p.vr;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();});
-  if(parts.length) requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,cf.width,cf.height);}
-}
-addEventListener('scroll',()=>{const d=document.documentElement,p=d.scrollTop/(d.scrollHeight-d.clientHeight||1);$('progress').style.width=(p*100)+'%';},{passive:true});
 
 /* ===== Init ===== */
 const q=new URLSearchParams(location.search).get('objet');
