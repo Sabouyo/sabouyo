@@ -234,6 +234,12 @@
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     .pv-l { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--vert); margin-bottom: 8px; }
     .pv-box { background: #F5F7F2; border: 1.5px dashed #c9d6c6; border-radius: 16px; padding: 16px 18px; font-size: .84rem; line-height: 1.7; color: #4a5a52; white-space: pre-wrap; max-height: 260px; overflow: auto; margin-bottom: 22px; }
+    .direct { margin-bottom: 16px; text-align: center; }
+    .direct .btn { width: 100%; justify-content: center; padding: 17px 22px; font-size: 1rem; position: relative; overflow: hidden; }
+    .direct .or { font-size: .8rem; color: var(--gris-l); margin-top: 12px; }
+    .btn[disabled] { opacity: .75; cursor: wait; }
+    .spin { display: inline-block; width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; margin-right: 10px; animation: spinR .7s linear infinite; vertical-align: -3px; }
+    @keyframes spinR { to { transform: rotate(360deg); } }
     .send { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 560px) { .send { grid-template-columns: 1fr; } }
     .send .btn, .acts .btn { position: relative; overflow: hidden; padding: 15px 22px; }
@@ -375,7 +381,7 @@
       <div class="form-box reveal" id="formBox">
         <div class="done" id="done" aria-live="polite">
           <svg class="ck" viewBox="0 0 100 100"><circle cx="50" cy="50" r="41"/><path d="M32 52l12 12 24-26"/></svg>
-          <h3>Votre message est prêt !</h3>
+          <h3 id="doneH">Votre message est prêt !</h3>
           <p id="doneTxt">Il s'ouvre dans votre application. Il ne reste qu'à l'envoyer.</p>
           <span class="refb" id="doneRef"></span>
           <div class="acts">
@@ -385,7 +391,7 @@
         </div>
 
         <h3 id="fT">Question générale</h3>
-        <p class="sub">Remplissez les champs, vérifiez l'aperçu, puis envoyez par WhatsApp ou e-mail.</p>
+        <p class="sub" id="subTxt">Remplissez les champs, vérifiez l'aperçu, puis envoyez par WhatsApp ou e-mail.</p>
 
         <div class="fg two">
           <div><label for="cn" style="display:block;font-weight:600;font-size:.85rem;color:var(--bleu);margin-bottom:8px">Nom et prénom</label><input type="text" id="cn" placeholder="Votre nom complet" autocomplete="name"></div>
@@ -431,13 +437,17 @@
         <div class="pv-l">Aperçu du message qui sera envoyé</div>
         <div class="pv-box" id="pv"></div>
 
+        <div class="direct" id="direct" hidden>
+          <button class="btn btn-green" id="bSend" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>Envoyer le message</button>
+          <p class="or">ou ouvrir le message dans votre application</p>
+        </div>
         <div class="send">
           <button class="btn btn-wa" id="bWa" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.5A9 9 0 1 1 21 12z"/></svg>Envoyer par WhatsApp</button>
           <button class="btn btn-green" id="bMail" type="button">✉ Envoyer par e-mail</button>
         </div>
         <div class="copyrow"><button class="btn btn-line" id="bCopy" type="button">Copier le message</button></div>
         <div class="err" id="err" role="alert"></div>
-        <p class="note">Votre messagerie ou WhatsApp s'ouvre avec le message prêt, il ne reste qu'à l'envoyer.</p>
+        <p class="note" id="noteTxt">Votre messagerie ou WhatsApp s'ouvre avec le message prêt, il ne reste qu'à l'envoyer.</p>
       </div>
 
       <aside class="info" aria-label="Coordonnées">
@@ -620,6 +630,8 @@ async function getCSV(url){const r=await fetch(url);if(!r.ok) throw new Error('c
 
 const burst=(x,y,n)=>SAB.burst(x,y,n),tilt=el=>SAB.tilt(el);
 const WA='22997917777',MAIL='ongsabouyo@yahoo.com',T0=Date.now();
+/* Lien du script Google (voir FICHE_CONFIG.txt). Vide = envoi par WhatsApp ou e-mail seulement. */
+const SCRIPT_URL='';
 const OBJ={
   general:{t:'Question générale',intro:'Je vous contacte via le site officiel (sabouyo.org).',x:null,req:true},
   adhesion:{t:'Adhésion à l\'ONG',intro:'Je souhaite adhérer à l\'ONG Sabouyô et rejoindre un pôle.',x:'x-poles',req:false},
@@ -684,9 +696,46 @@ function go(kind,ev){
 }
 function showDone(kind){
   $('doneRef').textContent='Réf : '+ref;
-  $('doneTxt').textContent=kind==='wa'?'WhatsApp s\'ouvre avec votre message. Il ne reste qu\'à l\'envoyer.':'Votre messagerie s\'ouvre avec votre message. Il ne reste qu\'à l\'envoyer.';
+  const d=kind==='direct';
+  $('doneH').textContent=d?'Message envoyé !':'Votre message est prêt !';
+  $('doneTxt').textContent=d?'L\'ONG Sabouyô a bien reçu votre message. Gardez cette référence au cas où.':kind==='wa'?'WhatsApp s\'ouvre avec votre message. Il ne reste qu\'à l\'envoyer.':'Votre messagerie s\'ouvre avec votre message. Il ne reste qu\'à l\'envoyer.';
+  $('reopen').style.display=d?'none':'';
   $('done').classList.add('show');
 }
+/* ===== Envoi direct (script Google) ===== */
+let sending=false;
+const bSend=$('bSend');
+if(SCRIPT_URL){
+  $('direct').hidden=false;
+  $('subTxt').textContent='Remplissez les champs, vérifiez l\'aperçu, puis envoyez. L\'ONG reçoit votre message directement.';
+  $('noteTxt').textContent='Vous pouvez aussi ouvrir le message dans WhatsApp ou votre messagerie.';
+}
+async function sendDirect(ev){
+  if(sending) return;
+  const ok=check();if(!ok) return;
+  if(ok==='bot'){showDone('direct');return;}
+  sending=true;bSend.disabled=true;
+  const label=bSend.innerHTML;bSend.innerHTML='<span class="spin"></span>Envoi en cours...';
+  const poleOk=obj==='adhesion'||obj==='benevolat';
+  const data={ref:ref,objet:OBJ[obj].t,nom:clean($('cn').value),contact:clean($('cc').value),
+    poles:poleOk?poles().join(', '):'',competences:poleOk?clean($('sk').value):'',disponibilite:poleOk?clean($('av').value):'',
+    organisation:obj==='partenariat'?clean($('org').value):'',type:obj==='partenariat'?$('ptype').value:'',
+    media:obj==='presse'?clean($('media').value):'',delai:obj==='presse'?clean($('delai').value):'',
+    message:clean($('cm').value),website:$('website').value};
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),15000);
+  try{
+    const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(data),signal:ctrl.signal});
+    const j=await r.json();
+    if(!j.ok) throw new Error(j.erreur||'echec');
+    $('err').textContent='';
+    burst(ev.clientX,ev.clientY,70);showDone('direct');
+  }catch(e){
+    $('err').textContent=(e&&e.message==='trop')?'Trop de messages en ce moment, réessayez dans une minute.':'Envoi impossible pour le moment. Utilisez WhatsApp ou l\'e-mail ci-dessous.';
+  }finally{
+    clearTimeout(tm);sending=false;bSend.disabled=false;bSend.innerHTML=label;
+  }
+}
+bSend.addEventListener('click',sendDirect);
 $('bWa').addEventListener('click',e=>go('wa',e));
 $('bMail').addEventListener('click',e=>go('mail',e));
 $('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(build());}catch(e){const x=document.createElement('textarea');x.value=build();document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(_){}x.remove();}toast('Message copié');});
