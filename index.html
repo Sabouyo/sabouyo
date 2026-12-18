@@ -67,7 +67,10 @@
   </script>
 
   <!-- ===== FAVICON & THEME ===== -->
-  <link rel="icon" type="image/jpeg" href="favicon.jpeg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#1B3A5C" />
 
   <!-- ===== FONTS ===== -->
@@ -130,7 +133,7 @@
 
     /* ===== HERO ===== */
     .hero { position: relative; height: 100vh; min-height: 600px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background: url('hero.jpeg') center/cover no-repeat; animation: kenburns 26s ease-in-out infinite alternate; will-change: transform; }
+    .hero-bg { position: absolute; inset: 0; background: url('hero.webp') center/cover no-repeat; animation: kenburns 26s ease-in-out infinite alternate; will-change: transform; }
     .hero-overlay { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(27,58,92,0.88) 0%, rgba(27,58,92,0.72) 50%, rgba(46,125,79,0.60) 100%); }
     .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 24px; }
     .hero-eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.3); padding: 5px 14px; border-radius: 20px; }
@@ -400,12 +403,13 @@
   </style>
   <link rel="stylesheet" href="animations.css" />
   <script>try{if(!sessionStorage.getItem('sabIntro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');}}catch(e){}</script>
+  <link rel="preload" as="image" href="hero.webp" type="image/webp" />
 </head>
 <body>
   <div id="intro" role="dialog" aria-label="Ouverture du site de l'ONG Sabouyô">
     <div class="in-pan in-l"></div><div class="in-pan in-r"></div>
     <div class="in-box">
-      <div class="in-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="in-c0" cx="60" cy="60" r="54"/><circle class="in-c1" cx="60" cy="60" r="54"/></svg><img src="logo.jpeg" alt="" width="84" height="84" /></div>
+      <div class="in-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="in-c0" cx="60" cy="60" r="54"/><circle class="in-c1" cx="60" cy="60" r="54"/></svg><img src="logo.webp" alt="" width="84" height="84" /></div>
       <div class="in-name">ONG Sabouyô</div>
       <div class="in-tag">Paix · Égalité · Développement</div>
     </div>
@@ -428,7 +432,7 @@
   <!-- NAV -->
   <nav id="navbar">
     <a href="index.html" class="nav-logo">
-      <img src="logo.jpeg" alt="Logo ONG Sabouyô - Organisation pour la paix et le développement au Bénin" />
+      <img src="logo.webp" alt="Logo ONG Sabouyô - Organisation pour la paix et le développement au Bénin" />
       <span>ONG Sabouyô</span>
     </a>
     <ul class="nav-links">
@@ -681,7 +685,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img loading="lazy" src="logo.jpeg" alt="ONG Sabouyô - Paix, Environnement, Développement, Bénin" />
+        <img loading="lazy" src="logo.webp" alt="ONG Sabouyô - Paix, Environnement, Développement, Bénin" />
         <p>Promouvoir la paix, l'égalité et le développement durable dans les départements au Bénin.</p>
         <div class="footer-contact-item"><span><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><span>Quartier Baparape, Arrondissement III, Djougou, Donga</span></div>
         <div class="footer-contact-item"><span><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span>97 91 77 77 &nbsp;/&nbsp; 96 75 57 05</span></div>
