@@ -198,7 +198,7 @@
     .sec-head .section-sub { margin: 0 auto; }
     .sec-head .divider { margin: 16px auto 0; }
     .ap-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: start; }
-    @media (max-width: 960px) { .ap-grid { grid-template-columns: 1fr; gap: 48px; } }
+    @media (max-width: 960px) { .ap-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
     .histoire-text p { color: var(--gris-l); line-height: 1.85; margin-bottom: 18px; }
     .hl { position: relative; background: linear-gradient(135deg, var(--vert-p), #fff); border: 1px solid #dbe7dc; border-radius: 20px; padding: 30px 28px 24px 36px; margin: 26px 0; overflow: hidden; }
     .hl::before { content: "\201C"; position: absolute; top: -14px; left: 16px; font: 700 7rem var(--serif); line-height: 1; color: rgba(46,125,79,.18); }
@@ -219,7 +219,7 @@
     .timeline-item p { color: var(--gris-l); font-size: .92rem; line-height: 1.75; }
 
     .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 44px; }
-    @media (max-width: 860px) { .mv-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .mv-grid { grid-template-columns: minmax(0, 1fr); } }
     .mv-card { position: relative; border-radius: 26px; padding: 44px 38px; color: #fff; overflow: hidden; box-shadow: 0 22px 50px rgba(27,58,92,.25); }
     .mv-card.m1 { background: linear-gradient(135deg, var(--bleu), #24517f); }
     .mv-card.m2 { background: linear-gradient(135deg, #1f6b45, var(--vert)); }
@@ -233,13 +233,13 @@
     .stats { background: linear-gradient(135deg, #0F2340, var(--bleu)); color: #fff; padding: 64px 5%; position: relative; overflow: hidden; }
     .stats::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(126,200,160,.25), transparent 70%); top: -150px; left: -100px; animation: sabFloat 14s ease-in-out infinite; }
     .stats-g { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin: 0 auto; text-align: center; }
-    @media (max-width: 560px) { .stats-g { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .stats-g { grid-template-columns: minmax(0, 1fr); } }
     .stat b { display: block; font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 4.2rem); color: #7EC8A0; line-height: 1; }
     .stat span { display: block; margin-top: 10px; color: rgba(255,255,255,.82); font-size: .92rem; }
 
     .obj-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
-    @media (max-width: 960px) { .obj-g { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .obj-g { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .obj-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .obj-g { grid-template-columns: minmax(0, 1fr); } }
     .obj-card { position: relative; background: #fff; border: 1px solid #e6ece3; border-radius: 20px; padding: 30px 26px; box-shadow: var(--ombre); overflow: hidden; transition: box-shadow .3s, border-color .3s; }
     .obj-card::after { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--vert), #7EC8A0); transition: width .5s; }
     .obj-card:hover::after { width: 100%; }
@@ -250,8 +250,8 @@
     .obj-card p { color: var(--gris-l); font-size: .9rem; line-height: 1.75; }
 
     .val-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
-    @media (max-width: 960px) { .val-g { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .val-g { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .val-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .val-g { grid-template-columns: minmax(0, 1fr); } }
     .valeur-card { text-align: center; background: #fff; border: 1px solid #e6ece3; border-radius: 22px; padding: 36px 22px; box-shadow: var(--ombre); transition: box-shadow .3s, border-color .3s; }
     .valeur-card:hover { box-shadow: 0 18px 44px rgba(46,125,79,.2); border-color: var(--vert); }
     .valeur-icon { width: 80px; height: 80px; margin: 0 auto 18px; border-radius: 50%; background: var(--vert-p); display: grid; place-items: center; font-size: 2.2rem; transition: transform .5s, background .3s; }
@@ -292,8 +292,8 @@
     .footer-bottom a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
     .footer-bottom a:hover { color: #7EC8A0; }
 
-    @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
     @media (max-width: 480px) { .footer-bottom { flex-direction: column; text-align: center; } }
   </style>
   <link rel="stylesheet" href="animations.css" />

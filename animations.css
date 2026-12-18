@@ -89,3 +89,9 @@ body { animation: sabIn .7s ease both; }
   .reveal .divider { width: 48px; transition: none; }
   .page-hero-bg { translate: none; }
 }
+
+/* ===== Anti-debordement horizontal (mobile) ===== */
+html, body { overflow-x: clip; }
+@media (max-width: 960px) {
+  .reveal.from-left, .reveal.from-right { transform: translateY(30px); }
+}

@@ -247,9 +247,9 @@
     .btn-primary { background: var(--vert); color: #fff; padding: 14px 32px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: background 0.2s, transform 0.15s; display: inline-block; }
     .btn-primary:hover { background: #246040; transform: translateY(-2px); }
 
-    @media (max-width: 1024px) { .eng-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 760px) { .fm-box { grid-template-columns: 1fr; } .fm-photo { min-height: 320px; } .fm-body { padding: 28px 24px; } }
-    @media (max-width: 600px) { .team { grid-template-columns: repeat(2, 1fr); gap: 14px; } .mb.lead { grid-column: span 2; aspect-ratio: 4 / 5; } .mb-info { padding: 14px; } .mb-nom { font-size: .98rem; } .mb.lead .mb-nom { font-size: 1.35rem; } .eng-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1024px) { .eng-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .fm-box { grid-template-columns: minmax(0, 1fr); } .fm-photo { min-height: 320px; } .fm-body { padding: 28px 24px; } }
+    @media (max-width: 600px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .mb.lead { grid-column: span 2; aspect-ratio: 4 / 5; } .mb-info { padding: 14px; } .mb-nom { font-size: .98rem; } .mb.lead .mb-nom { font-size: 1.35rem; } .eng-grid { grid-template-columns: minmax(0, 1fr); } }
     /* ===== ANIMATIONS EQUIPE ===== */
     .mb .ini { z-index: -3; }
     .mb img { opacity: 0; filter: blur(10px); transition: transform 1s ease, opacity .9s ease, filter .9s ease; }
@@ -307,8 +307,8 @@
     .footer-bottom a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
     .footer-bottom a:hover { color: #7EC8A0; }
 
-    @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) { .nav-links { display: none; } .burger { display: flex; } section { padding: 60px 5%; } section.main { padding: 40px 5% 70px; } .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
     @media (max-width: 480px) { .footer-bottom { flex-direction: column; text-align: center; } }
   </style>
   <link rel="stylesheet" href="animations.css" />
