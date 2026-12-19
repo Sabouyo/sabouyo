@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B1F4D">
+<title>Administration - AL HASHIM</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600&family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ad">
+
+<header class="ad-top">
+  <div class="ad-in">
+    <a class="ad-brand" href="index.html" title="Voir le site"><img src="logo.jpg" alt="" width="34" height="34"><span>AL HASHIM <small>Administration</small></span></a>
+    <button type="button" class="ad-btn light" id="adLogout" hidden>Se déconnecter</button>
+  </div>
+</header>
+
+<div class="ad-demo" id="adDemo" hidden>MODE DÉMO : les données sont fictives et ne sont pas enregistrées. Mot de passe de démonstration : <b>demo</b></div>
+
+<main class="ad-wrap">
+
+  <!-- Connexion -->
+  <section class="ad-card ad-login" id="adLogin">
+    <h1>Connexion</h1>
+    <p class="ad-muted">Espace réservé à l'équipe du centre.</p>
+    <form id="adLoginForm" novalidate>
+      <div class="fld"><label for="adPass">Mot de passe</label><input id="adPass" type="password" autocomplete="current-password" required></div>
+      <div class="ins-err" id="adLoginErr" role="alert"></div>
+      <button type="submit" class="btn btn-royal" id="adLoginBtn">Se connecter</button>
+    </form>
+  </section>
+
+  <!-- Tableau de bord -->
+  <section id="adPanel" hidden>
+    <nav class="ad-tabs" aria-label="Sections">
+      <button type="button" class="on">Actualités</button>
+      <button type="button" disabled title="Bientôt">Galerie <small>bientôt</small></button>
+      <button type="button" disabled title="Bientôt">Inscriptions <small>bientôt</small></button>
+    </nav>
+
+    <div id="adListView">
+      <div class="ad-bar">
+        <h2>Actualités</h2>
+        <button type="button" class="btn btn-royal" id="adNew">+ Nouvelle actualité</button>
+      </div>
+      <p class="ad-muted" id="adState">Chargement...</p>
+      <div class="ad-list" id="adList"></div>
+    </div>
+
+    <div id="adEditView" hidden>
+      <div class="ad-bar">
+        <h2 id="adEditTitle">Nouvelle actualité</h2>
+        <button type="button" class="ad-btn" id="adCancel">Retour à la liste</button>
+      </div>
+      <form class="ad-card" id="adForm" novalidate>
+        <div class="fgrid">
+          <div class="fld full"><label for="f_titre">Titre <span class="req">*</span></label><input id="f_titre" name="titre" maxlength="120" required><span class="err"></span></div>
+          <div class="fld"><label for="f_date">Date <span class="req">*</span></label><input id="f_date" name="date" type="date" required><span class="err"></span></div>
+          <div class="fld"><label for="f_cat">Catégorie <span class="req">*</span></label>
+            <select id="f_cat" name="categorie" required><option value="annonces">Annonces</option><option value="evenements">Événements</option><option value="vie">Vie du centre</option></select><span class="err"></span></div>
+          <div class="fld full"><label for="f_resume">Résumé court <span class="req">*</span> <span class="opt" id="cntResume">0/300</span></label><textarea id="f_resume" name="resume" maxlength="300" rows="3" required></textarea><span class="err"></span></div>
+          <div class="fld full"><label for="f_contenu">Texte complet <span class="req">*</span> <span class="opt">(un retour à la ligne = un nouveau paragraphe)</span></label><textarea id="f_contenu" name="contenu" maxlength="4000" rows="9" required></textarea><span class="err"></span></div>
+          <div class="fld full"><label for="f_image">Lien de la photo <span class="opt">(facultatif, lien https ou lien de partage Google Drive)</span></label><input id="f_image" name="image" type="url" maxlength="500" placeholder="https://"><span class="err"></span></div>
+        </div>
+        <div class="ad-checks">
+          <label class="ad-check"><input type="checkbox" name="une"> Mettre à la une</label>
+          <label class="ad-check"><input type="checkbox" name="publie" checked> Publiée (visible sur le site)</label>
+        </div>
+        <div class="ins-err" id="adFormErr" role="alert"></div>
+        <div class="ad-form-actions">
+          <button type="submit" class="btn btn-royal" id="adSave">Enregistrer</button>
+          <button type="button" class="ad-btn" id="adCancel2">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="ad-toast" id="adToast" role="status" aria-live="polite" hidden></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
