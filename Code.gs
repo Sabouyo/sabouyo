@@ -10,7 +10,7 @@
  */
 
 const CONFIG = {
-  EMAIL_ONG: 'ongsabouyo@yahoo.fr',
+  EMAIL_ONG: 'ongsabouyo@yahoo.com',
   NOM_EXPEDITEUR: 'Site ONG Sabouyô',
   ONGLET: 'Messages',
   ID_CLASSEUR: '',          // vide = le classeur auquel ce script est attaché
