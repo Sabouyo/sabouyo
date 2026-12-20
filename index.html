@@ -400,7 +400,8 @@
     .section-cta::after { width: 460px; height: 460px; bottom: -210px; right: -100px; background: radial-gradient(circle, rgba(217,164,65,.28), transparent 65%); animation-delay: -6s; }
     @media (max-width: 640px) { .hf1, .hf2, .hf3 { translate: none; } }
     @media (prefers-reduced-motion: reduce) { #intro { display: none !important; } .hero-bg, .hero-content { translate: none; } .hero-content { opacity: 1; } }
-  </style>
+      @media (max-width: 1100px) { .nav-links { display: none; } .burger { display: flex; } }
+</style>
   <link rel="stylesheet" href="animations.css" />
   <script>try{if(!sessionStorage.getItem('sabIntro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');}}catch(e){}</script>
   <link rel="preload" as="image" href="hero.webp" type="image/webp" />
@@ -438,6 +439,7 @@
     <ul class="nav-links">
       <li><a href="index.html" class="active">Accueil</a></li>
       <li><a href="apropos.html">À propos</a></li>
+      <li><a href="realisations.html">Réalisations</a></li>
       <li><a href="statuts.html">Statuts</a></li>
       <li><a href="equipe.html">Équipe</a></li>
       <li><a href="actualites.html">Actualités</a></li>
@@ -454,6 +456,7 @@
   <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menu mobile">
     <a href="index.html">Accueil</a>
     <a href="apropos.html">À propos</a>
+    <a href="realisations.html">Réalisations</a>
     <a href="statuts.html">Statuts</a>
     <a href="equipe.html">Équipe</a>
     <a href="actualites.html">Actualités</a>
@@ -702,6 +705,7 @@
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="apropos.html">À propos</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
           <li><a href="statuts.html">Statuts légaux</a></li>
           <li><a href="equipe.html">Notre équipe</a></li>
           <li><a href="actualites.html">Actualités</a></li>
