@@ -239,6 +239,7 @@
 
     .obj-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
     @media (max-width: 960px) { .obj-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 961px) { .obj-g .obj-card:last-child:nth-child(3n+1) { grid-column: 2; } }
     @media (max-width: 600px) { .obj-g { grid-template-columns: minmax(0, 1fr); } }
     .obj-card { position: relative; background: #fff; border: 1px solid #e6ece3; border-radius: 20px; padding: 30px 26px; box-shadow: var(--ombre); overflow: hidden; transition: box-shadow .3s, border-color .3s; }
     .obj-card::after { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--vert), #7EC8A0); transition: width .5s; }
@@ -249,9 +250,11 @@
     .obj-card h4 { font-family: var(--serif); font-size: 1.08rem; color: var(--bleu); margin-bottom: 8px; line-height: 1.35; }
     .obj-card p { color: var(--gris-l); font-size: .9rem; line-height: 1.75; }
 
-    .val-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
+    .val-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
     @media (max-width: 960px) { .val-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .val-g { grid-template-columns: minmax(0, 1fr); } }
+    .app-g { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 44px; }
+    .app-g .valeur-card { flex: 1 1 280px; max-width: 360px; }
     .valeur-card { text-align: center; background: #fff; border: 1px solid #e6ece3; border-radius: 22px; padding: 36px 22px; box-shadow: var(--ombre); transition: box-shadow .3s, border-color .3s; }
     .valeur-card:hover { box-shadow: 0 18px 44px rgba(46,125,79,.2); border-color: var(--vert); }
     .valeur-icon { width: 80px; height: 80px; margin: 0 auto 18px; border-radius: 50%; background: var(--vert-p); display: grid; place-items: center; font-size: 2.2rem; transition: transform .5s, background .3s; }
@@ -376,17 +379,17 @@
         <div class="divider"></div>
       </div>
       <div class="mv-grid">
-        <div class="mv-card m1 reveal from-left" data-tilt><div class="mv-ic">🎯</div><h3>Notre mission</h3><p>Soutenir les jeunes et les femmes du Bénin en luttant contre l'extrémisme violent, en promouvant l'égalité des genres, en renforçant la protection des personnes vulnérables et en encourageant l'entrepreneuriat vert - pour favoriser leur participation active et épanouissante dans la société.</p></div>
-        <div class="mv-card m2 reveal from-right" data-tilt><div class="mv-ic">🌟</div><h3>Notre vision</h3><p>Un Bénin où chaque femme et chaque jeune vit dans la paix, la dignité et la satisfaction - <em>sabouyô</em> - d'un avenir bâti sur l'égalité, la cohésion sociale et le développement durable, dans le respect de l'environnement et des droits fondamentaux.</p></div>
+        <div class="mv-card m1 reveal from-left" data-tilt><div class="mv-ic">🎯</div><h3>Notre mission</h3><p>Promouvoir la paix, prévenir les conflits et renforcer la cohésion sociale à travers l'éducation citoyenne, l'autonomisation des jeunes et des femmes, la médiation communautaire, la promotion de l'entrepreneuriat vert et la participation inclusive des populations.</p></div>
+        <div class="mv-card m2 reveal from-right" data-tilt><div class="mv-ic">🌟</div><h3>Notre vision</h3><p>Construire des communautés inclusives, résilientes, pacifiques et solidaires où les femmes et les jeunes sont des acteurs majeurs du développement durable et participent activement à la consolidation de la paix et à la promotion du vivre-ensemble.</p></div>
       </div>
     </div>
   </section>
 
   <section class="stats" aria-label="Sabouyô en un coup d'œil">
     <div class="stats-g">
-      <div class="stat reveal"><b data-count="9">0</b><span>objectifs spécifiques</span></div>
+      <div class="stat reveal"><b data-count="10">0</b><span>objectifs spécifiques</span></div>
       <div class="stat reveal" style="--i:1"><b data-count="4">0</b><span>axes d'action</span></div>
-      <div class="stat reveal" style="--i:2"><b data-count="4">0</b><span>valeurs fondamentales</span></div>
+      <div class="stat reveal" style="--i:2"><b data-count="6">0</b><span>valeurs fondamentales</span></div>
     </div>
   </section>
 
@@ -394,11 +397,11 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="section-label">Ce que nous faisons concrètement</p>
-        <h2 class="section-title" id="obj-title">Nos 9 objectifs spécifiques</h2>
+        <h2 class="section-title" id="obj-title">Nos 10 objectifs spécifiques</h2>
         <div class="divider"></div>
         <p class="section-sub">Chaque objectif est une réponse directe aux défis vécus par les communautés du département de la Donga et au-delà.</p>
       </div>
-      <div class="obj-g"><div class="obj-card reveal" data-tilt style="--i:0"><div class="obj-num">01</div><h4>Lutter contre l'extrémisme violent</h4><p>Prévenir la radicalisation et promouvoir des alternatives pacifiques pour les jeunes exposés.</p></div><div class="obj-card reveal" data-tilt style="--i:1"><div class="obj-num">02</div><h4>Combattre l'immigration clandestine</h4><p>Sensibiliser et créer des opportunités locales pour réduire les migrations dangereuses.</p></div><div class="obj-card reveal" data-tilt style="--i:2"><div class="obj-num">03</div><h4>Promouvoir la paix et la cohésion sociale</h4><p>Renforcer le dialogue intercommunautaire et la culture de la non-violence.</p></div><div class="obj-card reveal" data-tilt style="--i:0"><div class="obj-num">04</div><h4>Promouvoir la démocratie et la bonne gouvernance</h4><p>Éduquer les citoyens à leurs droits et responsabilités pour une participation civique active.</p></div><div class="obj-card reveal" data-tilt style="--i:1"><div class="obj-num">05</div><h4>Protéger les personnes vulnérables</h4><p>Mettre en place des mécanismes concrets de protection pour les personnes les plus à risque.</p></div><div class="obj-card reveal" data-tilt style="--i:2"><div class="obj-num">06</div><h4>Promouvoir le leadership féminin</h4><p>Accompagner les femmes à prendre leur place dans les espaces de décision publics et privés.</p></div><div class="obj-card reveal" data-tilt style="--i:0"><div class="obj-num">07</div><h4>Santé sexuelle et reproductive</h4><p>Favoriser l'accès à l'information sur la santé reproductive, l'égalité et l'équité de genre.</p></div><div class="obj-card reveal" data-tilt style="--i:1"><div class="obj-num">08</div><h4>Lutter contre les violences basées sur le genre</h4><p>Prévenir et accompagner les victimes de violences sexistes et sexuelles dans les communautés.</p></div><div class="obj-card reveal" data-tilt style="--i:2"><div class="obj-num">09</div><h4>Entrepreneuriat vert et environnement</h4><p>Encourager les initiatives durables chez les jeunes tout en préservant l'environnement naturel.</p></div></div>
+      <div class="obj-g"><div class="obj-card reveal" data-tilt style="--i:0"><div class="obj-num">01</div><h4>Lutter contre l'extrémisme violent</h4><p>Prévenir la radicalisation et promouvoir des alternatives pacifiques pour les jeunes exposés.</p></div><div class="obj-card reveal" data-tilt style="--i:1"><div class="obj-num">02</div><h4>Lutter contre l'immigration clandestine</h4><p>Sensibiliser et créer des opportunités locales pour réduire les migrations dangereuses.</p></div><div class="obj-card reveal" data-tilt style="--i:2"><div class="obj-num">03</div><h4>Promouvoir la paix et la cohésion sociale</h4><p>Renforcer le dialogue intercommunautaire et la culture de la non-violence.</p></div><div class="obj-card reveal" data-tilt style="--i:0"><div class="obj-num">04</div><h4>Promouvoir la citoyenneté, la démocratie et la bonne gouvernance</h4><p>Éduquer les citoyens à leurs droits et responsabilités pour une participation civique active.</p></div><div class="obj-card reveal" data-tilt style="--i:1"><div class="obj-num">05</div><h4>Renforcer la protection des personnes vulnérables</h4><p>Mettre en place des mécanismes concrets de protection pour les personnes les plus à risque.</p></div><div class="obj-card reveal" data-tilt style="--i:2"><div class="obj-num">06</div><h4>Promouvoir le leadership féminin et l'autonomisation des femmes</h4><p>Accompagner les femmes à prendre leur place dans les espaces de décision publics et privés.</p></div><div class="obj-card reveal" data-tilt style="--i:0"><div class="obj-num">07</div><h4>Favoriser la connaissance en santé sexuelle et reproductive</h4><p>Faciliter l'accès à une information fiable sur la santé sexuelle et reproductive.</p></div><div class="obj-card reveal" data-tilt style="--i:1"><div class="obj-num">08</div><h4>Promouvoir l'égalité et l'équité de genre</h4><p>Faire reculer les inégalités entre femmes et hommes dans les familles, les communautés et les institutions.</p></div><div class="obj-card reveal" data-tilt style="--i:2"><div class="obj-num">09</div><h4>Lutter contre les violences basées sur le genre</h4><p>Prévenir et accompagner les victimes de violences sexistes et sexuelles dans les communautés.</p></div><div class="obj-card reveal" data-tilt style="--i:0"><div class="obj-num">10</div><h4>Promouvoir l'entrepreneuriat vert</h4><p>Encourager les initiatives durables chez les jeunes tout en préservant l'environnement naturel.</p></div></div>
     </div>
   </section>
 
@@ -409,11 +412,22 @@
         <h2 class="section-title" id="valeurs-title">Nos valeurs fondamentales</h2>
         <div class="divider"></div>
       </div>
-      <div class="val-g"><div class="valeur-card reveal" data-tilt style="--i:0"><div class="valeur-icon">☮️</div><h4>Paix</h4><p>La paix n'est pas l'absence de conflit, c'est la capacité à construire ensemble malgré nos différences.</p></div><div class="valeur-card reveal" data-tilt style="--i:1"><div class="valeur-icon">⚖️</div><h4>Égalité</h4><p>Chaque personne, femme ou homme, jeune ou adulte, mérite les mêmes droits, les mêmes chances et la même dignité.</p></div><div class="valeur-card reveal" data-tilt style="--i:2"><div class="valeur-icon">🌿</div><h4>Durabilité</h4><p>Nous agissons aujourd'hui avec la responsabilité de préserver les ressources et les opportunités pour les générations futures.</p></div><div class="valeur-card reveal" data-tilt style="--i:3"><div class="valeur-icon">🤝</div><h4>Solidarité</h4><p>La force d'une communauté se mesure à la façon dont elle prend soin de ses membres les plus vulnérables.</p></div></div>
+      <div class="val-g"><div class="valeur-card reveal" data-tilt style="--i:0"><div class="valeur-icon">☮️</div><h4>Paix</h4><p>La paix n'est pas l'absence de conflit, c'est la capacité à construire ensemble malgré nos différences.</p></div><div class="valeur-card reveal" data-tilt style="--i:1"><div class="valeur-icon">🤝</div><h4>Solidarité</h4><p>La force d'une communauté se mesure à la façon dont elle prend soin de ses membres les plus vulnérables.</p></div><div class="valeur-card reveal" data-tilt style="--i:2"><div class="valeur-icon">🛡️</div><h4>Intégrité</h4><p>Nous agissons avec honnêteté, transparence et redevabilité envers nos communautés, nos membres et nos partenaires.</p></div><div class="valeur-card reveal" data-tilt style="--i:0"><div class="valeur-icon">🌍</div><h4>Inclusion</h4><p>Les femmes, les jeunes et les personnes vulnérables sont au cœur de nos actions : personne n'est laissé de côté.</p></div><div class="valeur-card reveal" data-tilt style="--i:1"><div class="valeur-icon">💬</div><h4>Dialogue</h4><p>Nous privilégions l'écoute, la médiation et la concertation pour prévenir les tensions et construire des solutions communes.</p></div><div class="valeur-card reveal" data-tilt style="--i:2"><div class="valeur-icon">⚖️</div><h4>Respect de la dignité humaine</h4><p>Chaque personne mérite le respect et les mêmes chances, quels que soient son sexe, son âge, son origine ou sa condition.</p></div></div>
     </div>
   </section>
 
-  <section class="cta-ap" aria-labelledby="cta-ap-title">
+  <section id="approches" aria-labelledby="app-title" style="background:#fff">
+<div class="wrap">
+<div class="sec-head reveal">
+<p class="section-label">Notre manière d'agir</p>
+<h2 class="section-title" id="app-title">Nos approches de travail</h2>
+<div class="divider"></div>
+</div>
+<div class="app-g"><div class="valeur-card reveal" data-tilt style="--i:0"><div class="valeur-icon">👥</div><h4>Approche participative</h4><p>Toutes les parties prenantes sont impliquées dans la conception et la mise en œuvre de nos actions.</p></div><div class="valeur-card reveal" data-tilt style="--i:1"><div class="valeur-icon">🗣️</div><h4>Dialogue, médiation et formation</h4><p>Nos actions reposent sur l'écoute, la médiation communautaire et le renforcement des capacités.</p></div><div class="valeur-card reveal" data-tilt style="--i:2"><div class="valeur-icon">🏛️</div><h4>Collaboration étroite</h4><p>Nous travaillons avec les communes, les structures étatiques, les partenaires techniques et les organisations de la société civile.</p></div><div class="valeur-card reveal" data-tilt style="--i:0"><div class="valeur-icon">📻</div><h4>Canaux innovants</h4><p>Théâtre participatif, espaces de discussion, clubs de paix, radios communautaires et réseaux sociaux.</p></div><div class="valeur-card reveal" data-tilt style="--i:1"><div class="valeur-icon">📣</div><h4>Plaidoyer</h4><p>Des campagnes de plaidoyer menées avec les communautés pour porter leurs préoccupations.</p></div></div>
+</div>
+</section>
+
+<section class="cta-ap" aria-labelledby="cta-ap-title">
     <div class="in reveal">
       <p class="section-label">Rejoignez le mouvement</p>
       <h2 id="cta-ap-title">Ensemble, construisons le changement</h2>
