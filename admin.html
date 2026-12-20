@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Espace admin | ONG Sabouyô</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#1B3A5C" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bleu: #1B3A5C; --bleu-f: #0F2340; --vert: #2E7D4F; --vert-p: #E8F0E9; --fond: #F5F7F2;
+      --gris: #333333; --gris-l: #6B7280; --rouge: #B3261E; --bord: #DDE3EA;
+      --serif: 'Playfair Display', Georgia, serif; --sans: 'Inter', sans-serif;
+      --ombre: 0 4px 24px rgba(27,58,92,0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body { font-family: var(--sans); background: var(--fond); color: var(--gris); line-height: 1.6; min-height: 100vh; overflow-x: clip; }
+    body.lock { overflow: hidden; }
+    button { font-family: inherit; cursor: pointer; }
+    input, textarea, select { font-family: inherit; font-size: 1rem; }
+    [hidden] { display: none !important; }
+
+    /* ---------- Connexion ---------- */
+    .login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: linear-gradient(160deg, var(--bleu-f), var(--bleu) 60%, #24506f); }
+    .login-card { background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.3); padding: 36px 30px 30px; width: 100%; max-width: 400px; text-align: center; }
+    .login-card img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--vert); margin-bottom: 14px; }
+    .login-card h1 { font-family: var(--serif); color: var(--bleu); font-size: 1.6rem; line-height: 1.25; }
+    .login-card p.sub { color: var(--gris-l); font-size: .92rem; margin: 6px 0 22px; }
+    .pw { position: relative; }
+    .pw input { width: 100%; padding: 13px 48px 13px 14px; border: 1.5px solid var(--bord); border-radius: 10px; background: #fff; }
+    .pw button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; padding: 8px 10px; color: var(--gris-l); font-size: .8rem; font-weight: 600; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(46,125,79,.18); }
+    .err { color: var(--rouge); font-size: .88rem; min-height: 1.3em; margin: 10px 0 2px; text-align: left; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 12px 22px; font-weight: 600; font-size: .95rem; transition: transform .15s, background .2s, box-shadow .2s; }
+    .btn:active { transform: scale(.97); }
+    .btn[disabled] { opacity: .6; cursor: wait; }
+    .btn-v { background: var(--vert); color: #fff; }
+    .btn-v:hover { background: #256a42; box-shadow: 0 6px 18px rgba(46,125,79,.3); }
+    .btn-b { background: var(--bleu); color: #fff; }
+    .btn-o { background: #fff; color: var(--bleu); border: 1.5px solid var(--bord); }
+    .btn-o:hover { border-color: var(--bleu); }
+    .btn-r { background: var(--rouge); color: #fff; }
+    .btn-full { width: 100%; margin-top: 8px; }
+    .demo-note { margin-top: 16px; font-size: .78rem; color: var(--gris-l); background: var(--vert-p); border-radius: 8px; padding: 8px 10px; }
+
+    /* ---------- Application ---------- */
+    .top { position: sticky; top: 0; z-index: 50; background: var(--bleu); color: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+    .top-in { max-width: 1040px; margin: 0 auto; padding: 10px 5%; display: flex; align-items: center; gap: 12px; }
+    .top img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--vert); }
+    .top h1 { font-family: var(--serif); font-size: 1.05rem; flex: 1; line-height: 1.2; }
+    .top h1 small { display: block; font-family: var(--sans); font-weight: 400; font-size: .72rem; opacity: .75; }
+    .top a, .top button { color: #fff; background: rgba(255,255,255,.12); border: 0; border-radius: 8px; padding: 8px 12px; font-size: .82rem; font-weight: 500; text-decoration: none; }
+    .top a:hover, .top button:hover { background: rgba(255,255,255,.22); }
+    main { max-width: 1040px; margin: 0 auto; padding: 26px 5% 70px; }
+    .head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; justify-content: space-between; margin-bottom: 18px; }
+    .head h2 { font-family: var(--serif); color: var(--bleu); font-size: 1.7rem; line-height: 1.2; }
+    .head p { color: var(--gris-l); font-size: .88rem; margin-top: 4px; max-width: 560px; }
+    .tools { display: flex; gap: 10px; margin-bottom: 18px; }
+    .tools input { flex: 1; padding: 11px 14px; border: 1.5px solid var(--bord); border-radius: 10px; background: #fff; min-width: 0; }
+    .list { display: grid; gap: 12px; }
+    .item { display: flex; gap: 14px; background: #fff; border-radius: 12px; box-shadow: var(--ombre); padding: 12px; align-items: center; animation: up .35s ease both; }
+    @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .thumb { width: 96px; height: 72px; border-radius: 8px; background: var(--vert-p); flex: none; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--vert); font-family: var(--serif); font-size: 1.6rem; font-weight: 700; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .info { flex: 1; min-width: 0; }
+    .info h3 { font-size: 1rem; color: var(--bleu); line-height: 1.35; overflow-wrap: anywhere; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .78rem; color: var(--gris-l); margin-top: 4px; }
+    .chip { background: var(--vert-p); color: var(--vert); border-radius: 20px; padding: 1px 10px; font-weight: 600; }
+    .acts { display: flex; gap: 8px; flex: none; }
+    .acts button { border: 1.5px solid var(--bord); background: #fff; border-radius: 8px; padding: 8px 12px; font-size: .82rem; font-weight: 600; color: var(--bleu); }
+    .acts button:hover { border-color: var(--bleu); }
+    .acts .del { color: var(--rouge); }
+    .acts .del:hover { border-color: var(--rouge); }
+    .state { text-align: center; color: var(--gris-l); padding: 48px 12px; }
+    .state .btn { margin-top: 12px; }
+    .spin { width: 28px; height: 28px; border: 3px solid var(--vert-p); border-top-color: var(--vert); border-radius: 50%; animation: sp .8s linear infinite; margin: 0 auto 10px; }
+    @keyframes sp { to { transform: rotate(360deg); } }
+
+    /* ---------- Fenêtres ---------- */
+    .ov { position: fixed; inset: 0; z-index: 100; background: rgba(15,35,64,.55); display: flex; align-items: flex-start; justify-content: center; padding: 20px; overflow-y: auto; animation: fade .2s ease both; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 640px; margin: auto; box-shadow: 0 24px 70px rgba(0,0,0,.35); animation: pop .25s ease both; }
+    @keyframes pop { from { transform: translateY(14px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+    .m-h { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--bord); }
+    .m-h h3 { font-family: var(--serif); color: var(--bleu); font-size: 1.3rem; }
+    .m-x { background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--gris-l); padding: 0 4px; }
+    .m-b { padding: 20px 22px 6px; display: grid; gap: 16px; }
+    .m-f { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 22px 22px; }
+    .fld label { display: block; font-size: .82rem; font-weight: 600; color: var(--bleu); margin-bottom: 5px; }
+    .fld input[type=text], .fld input[type=date], .fld input[type=url], .fld textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--bord); border-radius: 10px; background: #fff; }
+    .fld textarea { min-height: 190px; resize: vertical; line-height: 1.55; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hint { font-size: .76rem; color: var(--gris-l); margin-top: 4px; }
+    .cnt { text-align: right; }
+    .photo { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .pv { width: 130px; height: 90px; border-radius: 10px; background: var(--vert-p); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--vert); font-size: .75rem; text-align: center; flex: none; }
+    .pv img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-b { display: grid; gap: 8px; }
+    .photo-b .btn { padding: 9px 16px; font-size: .85rem; }
+    details.adv { border: 1.5px dashed var(--bord); border-radius: 10px; padding: 10px 14px; }
+    details.adv summary { cursor: pointer; font-size: .84rem; font-weight: 600; color: var(--gris-l); }
+    details.adv .fld { margin-top: 12px; }
+    .m-err { color: var(--rouge); font-size: .88rem; padding: 0 22px; min-height: 1.2em; }
+    .confirm { max-width: 440px; }
+    .confirm .m-b { display: block; color: var(--gris); }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--bleu-f); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: .9rem; opacity: 0; pointer-events: none; transition: .3s; z-index: 200; max-width: 90vw; text-align: center; }
+    .toast.on { opacity: 1; transform: translateX(-50%); }
+    .toast.bad { background: var(--rouge); }
+
+    @media (max-width: 640px) {
+      .item { flex-wrap: wrap; }
+      .thumb { width: 78px; height: 60px; }
+      .acts { width: 100%; }
+      .acts button { flex: 1; }
+      .row2 { grid-template-columns: 1fr; }
+      .ov { padding: 0; }
+      .modal { border-radius: 0; min-height: 100vh; }
+      .m-f { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--bord); padding: 12px 18px; }
+      .m-f .btn { flex: 1; }
+      .top h1 small { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Connexion -->
+  <section class="login" id="loginView">
+    <div class="login-card">
+      <img src="logo.webp" alt="Logo ONG Sabouyô" />
+      <h1>Espace admin</h1>
+      <p class="sub">ONG Sabouyô - gestion du contenu du site</p>
+      <form id="loginForm" autocomplete="off" novalidate>
+        <div class="pw">
+          <input type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe" />
+          <button type="button" id="pwToggle">Voir</button>
+        </div>
+        <div class="err" id="loginErr" role="alert"></div>
+        <button class="btn btn-v btn-full" id="loginBtn" type="submit">Se connecter</button>
+      </form>
+      <div class="demo-note" id="demoNote" hidden>Mode démo : aucune donnée réelle. Mot de passe : <b>demo</b></div>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div id="appView" hidden>
+    <header class="top">
+      <div class="top-in">
+        <img src="logo.webp" alt="" />
+        <h1>Espace admin<small>ONG Sabouyô</small></h1>
+        <a href="actualites.html" target="_blank" rel="noopener">Voir le site</a>
+        <button type="button" id="logout">Déconnexion</button>
+      </div>
+    </header>
+    <main>
+      <div class="head">
+        <div>
+          <h2>Actualités</h2>
+          <p>Les changements apparaissent sur le site au bout de quelques minutes (délai de publication de Google).</p>
+        </div>
+        <button class="btn btn-v" id="newBtn" type="button">+ Nouvelle actualité</button>
+      </div>
+      <div class="tools"><input type="search" id="q" placeholder="Rechercher une actualité" aria-label="Rechercher" /></div>
+      <div class="list" id="list"></div>
+    </main>
+  </div>
+
+  <!-- Éditeur -->
+  <div class="ov" id="editOv" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+      <div class="m-h"><h3 id="edTitle">Nouvelle actualité</h3><button class="m-x" id="edX" type="button" aria-label="Fermer">&times;</button></div>
+      <div class="m-b">
+        <div class="fld"><label for="fTitre">Titre</label><input type="text" id="fTitre" maxlength="150" /></div>
+        <div class="row2">
+          <div class="fld"><label for="fDate">Date</label><input type="date" id="fDate" /></div>
+          <div class="fld"><label for="fCat">Catégorie</label><input type="text" id="fCat" maxlength="40" list="cats" placeholder="Ex : Paix, Événement" /><datalist id="cats"></datalist></div>
+        </div>
+        <div class="fld"><label for="fTxt">Texte de l'actualité</label><textarea id="fTxt" maxlength="8000"></textarea><div class="hint cnt" id="cnt">0 / 8000</div></div>
+        <div class="fld">
+          <label>Photo</label>
+          <div class="photo">
+            <div class="pv" id="pv">Aucune photo</div>
+            <div class="photo-b">
+              <button class="btn btn-o" id="pick" type="button">Choisir une photo</button>
+              <button class="btn btn-o" id="rmImg" type="button" hidden>Retirer la photo</button>
+              <input type="file" id="file" accept="image/*" hidden />
+            </div>
+          </div>
+          <div class="hint" id="imgSt">La photo est réduite automatiquement avant l'envoi.</div>
+        </div>
+        <details class="adv">
+          <summary>Options avancées</summary>
+          <div class="fld"><label for="fImg">Lien de la photo</label><input type="url" id="fImg" placeholder="https://..." /><div class="hint">Rempli automatiquement quand vous choisissez une photo.</div></div>
+          <div class="fld"><label for="fSlug">Identifiant (slug)</label><input type="text" id="fSlug" maxlength="80" /><div class="hint">Laissez vide pour qu'il soit créé à partir du titre. Il relie l'actualité à l'album de la galerie qui a le même titre.</div></div>
+        </details>
+      </div>
+      <div class="m-err" id="edErr" role="alert"></div>
+      <div class="m-f"><button class="btn btn-o" id="edCancel" type="button">Annuler</button><button class="btn btn-v" id="edSave" type="button">Enregistrer</button></div>
+    </div>
+  </div>
+
+  <!-- Confirmation de suppression -->
+  <div class="ov" id="delOv" hidden>
+    <div class="modal confirm" role="dialog" aria-modal="true" aria-labelledby="delT">
+      <div class="m-h"><h3 id="delT">Supprimer l'actualité ?</h3><button class="m-x" id="delX" type="button" aria-label="Fermer">&times;</button></div>
+      <div class="m-b"><p id="delTxt"></p></div>
+      <div class="m-err" id="delErr" role="alert"></div>
+      <div class="m-f"><button class="btn btn-o" id="delNo" type="button">Annuler</button><button class="btn btn-r" id="delYes" type="button">Supprimer</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+/* URL du script Google (se termine par /exec). Vide = mode démo (mot de passe : demo). */
+const SCRIPT_URL='';
+const DEMO=!SCRIPT_URL;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const MSG={
+  mdp:'Mot de passe incorrect.',
+  bloque:'Trop d\'essais. Réessayez dans 15 minutes.',
+  config:'Le mot de passe n\'est pas encore configuré côté serveur.',
+  titre:'Le titre doit contenir au moins 3 caractères.',
+  contenu:'Le texte de l\'actualité est obligatoire.',
+  date:'La date n\'est pas valide.',
+  image:'Le lien de la photo n\'est pas valide (il doit commencer par https://).',
+  taille:'La photo est trop lourde.',
+  format:'Format de photo non pris en charge.',
+  obsolete:'Cette actualité a été modifiée ailleurs. La liste est rechargée, recommencez.',
+  introuvable:'Cette actualité n\'existe plus. La liste est rechargée.',
+  serveur:'Erreur du serveur. Réessayez dans un instant.',
+  reseau:'Connexion impossible. Vérifiez internet et réessayez.'
+};
+let token='',items=[],editing=null,deleting=null,upBusy=false;
+try{token=sessionStorage.getItem('sab_adm')||'';}catch(e){}
+
+/* ---------- Appels au script ---------- */
+let DEMO_DATA=[
+  {row:2,titre:'Journée de sensibilisation à la paix',date:'2026-12-10',contenu:'Texte de démonstration.',image:'',categorie:'Paix',slug:''},
+  {row:3,titre:'Atelier sur l\'égalité femmes-hommes',date:'2026-11-22',contenu:'Texte de démonstration.',image:'',categorie:'Égalité',slug:''},
+  {row:4,titre:'Opération reboisement à Djougou',date:'2026-10-05',contenu:'Texte de démonstration.',image:'',categorie:'Environnement',slug:''}
+];
+function demo(action,d){
+  return new Promise(res=>setTimeout(()=>{
+    if(action==='login') return res(d.password==='demo'?{ok:true,token:'demo'}:{ok:false,erreur:'mdp'});
+    if(action==='actu_list') return res({ok:true,items:DEMO_DATA.map(x=>Object.assign({},x))});
+    if(action==='actu_save'){
+      const it=Object.assign({},d.item);
+      if(it.row){const x=DEMO_DATA.find(a=>a.row===it.row);if(!x) return res({ok:false,erreur:'introuvable'});Object.assign(x,it);}
+      else{it.row=Math.max(1,...DEMO_DATA.map(a=>a.row))+1;DEMO_DATA.push(it);}
+      return res({ok:true,row:it.row});
+    }
+    if(action==='actu_delete'){DEMO_DATA=DEMO_DATA.filter(a=>a.row!==d.row);return res({ok:true});}
+    if(action==='img_upload') return res({ok:true,url:'https://lh3.googleusercontent.com/d/demo'});
+    res({ok:false,erreur:'inconnu'});
+  },350));
+}
+async function api(action,data){
+  data=Object.assign({},data||{});
+  if(DEMO) return demo(action,data);
+  data.action=action; if(action!=='login') data.token=token;
+  let r;
+  try{
+    r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    if(!r.ok) throw new Error('http');
+  }catch(e){return {ok:false,erreur:'reseau'};}
+  let j;
+  try{j=await r.json();}catch(e){return {ok:false,erreur:'serveur'};}
+  if(j&&j.erreur==='auth'){logout('Session expirée, reconnectez-vous.');return {ok:false,erreur:'auth'};}
+  return j;
+}
+
+/* ---------- Outils ---------- */
+let tt;
+function toast(t,bad){const el=$('toast');el.textContent=t;el.className='toast on'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>{el.className='toast';},3200);}
+function imgSrc(u){
+  u=(u||'').trim(); if(!u) return '';
+  const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
+  if(m) return 'https://lh3.googleusercontent.com/d/'+m[1];
+  return /^https:\/\//i.test(u)?u:'';
+}
+function fmtDate(iso){
+  const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); if(!m) return '';
+  return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function lock(on){document.body.classList.toggle('lock',on);}
+
+/* ---------- Connexion ---------- */
+function showApp(){$('loginView').hidden=true;$('appView').hidden=false;loadList();}
+function logout(msg){
+  token='';try{sessionStorage.removeItem('sab_adm');}catch(e){}
+  closeEdit(true);closeDel(true);
+  $('appView').hidden=true;$('loginView').hidden=false;$('pw').value='';
+  $('loginErr').textContent=msg||'';
+}
+$('demoNote').hidden=!DEMO;
+$('pwToggle').addEventListener('click',()=>{const p=$('pw');const show=p.type==='password';p.type=show?'text':'password';$('pwToggle').textContent=show?'Masquer':'Voir';});
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const pw=$('pw').value; if(!pw){$('loginErr').textContent='Saisissez le mot de passe.';return;}
+  const b=$('loginBtn');b.disabled=true;b.textContent='Connexion...';$('loginErr').textContent='';
+  const r=await api('login',{password:pw});
+  b.disabled=false;b.textContent='Se connecter';
+  if(r&&r.ok){token=r.token;try{sessionStorage.setItem('sab_adm',token);}catch(e){}$('pw').value='';showApp();}
+  else $('loginErr').textContent=MSG[r&&r.erreur]||MSG.serveur;
+});
+$('logout').addEventListener('click',()=>logout(''));
+
+/* ---------- Liste ---------- */
+async function loadList(){
+  $('list').innerHTML='<div class="state"><div class="spin"></div>Chargement...</div>';
+  const r=await api('actu_list');
+  if(!r||!r.ok){
+    if(r&&r.erreur==='auth') return;
+    $('list').innerHTML='<div class="state">'+esc(MSG[r&&r.erreur]||MSG.serveur)+'<br><button class="btn btn-b" id="retry" type="button">Réessayer</button></div>';
+    $('retry').addEventListener('click',loadList);return;
+  }
+  items=(r.items||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.row-a.row);
+  renderList();
+}
+function renderList(){
+  const nq=fold($('q').value).trim();
+  const rows=items.filter(a=>!nq||fold(a.titre+' '+a.categorie+' '+a.contenu).includes(nq));
+  if(!rows.length){
+    $('list').innerHTML='<div class="state">'+(items.length?'Aucun résultat.':'Aucune actualité pour le moment.<br>Cliquez sur « Nouvelle actualité » pour commencer.')+'</div>';return;
+  }
+  $('list').innerHTML=rows.map((a,i)=>{
+    const src=imgSrc(a.image);
+    return '<div class="item" style="animation-delay:'+Math.min(i,8)*40+'ms">'+
+      '<div class="thumb">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" onerror="this.remove()">':esc(a.titre.charAt(0)))+'</div>'+
+      '<div class="info"><h3>'+esc(a.titre)+'</h3><div class="meta">'+
+        (a.categorie?'<span class="chip">'+esc(a.categorie)+'</span>':'')+
+        '<span>'+esc(fmtDate(a.date)||a.dateBrute||'Sans date')+'</span></div></div>'+
+      '<div class="acts"><button type="button" data-ed="'+a.row+'">Modifier</button><button type="button" class="del" data-del="'+a.row+'">Supprimer</button></div></div>';
+  }).join('');
+}
+$('q').addEventListener('input',renderList);
+$('list').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-ed]'),dl=e.target.closest('[data-del]');
+  if(ed) openEdit(items.find(a=>a.row===+ed.dataset.ed));
+  if(dl) openDel(items.find(a=>a.row===+dl.dataset.del));
+});
+
+/* ---------- Éditeur ---------- */
+function setPreview(url,local){
+  const src=local||imgSrc(url);
+  $('pv').innerHTML=src?'<img src="'+esc(src)+'" alt="Aperçu" onerror="this.parentNode.textContent=\'Aperçu indisponible\'">':'Aucune photo';
+  $('rmImg').hidden=!url;
+}
+function openEdit(a){
+  editing=a||null;
+  $('edTitle').textContent=a?'Modifier l\'actualité':'Nouvelle actualité';
+  $('fTitre').value=a?a.titre:'';
+  $('fDate').value=a&&a.date?a.date:today();
+  $('fCat').value=a?a.categorie:'';
+  $('fTxt').value=a?a.contenu:'';
+  $('fImg').value=a?a.image:'';
+  $('fSlug').value=a?a.slug:'';
+  $('cats').innerHTML=[...new Set(items.map(x=>x.categorie).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join('');
+  $('edErr').textContent='';$('imgSt').textContent='La photo est réduite automatiquement avant l\'envoi.';
+  $('cnt').textContent=$('fTxt').value.length+' / 8000';
+  setPreview($('fImg').value);
+  $('editOv').hidden=false;lock(true);
+  setTimeout(()=>$('fTitre').focus(),60);
+}
+function closeEdit(force){
+  if(upBusy&&!force) return;
+  $('editOv').hidden=true;editing=null;if($('delOv').hidden) lock(false);
+}
+$('newBtn').addEventListener('click',()=>openEdit(null));
+$('edX').addEventListener('click',()=>closeEdit());
+$('edCancel').addEventListener('click',()=>closeEdit());
+$('fTxt').addEventListener('input',()=>{$('cnt').textContent=$('fTxt').value.length+' / 8000';});
+$('fImg').addEventListener('input',()=>setPreview($('fImg').value.trim()));
+$('rmImg').addEventListener('click',()=>{$('fImg').value='';setPreview('');$('imgSt').textContent='Photo retirée.';});
+$('pick').addEventListener('click',()=>$('file').click());
+
+async function toJpeg(file){
+  if(!/^image\//.test(file.type)) throw new Error('format');
+  let w,h,src;
+  try{const b=await createImageBitmap(file);w=b.width;h=b.height;src=b;}
+  catch(e){
+    src=await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=fr.result;};fr.onerror=ko;fr.readAsDataURL(file);});
+    w=src.naturalWidth;h=src.naturalHeight;
+  }
+  const k=Math.min(1,1600/Math.max(w,h));
+  const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
+  const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(src,0,0,cv.width,cv.height);
+  let q=.82,url=cv.toDataURL('image/jpeg',q);
+  while(url.length>3300000&&q>.4){q-=.1;url=cv.toDataURL('image/jpeg',q);}
+  if(url.length>3400000) throw new Error('taille');
+  return url;
+}
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f) return;
+  upBusy=true;$('edSave').disabled=true;$('pick').disabled=true;$('edErr').textContent='';
+  $('imgSt').textContent='Préparation de la photo...';
+  try{
+    const dataUrl=await toJpeg(f);
+    setPreview('x',dataUrl);
+    $('imgSt').textContent='Envoi en cours...';
+    const r=await api('img_upload',{data:dataUrl.split(',')[1],name:f.name});
+    if(r&&r.ok){$('fImg').value=r.url;$('imgSt').textContent='Photo envoyée.';}
+    else{setPreview($('fImg').value.trim());$('imgSt').textContent='';$('edErr').textContent=MSG[r&&r.erreur]||MSG.serveur;}
+  }catch(err){
+    setPreview($('fImg').value.trim());$('imgSt').textContent='';
+    $('edErr').textContent=MSG[err&&err.message]||MSG.format;
+  }
+  upBusy=false;$('edSave').disabled=false;$('pick').disabled=false;
+});
+
+$('edSave').addEventListener('click',async()=>{
+  const item={
+    row:editing?editing.row:0,chk:editing?editing.titre:'',
+    titre:$('fTitre').value.trim(),date:$('fDate').value,contenu:$('fTxt').value.trim(),
+    image:$('fImg').value.trim(),categorie:$('fCat').value.trim(),slug:$('fSlug').value.trim()
+  };
+  if(item.titre.length<3) return fail('titre');
+  if(!item.date) return fail('date');
+  if(!item.contenu) return fail('contenu');
+  if(item.image&&!/^https:\/\/\S+$/.test(item.image)) return fail('image');
+  const b=$('edSave');b.disabled=true;b.textContent='Enregistrement...';$('edErr').textContent='';
+  const wasEdit=!!editing;
+  const r=await api('actu_save',{item});
+  b.disabled=false;b.textContent='Enregistrer';
+  if(r&&r.ok){closeEdit(true);toast(wasEdit?'Actualité modifiée.':'Actualité publiée.');loadList();return;}
+  if(r&&(r.erreur==='obsolete'||r.erreur==='introuvable')){closeEdit(true);toast(MSG[r.erreur],true);loadList();return;}
+  if(r&&r.erreur==='auth') return;
+  fail(r&&r.erreur);
+});
+function fail(k){$('edErr').textContent=MSG[k]||MSG.serveur;}
+
+/* ---------- Suppression ---------- */
+function openDel(a){
+  if(!a) return;deleting=a;
+  $('delTxt').textContent='« '+a.titre+' » sera supprimée du site. Cette action est définitive.';
+  $('delErr').textContent='';$('delOv').hidden=false;lock(true);
+}
+function closeDel(force){$('delOv').hidden=true;deleting=null;if($('editOv').hidden||force) lock(!$('editOv').hidden);}
+$('delX').addEventListener('click',()=>closeDel());
+$('delNo').addEventListener('click',()=>closeDel());
+$('delYes').addEventListener('click',async()=>{
+  if(!deleting) return;
+  const b=$('delYes');b.disabled=true;b.textContent='Suppression...';
+  const r=await api('actu_delete',{row:deleting.row,chk:deleting.titre});
+  b.disabled=false;b.textContent='Supprimer';
+  if(r&&r.ok){closeDel(true);toast('Actualité supprimée.');loadList();return;}
+  if(r&&(r.erreur==='obsolete'||r.erreur==='introuvable')){closeDel(true);toast(MSG[r.erreur],true);loadList();return;}
+  if(r&&r.erreur==='auth') return;
+  $('delErr').textContent=MSG[r&&r.erreur]||MSG.serveur;
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if(!$('delOv').hidden) closeDel(); else if(!$('editOv').hidden) closeEdit();
+});
+
+/* ---------- Démarrage ---------- */
+if(token) showApp();
+</script>
+</body>
+</html>
