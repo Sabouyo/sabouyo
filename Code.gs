@@ -10,13 +10,13 @@
  */
 
 const CONFIG = {
-  EMAIL_ONG: 'ongsabouyo@yahoo.com',
+  EMAIL_ONG: 'ongsabouyo@yahoo.fr',
   NOM_EXPEDITEUR: 'Site ONG Sabouyô',
   ONGLET: 'Messages',
   ID_CLASSEUR: '',          // vide = le classeur auquel ce script est attaché
   ACCUSE_RECEPTION: true,   // true = le visiteur reçoit une confirmation
   MAX_PAR_MINUTE: 8,        // protection anti-spam
-  WHATSAPP_AFFICHE: '+229 97 91 77 77'
+  WHATSAPP_AFFICHE: '+229 01 97 91 77 77'
 };
 
 const ENTETES = ['Date', 'Réf', 'Objet', 'Nom', 'Contact', 'Pôles', 'Compétences', 'Disponibilité',
@@ -28,10 +28,14 @@ function doGet() {
 
 function doPost(e) {
   try {
-    if (!e || !e.postData || !e.postData.contents || e.postData.contents.length > 20000) {
+    if (!e || !e.postData || !e.postData.contents || e.postData.contents.length > 4000000) {
       return json_({ ok: false, erreur: 'requete' });
     }
     const d = JSON.parse(e.postData.contents);
+
+    // Espace admin (admin.html)
+    if (d.action) return admin_(d);
+    if (e.postData.contents.length > 20000) return json_({ ok: false, erreur: 'requete' });
 
     // Piège anti-robot : on répond "ok" sans rien enregistrer
     if (d.website) return json_({ ok: true });
@@ -180,4 +184,240 @@ function testEnvoi() {
     contact: CONFIG.EMAIL_ONG, message: 'Message de test envoyé depuis l\'éditeur du script.', website: ''
   }) } });
   console.log(r.getContent());
+}
+
+
+/* ==========================================================
+   ESPACE ADMIN (admin.html) - etape 1 : connexion + actualites
+   Mot de passe : ecrire NEW_ADMIN_PASSWORD (10 caracteres minimum),
+   executer setAdminPassword, puis EFFACER le mot de passe ici.
+   Il n'est jamais stocke en clair, seulement son empreinte.
+   ========================================================== */
+const ADMIN = {
+  DOSSIER_IMAGES: 'Sabouyo - Images du site',
+  SESSION_MS: 2 * 60 * 60 * 1000      // connexion valable 2 heures
+};
+const NEW_ADMIN_PASSWORD = '';        // a remplir UNE fois, puis a effacer
+
+function setAdminPassword() {
+  const pw = NEW_ADMIN_PASSWORD;
+  if (!pw || pw.length < 10) throw new Error('Mot de passe trop court : 10 caracteres minimum dans NEW_ADMIN_PASSWORD.');
+  const p = PropertiesService.getScriptProperties();
+  const salt = Utilities.getUuid();
+  p.setProperty('ADMIN_SALT', salt);
+  p.setProperty('ADMIN_HASH', hash_(salt, pw));
+  p.setProperty('TOKEN_SECRET', Utilities.getUuid() + Utilities.getUuid());   // deconnecte les sessions en cours
+  CacheService.getScriptCache().remove('adm_fails');
+  console.log('Mot de passe admin enregistre. Efface-le maintenant de NEW_ADMIN_PASSWORD.');
+}
+
+// A lancer une fois dans l'editeur pour autoriser Google Drive (photos)
+function autoriserDrive() {
+  dossier_();
+  console.log('Drive autorise. Dossier pret : ' + ADMIN.DOSSIER_IMAGES);
+}
+
+function admin_(d) {
+  try {
+    const action = String(d.action || '');
+    if (action === 'login') return login_(d);
+    if (!checkToken_(d.token)) return json_({ ok: false, erreur: 'auth' });
+    const verrou = LockService.getScriptLock();
+    verrou.waitLock(20000);
+    try {
+      if (action === 'actu_list') return json_({ ok: true, items: actuList_() });
+      if (action === 'actu_save') return json_(actuSave_(d.item || {}));
+      if (action === 'actu_delete') return json_(actuDelete_(d));
+      if (action === 'img_upload') return json_(imgUpload_(d));
+      return json_({ ok: false, erreur: 'inconnu' });
+    } finally {
+      try { verrou.releaseLock(); } catch (err) {}
+    }
+  } catch (err) {
+    console.error('Admin : ' + err);
+    return json_({ ok: false, erreur: 'serveur' });
+  }
+}
+
+/* ---------- Connexion ---------- */
+function login_(d) {
+  const cache = CacheService.getScriptCache();
+  const fails = parseInt(cache.get('adm_fails') || '0', 10);
+  if (fails >= 5) return json_({ ok: false, erreur: 'bloque' });      // 5 echecs = blocage 15 minutes
+  const p = PropertiesService.getScriptProperties();
+  const salt = p.getProperty('ADMIN_SALT'), stored = p.getProperty('ADMIN_HASH');
+  if (!salt || !stored) return json_({ ok: false, erreur: 'config' });
+  if (same_(hash_(salt, String(d.password || '')), stored)) {
+    cache.remove('adm_fails');
+    return json_({ ok: true, token: makeToken_() });
+  }
+  cache.put('adm_fails', String(fails + 1), 900);
+  Utilities.sleep(800);
+  return json_({ ok: false, erreur: 'mdp' });
+}
+
+function hex_(bytes) {
+  return bytes.map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
+}
+function hash_(salt, pw) {
+  return hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + ':' + pw, Utilities.Charset.UTF_8));
+}
+function same_(a, b) {
+  a = String(a); b = String(b);
+  if (a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
+}
+function sign_(payload) {
+  const secret = PropertiesService.getScriptProperties().getProperty('TOKEN_SECRET') || '';
+  return hex_(Utilities.computeHmacSha256Signature(payload, secret));
+}
+function makeToken_() {
+  const exp = String(Date.now() + ADMIN.SESSION_MS);
+  return exp + '.' + sign_(exp);
+}
+function checkToken_(t) {
+  const parts = String(t || '').split('.');
+  if (parts.length !== 2 || !/^\d+$/.test(parts[0])) return false;
+  if (parseInt(parts[0], 10) < Date.now()) return false;
+  if (!PropertiesService.getScriptProperties().getProperty('TOKEN_SECRET')) return false;
+  return same_(sign_(parts[0]), parts[1]);
+}
+
+/* ---------- Actualites (onglet "actualites" du classeur) ---------- */
+function norm_(s) {
+  return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function slug_(s) { return norm_(s).replace(/ /g, '-').slice(0, 80); }
+
+function actusFeuille_() {
+  const ss = CONFIG.ID_CLASSEUR ? SpreadsheetApp.openById(CONFIG.ID_CLASSEUR) : SpreadsheetApp.getActiveSpreadsheet();
+  const f = ss.getSheets().filter(function (s) { return norm_(s.getName()) === 'actualites'; })[0];
+  if (!f) throw new Error('Onglet actualites introuvable');
+  return f;
+}
+
+// Repere les colonnes par leur nom (ordre libre). Ajoute image, categorie, slug si elles manquent.
+function actusCols_(f) {
+  const lastCol = Math.max(f.getLastColumn(), 1);
+  const heads = f.getRange(1, 1, 1, lastCol).getValues()[0].map(norm_);
+  const cols = {};
+  heads.forEach(function (h, i) { if (h && !cols[h]) cols[h] = i + 1; });
+  let n = lastCol;
+  ['titre', 'date', 'contenu', 'image', 'categorie', 'slug'].forEach(function (k) {
+    if (cols[k]) return;
+    if (k === 'titre' || k === 'date' || k === 'contenu') throw new Error('Colonne manquante : ' + k);
+    n++;
+    f.getRange(1, n).setValue(k);
+    cols[k] = n;
+  });
+  return cols;
+}
+
+function txt_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, 'Africa/Lagos', 'yyyy-MM-dd');
+  return String(v == null ? '' : v).trim();
+}
+function pad_(n) { return ('0' + n).slice(-2); }
+function iso_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, 'Africa/Lagos', 'yyyy-MM-dd');
+  const s = String(v == null ? '' : v).trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return m[1] + '-' + pad_(m[2]) + '-' + pad_(m[3]);
+  m = s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+  if (m) return m[3] + '-' + pad_(m[2]) + '-' + pad_(m[1]);
+  return '';
+}
+
+function actuList_() {
+  const f = actusFeuille_(), c = actusCols_(f);
+  const last = f.getLastRow();
+  if (last < 2) return [];
+  const vals = f.getRange(2, 1, last - 1, f.getLastColumn()).getValues();
+  const out = [];
+  vals.forEach(function (r, i) {
+    const titre = txt_(r[c.titre - 1]);
+    if (!titre) return;
+    out.push({
+      row: i + 2,
+      titre: titre,
+      date: iso_(r[c.date - 1]),
+      dateBrute: txt_(r[c.date - 1]),
+      contenu: txt_(r[c.contenu - 1]),
+      image: txt_(r[c.image - 1]),
+      categorie: txt_(r[c.categorie - 1]),
+      slug: txt_(r[c.slug - 1])
+    });
+  });
+  return out;
+}
+
+function ecrire_(f, row, col, val) {
+  const cell = f.getRange(row, col);
+  cell.setNumberFormat('@');            // texte brut : aucune formule ne peut s'executer
+  cell.setValue(val);
+}
+
+function actuSave_(it) {
+  const n = {
+    row: parseInt(it.row, 10) || 0,
+    chk: cut_(it.chk, 200),
+    titre: cut_(it.titre, 150),
+    date: String(it.date || '').trim(),
+    contenu: cut_(it.contenu, 8000),
+    image: String(it.image || '').trim().slice(0, 600),
+    categorie: cut_(it.categorie, 40),
+    slug: slug_(it.slug)
+  };
+  if (n.titre.length < 3) return { ok: false, erreur: 'titre' };
+  if (!n.contenu) return { ok: false, erreur: 'contenu' };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date) || isNaN(new Date(n.date + 'T12:00:00').getTime())) return { ok: false, erreur: 'date' };
+  if (n.image && !/^https:\/\/[^\s"'<>]+$/.test(n.image)) return { ok: false, erreur: 'image' };
+
+  const f = actusFeuille_(), c = actusCols_(f);
+  let row = n.row;
+  if (row) {
+    if (row < 2 || row > f.getLastRow()) return { ok: false, erreur: 'introuvable' };
+    const cur = txt_(f.getRange(row, c.titre).getValue());
+    if (cur !== n.chk) return { ok: false, erreur: 'obsolete' };      // la ligne a change entre-temps
+    const curSlug = txt_(f.getRange(row, c.slug).getValue());
+    if (!n.slug && !curSlug && cur !== n.titre) n.slug = slug_(cur);   // garde le lien avec la galerie si le titre change
+  } else {
+    row = Math.max(f.getLastRow(), 1) + 1;
+  }
+  ecrire_(f, row, c.titre, n.titre);
+  ecrire_(f, row, c.date, n.date);
+  ecrire_(f, row, c.contenu, n.contenu);
+  ecrire_(f, row, c.image, n.image);
+  ecrire_(f, row, c.categorie, n.categorie);
+  ecrire_(f, row, c.slug, n.slug);
+  return { ok: true, row: row };
+}
+
+function actuDelete_(d) {
+  const row = parseInt(d.row, 10) || 0;
+  const f = actusFeuille_(), c = actusCols_(f);
+  if (row < 2 || row > f.getLastRow()) return { ok: false, erreur: 'introuvable' };
+  if (txt_(f.getRange(row, c.titre).getValue()) !== cut_(d.chk, 200)) return { ok: false, erreur: 'obsolete' };
+  f.deleteRow(row);
+  return { ok: true };
+}
+
+/* ---------- Photos (dossier Drive) ---------- */
+function dossier_() {
+  const it = DriveApp.getFoldersByName(ADMIN.DOSSIER_IMAGES);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(ADMIN.DOSSIER_IMAGES);
+}
+
+function imgUpload_(d) {
+  const data = String(d.data || '');
+  if (!data || data.length > 3500000) return { ok: false, erreur: 'taille' };
+  let bytes;
+  try { bytes = Utilities.base64Decode(data); } catch (err) { return { ok: false, erreur: 'format' }; }
+  if (bytes.length < 4 || (bytes[0] & 255) !== 255 || (bytes[1] & 255) !== 216 || (bytes[2] & 255) !== 255) return { ok: false, erreur: 'format' };
+  const id = 'img-' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
+  const fichier = dossier_().createFile(Utilities.newBlob(bytes, 'image/jpeg', id + '.jpg'));
+  fichier.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return { ok: true, url: 'https://lh3.googleusercontent.com/d/' + fichier.getId() };
 }

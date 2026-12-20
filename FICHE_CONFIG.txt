@@ -14,7 +14,7 @@ A faire une seule fois, sur un ordinateur, avec le compte Google qui possède le
    - Enregistrer (icône disquette). Nom du projet : "Sabouyo contact".
 
 3. REGLAGES (en haut de Code.gs)
-   - EMAIL_ONG : ongsabouyo@yahoo.com (déjà rempli).
+   - EMAIL_ONG : ongsabouyo@yahoo.fr (déjà rempli).
    - ID_CLASSEUR : laisser vide pour utiliser ce Sheet. Pour un Sheet séparé : coller son identifiant
      (la partie entre /d/ et /edit dans son adresse).
 
@@ -23,7 +23,7 @@ A faire une seule fois, sur un ordinateur, avec le compte Google qui possède le
    - Google demande l'autorisation : Examiner les autorisations, choisir le compte, puis
      "Paramètres avancés", "Accéder à Sabouyo contact (non sécurisé)", puis Autoriser.
    - Résultat attendu : un onglet "Messages" apparaît dans le Sheet avec une ligne de test, et un e-mail
-     arrive sur ongsabouyo@yahoo.com (regarder aussi les spams, et cliquer "Pas un spam" la première fois).
+     arrive sur ongsabouyo@yahoo.fr (regarder aussi les spams, et cliquer "Pas un spam" la première fois).
 
 5. DEPLOYER
    - Bouton Déployer, Nouveau déploiement, icône engrenage, Application Web.
