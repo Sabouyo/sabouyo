@@ -253,6 +253,19 @@
     .val-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
     @media (max-width: 960px) { .val-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .val-g { grid-template-columns: minmax(0, 1fr); } }
+    .zone-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
+    @media (max-width: 960px) { .zone-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .zone-g { grid-template-columns: minmax(0, 1fr); } }
+    .zone-card { text-align: center; background: #fff; border: 1px solid #e6ece3; border-radius: 22px; padding: 30px 20px; box-shadow: var(--ombre); transition: box-shadow .3s, border-color .3s, transform .3s; }
+    .zone-card:hover { box-shadow: 0 18px 44px rgba(46,125,79,.2); border-color: var(--vert); transform: translateY(-6px); }
+    .zone-card .zone-ic { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--vert-p); display: grid; place-items: center; font-size: 1.5rem; }
+    .zone-card h4 { font-family: var(--serif); font-size: 1.2rem; color: var(--bleu); margin-bottom: 4px; }
+    .zone-card .zone-sub { font-size: .78rem; color: var(--vert); font-weight: 600; margin-bottom: 10px; }
+    .zone-card ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; padding: 0; }
+    .zone-card li { background: var(--vert-p); color: var(--vert); border-radius: 20px; padding: 4px 14px; font-size: .84rem; font-weight: 600; }
+    .zone-pub { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+    .zone-pub span { background: #fff; border: 1.5px solid #D1E5D8; border-radius: 40px; padding: 8px 20px; font-size: .85rem; color: var(--bleu); font-weight: 500; }
+    .zone-note { text-align: center; color: var(--gris-l); font-size: .9rem; margin-top: 26px; }
     .app-g { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 44px; }
     .app-g .valeur-card { flex: 1 1 280px; max-width: 360px; }
     .valeur-card { text-align: center; background: #fff; border: 1px solid #e6ece3; border-radius: 22px; padding: 36px 22px; box-shadow: var(--ombre); transition: box-shadow .3s, border-color .3s; }
@@ -424,6 +437,20 @@
 <div class="divider"></div>
 </div>
 <div class="app-g"><div class="valeur-card reveal" data-tilt style="--i:0"><div class="valeur-icon">👥</div><h4>Approche participative</h4><p>Toutes les parties prenantes sont impliquées dans la conception et la mise en œuvre de nos actions.</p></div><div class="valeur-card reveal" data-tilt style="--i:1"><div class="valeur-icon">🗣️</div><h4>Dialogue, médiation et formation</h4><p>Nos actions reposent sur l'écoute, la médiation communautaire et le renforcement des capacités.</p></div><div class="valeur-card reveal" data-tilt style="--i:2"><div class="valeur-icon">🏛️</div><h4>Collaboration étroite</h4><p>Nous travaillons avec les communes, les structures étatiques, les partenaires techniques et les organisations de la société civile.</p></div><div class="valeur-card reveal" data-tilt style="--i:0"><div class="valeur-icon">📻</div><h4>Canaux innovants</h4><p>Théâtre participatif, espaces de discussion, clubs de paix, radios communautaires et réseaux sociaux.</p></div><div class="valeur-card reveal" data-tilt style="--i:1"><div class="valeur-icon">📣</div><h4>Plaidoyer</h4><p>Des campagnes de plaidoyer menées avec les communautés pour porter leurs préoccupations.</p></div></div>
+</div>
+</section>
+
+<section id="zones" aria-labelledby="zones-title" style="background:var(--fond)">
+<div class="wrap">
+<div class="sec-head reveal">
+<p class="section-label">Notre présence</p>
+<h2 class="section-title" id="zones-title">Où nous intervenons</h2>
+<div class="divider"></div>
+<p class="section-sub">L'ONG Sabouyô intervient dans les 4 départements du Nord Bénin, auprès de celles et ceux qui peuvent le plus agir pour prévenir les tensions et les violences.</p>
+</div>
+<div class="zone-g"><div class="zone-card reveal" data-tilt style="--i:0"><div class="zone-ic">📍</div><h4>Donga</h4><p class="zone-sub">Siège : Djougou</p><ul><li>Djougou</li><li>Copargo</li><li>Ouaké</li></ul></div><div class="zone-card reveal" data-tilt style="--i:1"><div class="zone-ic">📍</div><h4>Atacora</h4><ul><li>Tanguiéta</li></ul></div><div class="zone-card reveal" data-tilt style="--i:2"><div class="zone-ic">📍</div><h4>Alibori</h4><ul><li>Malanville</li><li>Kandi</li><li>Karimama</li></ul></div><div class="zone-card reveal" data-tilt style="--i:3"><div class="zone-ic">📍</div><h4>Borgou</h4><ul><li>Parakou</li></ul></div></div>
+<div class="zone-pub reveal"><span>Jeunes</span><span>Femmes</span><span>Leaders communautaires</span><span>Autorités locales</span><span>Personnes vulnérables</span><span>Organisations communautaires</span></div>
+<p class="zone-note reveal">Nos actions s'étendent aussi à d'autres communes voisines, comme Natitingou, Bassila, Matéri et Cobly.</p>
 </div>
 </section>
 
