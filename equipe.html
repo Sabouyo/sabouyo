@@ -596,7 +596,7 @@ const yes=v=>/^(oui|yes|true|1|x|vrai)$/i.test(fold(v).trim());
 const ini=n=>n.split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase();
 function build(rows){
   const all=rows.filter(r=>r.nom).map((r,i)=>({nom:r.nom,poste:r.poste||'',cat:r.categorie||'',photo:imgUrl(r.photo),bio:r.bio||r.description||'',hide:yes(r.masquer||''),i}));
-  MEMBRES_FIXES.forEach((m,k)=>{
+  (all.length?[]:MEMBRES_FIXES).forEach((m,k)=>{
     const ex=all.find(x=>nkey(x.nom)===nkey(m.nom));
     if(ex){ex.poste=m.poste;ex.cat=m.categorie;if(!ex.photo&&m.photo) ex.photo=imgUrl(m.photo);if(!ex.bio&&m.bio) ex.bio=m.bio;}
     else all.push({nom:m.nom,poste:m.poste||'',cat:m.categorie||'',photo:imgUrl(m.photo),bio:m.bio||'',hide:false,i:1000+k});

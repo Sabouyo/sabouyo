@@ -181,6 +181,8 @@
     <div class="tabs" id="tabs" hidden>
       <button type="button" id="tabActus" class="on">Actualités</button>
       <button type="button" id="tabGal">Galerie</button>
+      <button type="button" id="tabEq">Équipe</button>
+      <button type="button" id="tabMsg">Messages</button>
       <button type="button" id="tabComptes">Comptes</button>
     </div>
     <main id="mainComptes" hidden>
@@ -198,6 +200,9 @@
       <button class="btn btn-v" id="gNew" type="button">+ Nouvel album</button></div>
       <div class="list" id="gList"></div>
     </main>
+    <main id="mainEq" hidden><div class="head"><div><h2>Équipe</h2><p>Membres affichés sur la page Équipe.</p></div>
+      <button class="btn btn-v" id="eNew" type="button">+ Nouveau membre</button></div><div class="list" id="eList"></div></main>
+    <main id="mainMsg" hidden><div class="head"><div><h2>Messages</h2><p>Messages envoyés depuis la page Contact.</p></div></div><div class="list" id="mList"></div></main>
     <main id="mainActus">
       <div class="head">
         <div>
@@ -221,6 +226,20 @@
       <div id="gPh"></div><p id="gErr" role="alert" style="color:#b3261e"></p>
       <button class="btn btn-v" id="gSave" type="button">Enregistrer</button>
       <button class="btn" id="gDel" type="button" style="color:#b3261e">Supprimer l'album</button>
+    </div></div></div>
+
+  <div class="ov" id="eqOv" hidden><div class="modal" role="dialog" aria-modal="true">
+    <div class="m-h"><h3>Membre</h3><button class="m-x" id="eX" type="button" aria-label="Fermer">&times;</button></div>
+    <div class="m-b">
+      <div class="fld"><label for="enom">Nom complet</label><input type="text" id="enom" maxlength="100" /></div>
+      <div class="row2"><div class="fld"><label for="eposte">Poste</label><input type="text" id="eposte" maxlength="100" /></div>
+      <div class="fld"><label for="ecategorie">Catégorie</label><input type="text" id="ecategorie" maxlength="60" list="eCats" /><datalist id="eCats"><option value="Conseil d'Administration"></option><option value="Conseil de Surveillance"></option></datalist></div></div>
+      <div class="fld"><label for="eFile">Photo</label><input type="file" id="eFile" accept="image/*" /><div class="hint" id="ePh"></div></div>
+      <div class="fld"><label for="ebio">Biographie</label><textarea id="ebio" maxlength="1500"></textarea></div>
+      <p><label><input type="checkbox" id="emasquer" /> Masquer sur le site</label></p>
+      <p id="eErr" role="alert" style="color:#b3261e"></p>
+      <button class="btn btn-v" id="eSave" type="button">Enregistrer</button>
+      <button class="btn" id="eDel" type="button" style="color:#b3261e">Supprimer</button>
     </div></div></div>
 
   <!-- Éditeur -->
@@ -462,7 +481,7 @@ function showApp(){
 }
 function logout(msg){
   token='';me=null;pwForced=false;try{sessionStorage.removeItem('sab_adm');}catch(e){}
-  ['galOv','editOv','delOv','accOv','resOv','rmOv','pwOv'].forEach(i=>{$(i).hidden=true;});lock(false);
+  ['eqOv','galOv','editOv','delOv','accOv','resOv','rmOv','pwOv'].forEach(i=>{$(i).hidden=true;});lock(false);
   editing=null;deleting=null;accTarget=null;
   $('appView').hidden=true;$('loginView').hidden=false;$('pw').value='';
   $('loginErr').textContent=msg||'';
@@ -489,8 +508,8 @@ $('logout').addEventListener('click',()=>logout(''));
 /* ---------- Onglets ---------- */
 function showTab(t){
   const c=t==='comptes'&&isPres();
-  const g=t==='galerie';$('mainGal').hidden=!g;$('tabGal').classList.toggle('on',g);$('mainActus').hidden=c||g;$('mainComptes').hidden=!c;
-  $('tabActus').classList.toggle('on',!c&&!g);$('tabComptes').classList.toggle('on',c);
+  const g=t==='galerie';$('mainGal').hidden=!g;['Eq','Msg'].forEach(n=>{const on=t===n;$('main'+n).hidden=!on;$('tab'+n).classList.toggle('on',on);});const x=t==='Eq'||t==='Msg';$('tabGal').classList.toggle('on',g);$('mainActus').hidden=c||g||x;$('mainComptes').hidden=!c;
+  $('tabActus').classList.toggle('on',!c&&!g&&!x);$('tabComptes').classList.toggle('on',c);
   if(c) loadAccs();
 }
 $('tabActus').addEventListener('click',()=>{showTab('actus');loadList();});
@@ -828,6 +847,62 @@ $('gSave').onclick=()=>send('gal_save',{cle:cle,titre:$('gTitre').value.trim(),d
 $('gDel').onclick=()=>{if($('gDel').dataset.sur){delete $('gDel').dataset.sur;$('gDel').textContent='Supprimer l\'album';send('gal_delete',{cle:cle});}else{$('gDel').dataset.sur=1;$('gDel').textContent='Confirmer la suppression';}};
 $('gNew').onclick=()=>open(null);$('gX').onclick=close;
 $('tabGal').onclick=()=>{showTab('galerie');load();};
+})();
+</script>
+<script>
+(function(){
+const K=['nom','poste','categorie','bio'];
+let cur=null,photo='',busy=false,sur=false;
+const mk=(t,p)=>Object.assign(document.createElement(t),p||{});
+const msg=r=>MSG[r&&r.erreur]||MSG.serveur;
+const wait=v=>{busy=v;$('eSave').disabled=$('eDel').disabled=$('eFile').disabled=v;};
+const close=()=>{if(!busy){$('eqOv').hidden=true;relock();}};
+async function list(action,box,show){
+  box.textContent='Chargement...';
+  const r=await api(action);
+  if(!r||!r.ok){box.textContent=msg(r);return;}
+  box.textContent=r.items.length?'':'Rien pour le moment.';
+  r.items.forEach(x=>box.append(show(x)));
+}
+const team=()=>list('eq_list',$('eList'),m=>{
+  const b=mk('button',{type:'button',className:'btn',textContent:m.nom+' - '+m.poste+(m.masquer?' (masqué)':''),onclick:()=>open(m)});
+  b.style.cssText='display:block;width:100%;text-align:left;margin-bottom:8px';return b;
+});
+function open(m){
+  cur=m;photo=m?m.photo:'';sur=false;
+  K.forEach(k=>{$('e'+k).value=m?m[k]:'';});
+  $('emasquer').checked=!!(m&&m.masquer);$('ePh').textContent=photo?'Photo enregistrée':'Aucune photo';
+  $('eDel').hidden=!(m&&isPres());$('eDel').textContent='Supprimer';$('eErr').textContent='';
+  $('eqOv').hidden=false;relock();
+}
+async function send(action,data){
+  wait(true);const r=await api(action,data);wait(false);
+  if(r&&r.ok){close();toast('Équipe mise à jour');team();}else $('eErr').textContent=msg(r);
+}
+$('eFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f) return;
+  wait(true);$('ePh').textContent='Envoi de la photo...';
+  try{const u=await toJpeg(f);const r=await api('img_upload',{data:u.split(',')[1]});
+    if(r&&r.ok){photo=r.url;$('ePh').textContent='Nouvelle photo prête';}else $('ePh').textContent=msg(r);
+  }catch(x){$('ePh').textContent=MSG[x.message]||MSG.serveur;}
+  wait(false);
+};
+$('eSave').onclick=()=>{const it={row:cur?cur.row:0,chk:cur?cur.nom:'',photo:photo,masquer:$('emasquer').checked};K.forEach(k=>{it[k]=$('e'+k).value.trim();});send('eq_save',{item:it});};
+$('eDel').onclick=()=>{if(sur) send('eq_delete',{row:cur.row,chk:cur.nom});else{sur=true;$('eDel').textContent='Confirmer la suppression';}};
+const mails=()=>list('msg_list',$('mList'),m=>{
+  const d=mk('details');d.style.cssText='border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:8px';
+  const fait=m.statut==='Traité';
+  d.append(mk('summary',{textContent:(fait?'':'● ')+m.nom+' - '+m.objet+' - '+m.date}));
+  const t=mk('p',{textContent:['Contact : '+m.contact,m.details,m.message].filter(Boolean).join('\n\n')});t.style.whiteSpace='pre-wrap';
+  d.append(t);
+  const act=async(a,extra)=>{const r=await api(a,Object.assign({row:m.row,ref:m.ref},extra));if(r&&r.ok) mails();else toast(msg(r),true);};
+  d.append(mk('button',{type:'button',className:'btn',textContent:fait?'Remettre en nouveau':'Marquer traité',onclick:()=>act('msg_statut',{traite:!fait})}));
+  if(isPres()){const s=mk('button',{type:'button',className:'btn',textContent:'Supprimer',onclick:()=>{if(s.dataset.sur) act('msg_delete');else{s.dataset.sur=1;s.textContent='Confirmer';}}});d.append(s);}
+  return d;
+});
+$('eNew').onclick=()=>open(null);$('eX').onclick=close;
+$('tabEq').onclick=()=>{showTab('Eq');team();};
+$('tabMsg').onclick=()=>{showTab('Msg');mails();};
 })();
 </script>
 </body>
