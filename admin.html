@@ -180,6 +180,7 @@
     </header>
     <div class="tabs" id="tabs" hidden>
       <button type="button" id="tabActus" class="on">Actualités</button>
+      <button type="button" id="tabGal">Galerie</button>
       <button type="button" id="tabComptes">Comptes</button>
     </div>
     <main id="mainComptes" hidden>
@@ -191,6 +192,11 @@
         <button class="btn btn-v" id="newAcc" type="button">+ Nouveau compte</button>
       </div>
       <div class="list" id="accList"></div>
+    </main>
+    <main id="mainGal" hidden>
+      <div class="head"><div><h2>Galerie</h2><p>Un album par événement. Même titre qu'une actualité = les deux sont reliés.</p></div>
+      <button class="btn btn-v" id="gNew" type="button">+ Nouvel album</button></div>
+      <div class="list" id="gList"></div>
     </main>
     <main id="mainActus">
       <div class="head">
@@ -204,6 +210,18 @@
       <div class="list" id="list"></div>
     </main>
   </div>
+
+  <div class="ov" id="galOv" hidden><div class="modal" role="dialog" aria-modal="true">
+    <div class="m-h"><h3 id="gH">Album</h3><button class="m-x" id="gX" type="button" aria-label="Fermer">&times;</button></div>
+    <div class="m-b">
+      <div class="fld"><label for="gTitre">Titre de l'album</label><input type="text" id="gTitre" maxlength="150" /></div>
+      <div class="row2"><div class="fld"><label for="gDate">Date</label><input type="date" id="gDate" /></div>
+      <div class="fld"><label for="gCat">Catégorie</label><input type="text" id="gCat" maxlength="40" /></div></div>
+      <div class="fld"><label for="gFiles">Ajouter des photos</label><input type="file" id="gFiles" accept="image/*" multiple /></div>
+      <div id="gPh"></div><p id="gErr" role="alert" style="color:#b3261e"></p>
+      <button class="btn btn-v" id="gSave" type="button">Enregistrer</button>
+      <button class="btn" id="gDel" type="button" style="color:#b3261e">Supprimer l'album</button>
+    </div></div></div>
 
   <!-- Éditeur -->
   <div class="ov" id="editOv" hidden>
@@ -437,14 +455,14 @@ function lock(on){document.body.classList.toggle('lock',on);}
 function showApp(){
   $('loginView').hidden=true;$('appView').hidden=false;
   $('whoLine').textContent='ONG Sabouyô - '+me.nom+' ('+roleLbl(me.role)+')';
-  $('tabs').hidden=!isPres();
+  $('tabs').hidden=false;$('tabComptes').hidden=!isPres();
   showTab('actus');
   if(me.temp){openPw(true);return;}
   loadList();
 }
 function logout(msg){
   token='';me=null;pwForced=false;try{sessionStorage.removeItem('sab_adm');}catch(e){}
-  ['editOv','delOv','accOv','resOv','rmOv','pwOv'].forEach(i=>{$(i).hidden=true;});lock(false);
+  ['galOv','editOv','delOv','accOv','resOv','rmOv','pwOv'].forEach(i=>{$(i).hidden=true;});lock(false);
   editing=null;deleting=null;accTarget=null;
   $('appView').hidden=true;$('loginView').hidden=false;$('pw').value='';
   $('loginErr').textContent=msg||'';
@@ -471,8 +489,8 @@ $('logout').addEventListener('click',()=>logout(''));
 /* ---------- Onglets ---------- */
 function showTab(t){
   const c=t==='comptes'&&isPres();
-  $('mainActus').hidden=c;$('mainComptes').hidden=!c;
-  $('tabActus').classList.toggle('on',!c);$('tabComptes').classList.toggle('on',c);
+  const g=t==='galerie';$('mainGal').hidden=!g;$('tabGal').classList.toggle('on',g);$('mainActus').hidden=c||g;$('mainComptes').hidden=!c;
+  $('tabActus').classList.toggle('on',!c&&!g);$('tabComptes').classList.toggle('on',c);
   if(c) loadAccs();
 }
 $('tabActus').addEventListener('click',()=>{showTab('actus');loadList();});
@@ -753,6 +771,64 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- Démarrage ---------- */
 if(token) boot();
+</script>
+<script>
+(function(){
+let cle='',photos=[],busy=false;
+const err=k=>{$('gErr').textContent=k==='existe'?'Un album porte déjà ce titre : ouvrez-le pour y ajouter des photos.':k==='image'?'Ajoutez au moins une photo.':(MSG[k]||MSG.serveur);};
+const mk=(t,p)=>Object.assign(document.createElement(t),p||{});
+const close=()=>{if(busy)return;$('galOv').hidden=true;relock();};
+async function load(){
+  const box=$('gList');box.textContent='Chargement...';
+  const r=await api('gal_list');
+  if(!r||!r.ok){box.textContent=MSG[r&&r.erreur]||MSG.serveur;return;}
+  const m=new Map();r.items.forEach(p=>{if(!m.has(p.cle))m.set(p.cle,[]);m.get(p.cle).push(p);});
+  box.textContent=m.size?'':'Aucun album pour le moment.';
+  [...m.values()].sort((x,y)=>y[0].date.localeCompare(x[0].date)).forEach(l=>{
+    const b=mk('button',{type:'button',className:'btn',onclick:()=>open(l)});
+    b.style.cssText='display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:8px';
+    const im=mk('img',{src:imgSrc(l[0].image),alt:''});im.style.cssText='width:64px;height:48px;object-fit:cover;border-radius:6px';
+    b.append(im,mk('span',{textContent:l[0].titre+' - '+l.length+' photo(s)'}));box.append(b);
+  });
+}
+function draw(){
+  const box=$('gPh');box.textContent='';
+  photos.forEach((p,i)=>{
+    const d=mk('div');d.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:8px';
+    const im=mk('img',{src:imgSrc(p.image),alt:''});im.style.cssText='width:64px;height:48px;object-fit:cover;border-radius:6px';
+    const t=mk('input',{type:'text',placeholder:'Légende (facultatif)',value:p.legende||'',maxLength:200,oninput:()=>{p.legende=t.value;}});t.style.flex='1';
+    d.append(im,t);
+    if(p.neuf||isPres()) d.append(mk('button',{type:'button',className:'btn',textContent:'Retirer',onclick:()=>{photos.splice(i,1);draw();}}));
+    box.append(d);
+  });
+}
+function open(l){
+  const a=l?l[0]:null;cle=a?a.cle:'';photos=l?l.map(p=>({image:p.image,legende:p.legende})):[];
+  $('gH').textContent=a?'Modifier l\'album':'Nouvel album';
+  $('gTitre').value=a?a.titre:'';$('gDate').value=a&&a.date?a.date:today();$('gCat').value=a?a.categorie:'';
+  $('gDel').hidden=!(a&&isPres());delete $('gDel').dataset.sur;$('gDel').textContent='Supprimer l\'album';$('gErr').textContent='';draw();$('galOv').hidden=false;relock();
+}
+function lockBtns(v){busy=v;$('gSave').disabled=$('gDel').disabled=$('gFiles').disabled=v;}
+$('gFiles').onchange=async e=>{
+  const fs=[...e.target.files];e.target.value='';lockBtns(true);
+  for(let i=0;i<fs.length;i++){
+    $('gErr').textContent='Envoi de la photo '+(i+1)+' / '+fs.length+'...';
+    try{const u=await toJpeg(fs[i]);const r=await api('img_upload',{data:u.split(',')[1]});
+      if(!r||!r.ok){err(r&&r.erreur);break;}
+      photos.push({image:r.url,legende:'',neuf:true});draw();$('gErr').textContent='';
+    }catch(x){err(x.message);break;}
+  }
+  lockBtns(false);
+};
+async function send(action,data){
+  lockBtns(true);const r=await api(action,data);lockBtns(false);
+  if(r&&r.ok){close();toast('Galerie mise à jour');load();}else err(r&&r.erreur);
+}
+$('gSave').onclick=()=>send('gal_save',{cle:cle,titre:$('gTitre').value.trim(),date:$('gDate').value,categorie:$('gCat').value.trim(),photos:photos.map(p=>({image:p.image,legende:p.legende}))});
+$('gDel').onclick=()=>{if($('gDel').dataset.sur){delete $('gDel').dataset.sur;$('gDel').textContent='Supprimer l\'album';send('gal_delete',{cle:cle});}else{$('gDel').dataset.sur=1;$('gDel').textContent='Confirmer la suppression';}};
+$('gNew').onclick=()=>open(null);$('gX').onclick=close;
+$('tabGal').onclick=()=>{showTab('galerie');load();};
+})();
 </script>
 </body>
 </html>
