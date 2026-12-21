@@ -43,3 +43,32 @@ SI VOUS MODIFIEZ Code.gs PLUS TARD
 LIMITES
    - Environ 100 e-mails par jour avec un compte Google gratuit : largement assez pour le site.
    - Si le script ne répond pas, le visiteur voit un message qui l'invite à utiliser WhatsApp ou l'e-mail.
+
+
+==========================================================
+ESPACE ADMIN - COMPTES PAR PERSONNE
+==========================================================
+Adresse de l'admin : https://sabouyo.org/admin.html
+
+1. Dans Apps Script (Code.gs), remplir NEW_ADMIN_PASSWORD avec le mot de passe
+   de la presidente (10 caracteres minimum).
+2. Choisir la fonction setAdminPassword dans la liste, cliquer sur Executer.
+3. EFFACER le mot de passe de NEW_ADMIN_PASSWORD et enregistrer.
+4. Choisir la fonction autoriserDrive, Executer, accepter les autorisations
+   (pour les photos des actualites).
+5. Deployer > Gerer les deploiements > modifier > Nouvelle version > Deployer
+   (l'adresse /exec ne change pas). Coller cette adresse dans admin.html
+   (ligne const SCRIPT_URL) et dans contact.html.
+
+Connexion de la presidente : identifiant "presidente" + son mot de passe.
+Onglet Comptes : la presidente cree un compte editeur (nom + identifiant).
+Le site affiche un mot de passe provisoire, une seule fois. L'editeur le change
+a sa premiere connexion.
+
+Droits :
+- Presidente : ajouter, modifier, SUPPRIMER, gerer les comptes.
+- Editeur : ajouter et modifier, pas de suppression.
+
+Mot de passe presidente oublie : refaire les etapes 1 a 3 (les editeurs ne sont pas touches).
+Colonne "modifie_par" : ajoutee automatiquement dans l'onglet actualites (nom de la
+derniere personne qui a publie ou modifie).

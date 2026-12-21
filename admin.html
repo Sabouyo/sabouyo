@@ -116,7 +116,21 @@
     .toast.on { opacity: 1; transform: translateX(-50%); }
     .toast.bad { background: var(--rouge); }
 
+    .top-in { flex-wrap: wrap; }
+    .tabs { max-width: 1040px; margin: 0 auto; padding: 14px 5% 0; display: flex; gap: 8px; }
+    .tabs button { border: 1.5px solid var(--bord); background: #fff; color: var(--bleu); border-radius: 20px; padding: 8px 18px; font-weight: 600; font-size: .88rem; }
+    .tabs button.on { background: var(--bleu); color: #fff; border-color: var(--bleu); }
+    .chip.b { background: #E4ECF5; color: var(--bleu); }
+    .chip.o { background: #FFF1D6; color: #8A5A00; }
+    .who { color: var(--gris-l); }
+    .pwbox { display: flex; gap: 8px; align-items: center; background: var(--vert-p); border: 1.5px dashed var(--vert); border-radius: 10px; padding: 12px 14px; }
+    .pwbox code { flex: 1; font-size: 1.25rem; font-weight: 600; letter-spacing: .06em; color: var(--bleu-f); overflow-wrap: anywhere; }
+    .pwbox button { border: 1.5px solid var(--bord); background: #fff; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: .82rem; color: var(--bleu); }
+    .note { font-size: .84rem; color: var(--gris-l); }
+    .fld input[type=password] { width: 100%; padding: 12px 14px; border: 1.5px solid var(--bord); border-radius: 10px; background: #fff; }
     @media (max-width: 640px) {
+      .top a { display: none; }
+      .tabs { padding-top: 12px; }
       .item { flex-wrap: wrap; }
       .thumb { width: 78px; height: 60px; }
       .acts { width: 100%; }
@@ -138,7 +152,10 @@
       <img src="logo.webp" alt="Logo ONG Sabouyô" />
       <h1>Espace admin</h1>
       <p class="sub">ONG Sabouyô - gestion du contenu du site</p>
-      <form id="loginForm" autocomplete="off" novalidate>
+      <form id="loginForm" autocomplete="on" novalidate>
+        <div class="pw" style="margin-bottom:10px">
+          <input type="text" id="idf" placeholder="Identifiant" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="Identifiant" style="padding-right:14px" />
+        </div>
         <div class="pw">
           <input type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe" />
           <button type="button" id="pwToggle">Voir</button>
@@ -146,7 +163,7 @@
         <div class="err" id="loginErr" role="alert"></div>
         <button class="btn btn-v btn-full" id="loginBtn" type="submit">Se connecter</button>
       </form>
-      <div class="demo-note" id="demoNote" hidden>Mode démo : aucune donnée réelle. Mot de passe : <b>demo</b></div>
+      <div class="demo-note" id="demoNote" hidden>Mode démo : aucune donnée réelle. Identifiant <b>presidente</b> ou <b>editeur</b>, mot de passe <b>demo</b></div>
     </div>
   </section>
 
@@ -155,12 +172,27 @@
     <header class="top">
       <div class="top-in">
         <img src="logo.webp" alt="" />
-        <h1>Espace admin<small>ONG Sabouyô</small></h1>
+        <h1>Espace admin<small id="whoLine">ONG Sabouyô</small></h1>
         <a href="actualites.html" target="_blank" rel="noopener">Voir le site</a>
+        <button type="button" id="myAcc">Mon compte</button>
         <button type="button" id="logout">Déconnexion</button>
       </div>
     </header>
-    <main>
+    <div class="tabs" id="tabs" hidden>
+      <button type="button" id="tabActus" class="on">Actualités</button>
+      <button type="button" id="tabComptes">Comptes</button>
+    </div>
+    <main id="mainComptes" hidden>
+      <div class="head">
+        <div>
+          <h2>Comptes</h2>
+          <p>Chaque personne a son propre accès. Les éditeurs peuvent ajouter et modifier, mais pas supprimer. Seule la présidente gère les comptes.</p>
+        </div>
+        <button class="btn btn-v" id="newAcc" type="button">+ Nouveau compte</button>
+      </div>
+      <div class="list" id="accList"></div>
+    </main>
+    <main id="mainActus">
       <div class="head">
         <div>
           <h2>Actualités</h2>
@@ -217,6 +249,58 @@
     </div>
   </div>
 
+  <!-- Nouveau compte -->
+  <div class="ov" id="accOv" hidden>
+    <div class="modal confirm" role="dialog" aria-modal="true" aria-labelledby="accT">
+      <div class="m-h"><h3 id="accT">Nouveau compte éditeur</h3><button class="m-x" id="accX" type="button" aria-label="Fermer">&times;</button></div>
+      <div class="m-b">
+        <div class="fld"><label for="aNom">Nom de la personne</label><input type="text" id="aNom" maxlength="60" placeholder="Ex : Awa Bio" autocomplete="off" /></div>
+        <div class="fld"><label for="aId">Identifiant de connexion</label><input type="text" id="aId" maxlength="20" autocapitalize="none" spellcheck="false" autocomplete="off" /><div class="hint">3 à 20 caractères : lettres minuscules, chiffres, - et _. Doit commencer par une lettre.</div></div>
+        <p class="note">Un mot de passe provisoire sera créé. La personne devra le changer à sa première connexion.</p>
+      </div>
+      <div class="m-err" id="accErr" role="alert"></div>
+      <div class="m-f"><button class="btn btn-o" id="accNo" type="button">Annuler</button><button class="btn btn-v" id="accYes" type="button">Créer le compte</button></div>
+    </div>
+  </div>
+
+  <!-- Mot de passe provisoire (affiché une seule fois) -->
+  <div class="ov" id="resOv" hidden>
+    <div class="modal confirm" role="dialog" aria-modal="true" aria-labelledby="resT">
+      <div class="m-h"><h3 id="resT">Compte prêt</h3></div>
+      <div class="m-b">
+        <p id="resTxt"></p>
+        <div class="pwbox"><code id="resPw"></code><button type="button" id="resCopy">Copier</button></div>
+        <p class="note">Ce mot de passe ne sera plus affiché. Transmettez-le à la personne de façon privée : elle devra le changer dès sa première connexion.</p>
+      </div>
+      <div class="m-f"><button class="btn btn-v" id="resOk" type="button">J'ai noté le mot de passe</button></div>
+    </div>
+  </div>
+
+  <!-- Retirer / réinitialiser un compte -->
+  <div class="ov" id="rmOv" hidden>
+    <div class="modal confirm" role="dialog" aria-modal="true" aria-labelledby="rmT">
+      <div class="m-h"><h3 id="rmT"></h3><button class="m-x" id="rmX" type="button" aria-label="Fermer">&times;</button></div>
+      <div class="m-b"><p id="rmTxt"></p></div>
+      <div class="m-err" id="rmErr" role="alert"></div>
+      <div class="m-f"><button class="btn btn-o" id="rmNo" type="button">Annuler</button><button class="btn btn-r" id="rmYes" type="button"></button></div>
+    </div>
+  </div>
+
+  <!-- Changer son mot de passe -->
+  <div class="ov" id="pwOv" hidden>
+    <div class="modal confirm" role="dialog" aria-modal="true" aria-labelledby="pwT">
+      <div class="m-h"><h3 id="pwT">Changer mon mot de passe</h3><button class="m-x" id="pwX" type="button" aria-label="Fermer">&times;</button></div>
+      <div class="m-b">
+        <p class="note" id="pwIntro" hidden>Pour votre sécurité, choisissez votre propre mot de passe avant de continuer.</p>
+        <div class="fld"><label for="pOld" id="pOldL">Mot de passe actuel</label><input type="password" id="pOld" autocomplete="current-password" /></div>
+        <div class="fld"><label for="pNew">Nouveau mot de passe</label><input type="password" id="pNew" autocomplete="new-password" /><div class="hint">10 caractères minimum.</div></div>
+        <div class="fld"><label for="pNew2">Confirmer le nouveau mot de passe</label><input type="password" id="pNew2" autocomplete="new-password" /></div>
+      </div>
+      <div class="m-err" id="pwErr" role="alert"></div>
+      <div class="m-f"><button class="btn btn-o" id="pwNo" type="button">Annuler</button><button class="btn btn-v" id="pwYes" type="button">Enregistrer</button></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -240,35 +324,87 @@ const MSG={
   obsolete:'Cette actualité a été modifiée ailleurs. La liste est rechargée, recommencez.',
   introuvable:'Cette actualité n\'existe plus. La liste est rechargée.',
   serveur:'Erreur du serveur. Réessayez dans un instant.',
-  reseau:'Connexion impossible. Vérifiez internet et réessayez.'
+  reseau:'Connexion impossible. Vérifiez internet et réessayez.',
+  droit:'Vous n\'avez pas le droit de faire cette action.',
+  temp:'Changez d\'abord votre mot de passe provisoire.',
+  id:'Identifiant invalide : 3 à 20 caractères (minuscules, chiffres, - et _), commençant par une lettre.',
+  nom:'Le nom doit contenir au moins 2 caractères.',
+  existe:'Cet identifiant existe déjà.',
+  limite:'Nombre maximum de comptes atteint.',
+  ancien:'Le mot de passe actuel est incorrect.',
+  mdpcourt:'Le nouveau mot de passe doit contenir au moins 10 caractères.',
+  identique:'Le nouveau mot de passe doit être différent de l\'ancien.',
+  conf:'Les deux nouveaux mots de passe ne sont pas identiques.'
 };
-let token='',items=[],editing=null,deleting=null,upBusy=false;
+let token='',me=null,items=[],editing=null,deleting=null,upBusy=false,accs=[],accTarget=null,pwForced=false,idTouched=false;
+const isPres=()=>!!me&&me.role==='presidente';
+const roleLbl=r=>r==='presidente'?'Présidente':'Éditeur';
 try{token=sessionStorage.getItem('sab_adm')||'';}catch(e){}
 
 /* ---------- Appels au script ---------- */
 let DEMO_DATA=[
-  {row:2,titre:'Journée de sensibilisation à la paix',date:'2026-12-10',contenu:'Texte de démonstration.',image:'',categorie:'Paix',slug:''},
-  {row:3,titre:'Atelier sur l\'égalité femmes-hommes',date:'2026-11-22',contenu:'Texte de démonstration.',image:'',categorie:'Égalité',slug:''},
-  {row:4,titre:'Opération reboisement à Djougou',date:'2026-10-05',contenu:'Texte de démonstration.',image:'',categorie:'Environnement',slug:''}
+  {row:2,titre:'Journée de sensibilisation à la paix',date:'2026-12-10',contenu:'Texte de démonstration.',image:'',categorie:'Paix',slug:'',modifiePar:'Présidente'},
+  {row:3,titre:'Atelier sur l\'égalité femmes-hommes',date:'2026-11-22',contenu:'Texte de démonstration.',image:'',categorie:'Égalité',slug:'',modifiePar:''},
+  {row:4,titre:'Opération reboisement à Djougou',date:'2026-10-05',contenu:'Texte de démonstration.',image:'',categorie:'Environnement',slug:'',modifiePar:''}
 ];
+let DEMO_ACC={
+  presidente:{nom:'Présidente',role:'presidente',pw:'demo',temp:false},
+  editeur:{nom:'Éditeur démo',role:'editeur',pw:'demo',temp:false}
+};
+const demoPw=()=>'Demo'+Math.random().toString(36).slice(2,10);
+const hasK=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function demo(action,d){
   return new Promise(res=>setTimeout(()=>{
-    if(action==='login') return res(d.password==='demo'?{ok:true,token:'demo'}:{ok:false,erreur:'mdp'});
+    const pub=(id,a)=>({id:id,nom:a.nom,role:a.role,temp:!!a.temp});
+    if(action==='login'){
+      const id=String(d.id||'').trim().toLowerCase(),a=hasK(DEMO_ACC,id)?DEMO_ACC[id]:null;
+      return res(a&&a.pw===d.password?{ok:true,token:'demo:'+id,user:pub(id,a)}:{ok:false,erreur:'mdp'});
+    }
+    const uid=String(token||'').replace('demo:',''),u=hasK(DEMO_ACC,uid)?DEMO_ACC[uid]:null;
+    if(!u) return res({ok:false,erreur:'auth'});
+    if(action==='me') return res({ok:true,user:pub(uid,u)});
+    if(action==='pw_change'){
+      if(u.pw!==d.old) return res({ok:false,erreur:'ancien'});
+      if(String(d.neu||'').length<10) return res({ok:false,erreur:'mdpcourt'});
+      if(d.neu===d.old) return res({ok:false,erreur:'identique'});
+      u.pw=d.neu;u.temp=false;return res({ok:true,token:'demo:'+uid,user:pub(uid,u)});
+    }
+    if(u.temp) return res({ok:false,erreur:'temp'});
     if(action==='actu_list') return res({ok:true,items:DEMO_DATA.map(x=>Object.assign({},x))});
     if(action==='actu_save'){
-      const it=Object.assign({},d.item);
+      const it=Object.assign({},d.item);it.modifiePar=u.nom;
       if(it.row){const x=DEMO_DATA.find(a=>a.row===it.row);if(!x) return res({ok:false,erreur:'introuvable'});Object.assign(x,it);}
       else{it.row=Math.max(1,...DEMO_DATA.map(a=>a.row))+1;DEMO_DATA.push(it);}
       return res({ok:true,row:it.row});
     }
-    if(action==='actu_delete'){DEMO_DATA=DEMO_DATA.filter(a=>a.row!==d.row);return res({ok:true});}
+    if(action==='actu_delete'){
+      if(u.role!=='presidente') return res({ok:false,erreur:'droit'});
+      DEMO_DATA=DEMO_DATA.filter(a=>a.row!==d.row);return res({ok:true});
+    }
     if(action==='img_upload') return res({ok:true,url:'https://lh3.googleusercontent.com/d/demo'});
+    if(action.indexOf('acc_')===0){
+      if(u.role!=='presidente') return res({ok:false,erreur:'droit'});
+      if(action==='acc_list') return res({ok:true,items:Object.keys(DEMO_ACC).map(k=>pub(k,DEMO_ACC[k]))});
+      const id=String(d.id||'').trim().toLowerCase();
+      if(action==='acc_create'){
+        if(!/^[a-z][a-z0-9_-]{2,19}$/.test(id)) return res({ok:false,erreur:'id'});
+        if(String(d.nom||'').trim().length<2) return res({ok:false,erreur:'nom'});
+        if(hasK(DEMO_ACC,id)) return res({ok:false,erreur:'existe'});
+        const m=demoPw();DEMO_ACC[id]={nom:String(d.nom).trim(),role:'editeur',pw:m,temp:true};
+        return res({ok:true,id:id,nom:DEMO_ACC[id].nom,mdp:m});
+      }
+      const t=hasK(DEMO_ACC,id)?DEMO_ACC[id]:null;
+      if(!t) return res({ok:false,erreur:'introuvable'});
+      if(t.role==='presidente') return res({ok:false,erreur:'droit'});
+      if(action==='acc_reset'){const m=demoPw();t.pw=m;t.temp=true;return res({ok:true,id:id,nom:t.nom,mdp:m});}
+      if(action==='acc_remove'){delete DEMO_ACC[id];return res({ok:true});}
+    }
     res({ok:false,erreur:'inconnu'});
   },350));
 }
 async function api(action,data){
   data=Object.assign({},data||{});
-  if(DEMO) return demo(action,data);
+  if(DEMO){const j=await demo(action,data);if(j&&j.erreur==='auth'){logout('Session expirée, reconnectez-vous.');}return j;}
   data.action=action; if(action!=='login') data.token=token;
   let r;
   try{
@@ -298,25 +434,81 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function lock(on){document.body.classList.toggle('lock',on);}
 
 /* ---------- Connexion ---------- */
-function showApp(){$('loginView').hidden=true;$('appView').hidden=false;loadList();}
+function showApp(){
+  $('loginView').hidden=true;$('appView').hidden=false;
+  $('whoLine').textContent='ONG Sabouyô - '+me.nom+' ('+roleLbl(me.role)+')';
+  $('tabs').hidden=!isPres();
+  showTab('actus');
+  if(me.temp){openPw(true);return;}
+  loadList();
+}
 function logout(msg){
-  token='';try{sessionStorage.removeItem('sab_adm');}catch(e){}
-  closeEdit(true);closeDel(true);
+  token='';me=null;pwForced=false;try{sessionStorage.removeItem('sab_adm');}catch(e){}
+  ['editOv','delOv','accOv','resOv','rmOv','pwOv'].forEach(i=>{$(i).hidden=true;});lock(false);
+  editing=null;deleting=null;accTarget=null;
   $('appView').hidden=true;$('loginView').hidden=false;$('pw').value='';
   $('loginErr').textContent=msg||'';
+}
+async function boot(){
+  const r=await api('me');
+  if(r&&r.ok){me=r.user;showApp();}
+  else if(!(r&&r.erreur==='auth')) logout(MSG[r&&r.erreur]||'');
 }
 $('demoNote').hidden=!DEMO;
 $('pwToggle').addEventListener('click',()=>{const p=$('pw');const show=p.type==='password';p.type=show?'text':'password';$('pwToggle').textContent=show?'Masquer':'Voir';});
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const pw=$('pw').value; if(!pw){$('loginErr').textContent='Saisissez le mot de passe.';return;}
+  const idv=$('idf').value.trim(),pw=$('pw').value;
+  if(!idv||!pw){$('loginErr').textContent='Saisissez l\'identifiant et le mot de passe.';return;}
   const b=$('loginBtn');b.disabled=true;b.textContent='Connexion...';$('loginErr').textContent='';
-  const r=await api('login',{password:pw});
+  const r=await api('login',{id:idv,password:pw});
   b.disabled=false;b.textContent='Se connecter';
-  if(r&&r.ok){token=r.token;try{sessionStorage.setItem('sab_adm',token);}catch(e){}$('pw').value='';showApp();}
+  if(r&&r.ok){token=r.token;me=r.user;try{sessionStorage.setItem('sab_adm',token);}catch(e){}$('pw').value='';showApp();}
   else $('loginErr').textContent=MSG[r&&r.erreur]||MSG.serveur;
 });
 $('logout').addEventListener('click',()=>logout(''));
+
+/* ---------- Onglets ---------- */
+function showTab(t){
+  const c=t==='comptes'&&isPres();
+  $('mainActus').hidden=c;$('mainComptes').hidden=!c;
+  $('tabActus').classList.toggle('on',!c);$('tabComptes').classList.toggle('on',c);
+  if(c) loadAccs();
+}
+$('tabActus').addEventListener('click',()=>{showTab('actus');loadList();});
+$('tabComptes').addEventListener('click',()=>showTab('comptes'));
+
+/* ---------- Mon mot de passe ---------- */
+function relock(){lock([...document.querySelectorAll('.ov')].some(o=>!o.hidden));}
+function openPw(forced){
+  pwForced=!!forced;
+  $('pOld').value='';$('pNew').value='';$('pNew2').value='';$('pwErr').textContent='';
+  $('pwIntro').hidden=!forced;$('pwX').hidden=!!forced;$('pwNo').hidden=!!forced;
+  $('pOldL').textContent=forced?'Mot de passe provisoire':'Mot de passe actuel';
+  $('pwT').textContent=forced?'Choisissez votre mot de passe':'Changer mon mot de passe';
+  $('pwOv').hidden=false;relock();setTimeout(()=>$('pOld').focus(),60);
+}
+function closePw(){if(pwForced) return;$('pwOv').hidden=true;relock();}
+$('myAcc').addEventListener('click',()=>openPw(false));
+$('pwX').addEventListener('click',closePw);$('pwNo').addEventListener('click',closePw);
+$('pwYes').addEventListener('click',async()=>{
+  const o=$('pOld').value,n=$('pNew').value,n2=$('pNew2').value;
+  if(!o){$('pwErr').textContent=MSG.ancien;return;}
+  if(n.length<10){$('pwErr').textContent=MSG.mdpcourt;return;}
+  if(n!==n2){$('pwErr').textContent=MSG.conf;return;}
+  const b=$('pwYes');b.disabled=true;b.textContent='Enregistrement...';$('pwErr').textContent='';
+  const r=await api('pw_change',{old:o,neu:n});
+  b.disabled=false;b.textContent='Enregistrer';
+  if(r&&r.ok){
+    token=r.token;me=r.user;try{sessionStorage.setItem('sab_adm',token);}catch(e){}
+    const was=pwForced;pwForced=false;$('pwOv').hidden=true;relock();
+    toast('Mot de passe changé.');
+    if(was) loadList();
+    return;
+  }
+  if(r&&r.erreur==='auth') return;
+  $('pwErr').textContent=MSG[r&&r.erreur]||MSG.serveur;
+});
 
 /* ---------- Liste ---------- */
 async function loadList(){
@@ -342,8 +534,9 @@ function renderList(){
       '<div class="thumb">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" onerror="this.remove()">':esc(a.titre.charAt(0)))+'</div>'+
       '<div class="info"><h3>'+esc(a.titre)+'</h3><div class="meta">'+
         (a.categorie?'<span class="chip">'+esc(a.categorie)+'</span>':'')+
-        '<span>'+esc(fmtDate(a.date)||a.dateBrute||'Sans date')+'</span></div></div>'+
-      '<div class="acts"><button type="button" data-ed="'+a.row+'">Modifier</button><button type="button" class="del" data-del="'+a.row+'">Supprimer</button></div></div>';
+        '<span>'+esc(fmtDate(a.date)||a.dateBrute||'Sans date')+'</span>'+
+        (a.modifiePar?'<span class="who">Par '+esc(a.modifiePar)+'</span>':'')+'</div></div>'+
+      '<div class="acts"><button type="button" data-ed="'+a.row+'">Modifier</button>'+(isPres()?'<button type="button" class="del" data-del="'+a.row+'">Supprimer</button>':'')+'</div></div>';
   }).join('');
 }
 $('q').addEventListener('input',renderList);
@@ -444,7 +637,7 @@ function fail(k){$('edErr').textContent=MSG[k]||MSG.serveur;}
 
 /* ---------- Suppression ---------- */
 function openDel(a){
-  if(!a) return;deleting=a;
+  if(!a||!isPres()) return;deleting=a;
   $('delTxt').textContent='« '+a.titre+' » sera supprimée du site. Cette action est définitive.';
   $('delErr').textContent='';$('delOv').hidden=false;lock(true);
 }
@@ -462,13 +655,104 @@ $('delYes').addEventListener('click',async()=>{
   $('delErr').textContent=MSG[r&&r.erreur]||MSG.serveur;
 });
 
+/* ---------- Comptes (présidente) ---------- */
+async function loadAccs(){
+  $('accList').innerHTML='<div class="state"><div class="spin"></div>Chargement...</div>';
+  const r=await api('acc_list');
+  if(!r||!r.ok){
+    if(r&&r.erreur==='auth') return;
+    $('accList').innerHTML='<div class="state">'+esc(MSG[r&&r.erreur]||MSG.serveur)+'<br><button class="btn btn-b" id="retryA" type="button">Réessayer</button></div>';
+    $('retryA').addEventListener('click',loadAccs);return;
+  }
+  accs=r.items||[];renderAccs();
+}
+function renderAccs(){
+  $('accList').innerHTML=accs.map((a,i)=>{
+    const p=a.role==='presidente';
+    return '<div class="item" style="animation-delay:'+Math.min(i,8)*40+'ms">'+
+      '<div class="thumb">'+esc((a.nom||'?').charAt(0).toUpperCase())+'</div>'+
+      '<div class="info"><h3>'+esc(a.nom)+'</h3><div class="meta">'+
+        '<span class="chip'+(p?' b':'')+'">'+roleLbl(a.role)+'</span>'+
+        '<span>Identifiant : <b>'+esc(a.id)+'</b></span>'+
+        (a.temp?'<span class="chip o">Mot de passe provisoire non changé</span>':'')+'</div></div>'+
+      (p?'':'<div class="acts"><button type="button" data-rs="'+esc(a.id)+'">Réinitialiser</button><button type="button" class="del" data-rm="'+esc(a.id)+'">Retirer</button></div>')+'</div>';
+  }).join('')||'<div class="state">Aucun compte.</div>';
+}
+$('accList').addEventListener('click',e=>{
+  const rs=e.target.closest('[data-rs]'),rm=e.target.closest('[data-rm]');
+  if(rs) openRm('reset',accs.find(a=>a.id===rs.dataset.rs));
+  if(rm) openRm('remove',accs.find(a=>a.id===rm.dataset.rm));
+});
+function suggestId(nom){
+  let v=fold(nom).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20).replace(/-+$/,'');
+  if(v&&!/^[a-z]/.test(v)) v='u'+v;
+  return v.slice(0,20);
+}
+$('newAcc').addEventListener('click',()=>{
+  $('aNom').value='';$('aId').value='';$('accErr').textContent='';idTouched=false;
+  $('accOv').hidden=false;relock();setTimeout(()=>$('aNom').focus(),60);
+});
+$('aNom').addEventListener('input',()=>{if(!idTouched) $('aId').value=suggestId($('aNom').value);});
+$('aId').addEventListener('input',()=>{idTouched=true;});
+function closeAcc(){$('accOv').hidden=true;relock();}
+$('accX').addEventListener('click',closeAcc);$('accNo').addEventListener('click',closeAcc);
+function showResult(r,titre){
+  $('resT').textContent=titre;
+  $('resTxt').textContent='Compte de '+r.nom+' - identifiant : '+r.id+'. Mot de passe provisoire :';
+  $('resPw').textContent=r.mdp;$('resCopy').textContent='Copier';
+  $('resOv').hidden=false;relock();
+}
+$('accYes').addEventListener('click',async()=>{
+  const nom=$('aNom').value.trim(),id=$('aId').value.trim().toLowerCase();
+  if(nom.length<2){$('accErr').textContent=MSG.nom;return;}
+  if(!/^[a-z][a-z0-9_-]{2,19}$/.test(id)){$('accErr').textContent=MSG.id;return;}
+  const b=$('accYes');b.disabled=true;b.textContent='Création...';$('accErr').textContent='';
+  const r=await api('acc_create',{nom:nom,id:id});
+  b.disabled=false;b.textContent='Créer le compte';
+  if(r&&r.ok){closeAcc();showResult(r,'Compte créé');loadAccs();return;}
+  if(r&&r.erreur==='auth') return;
+  $('accErr').textContent=MSG[r&&r.erreur]||MSG.serveur;
+});
+$('resCopy').addEventListener('click',async()=>{
+  const t=$('resPw').textContent;
+  try{await navigator.clipboard.writeText(t);$('resCopy').textContent='Copié';}
+  catch(e){const rg=document.createRange();rg.selectNodeContents($('resPw'));const sl=getSelection();sl.removeAllRanges();sl.addRange(rg);$('resCopy').textContent='Sélectionné';}
+});
+$('resOk').addEventListener('click',()=>{$('resPw').textContent='';$('resOv').hidden=true;relock();});
+
+function openRm(kind,a){
+  if(!a) return;accTarget={kind:kind,a:a};
+  const rem=kind==='remove';
+  $('rmT').textContent=rem?'Retirer ce compte ?':'Réinitialiser le mot de passe ?';
+  $('rmTxt').textContent=rem?a.nom+' (identifiant : '+a.id+') n\'aura plus accès à l\'espace admin. Ce qui a été publié reste sur le site.'
+    :'Un nouveau mot de passe provisoire sera créé pour '+a.nom+'. L\'ancien mot de passe ne marchera plus et la personne sera déconnectée.';
+  $('rmYes').textContent=rem?'Retirer':'Réinitialiser';$('rmErr').textContent='';
+  $('rmOv').hidden=false;relock();
+}
+function closeRm(){$('rmOv').hidden=true;accTarget=null;relock();}
+$('rmX').addEventListener('click',closeRm);$('rmNo').addEventListener('click',closeRm);
+$('rmYes').addEventListener('click',async()=>{
+  if(!accTarget) return;
+  const t=accTarget,b=$('rmYes'),label=b.textContent;b.disabled=true;b.textContent='...';
+  const r=await api(t.kind==='remove'?'acc_remove':'acc_reset',{id:t.a.id});
+  b.disabled=false;b.textContent=label;
+  if(r&&r.ok){closeRm();if(t.kind==='remove') toast('Compte retiré.'); else showResult(r,'Mot de passe réinitialisé');loadAccs();return;}
+  if(r&&r.erreur==='auth') return;
+  if(r&&r.erreur==='introuvable'){closeRm();toast(MSG.introuvable,true);loadAccs();return;}
+  $('rmErr').textContent=MSG[r&&r.erreur]||MSG.serveur;
+});
+
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
-  if(!$('delOv').hidden) closeDel(); else if(!$('editOv').hidden) closeEdit();
+  if(!$('rmOv').hidden) closeRm();
+  else if(!$('accOv').hidden) closeAcc();
+  else if(!$('pwOv').hidden) closePw();
+  else if(!$('delOv').hidden) closeDel();
+  else if(!$('editOv').hidden) closeEdit();
 });
 
 /* ---------- Démarrage ---------- */
-if(token) showApp();
+if(token) boot();
 </script>
 </body>
 </html>

@@ -188,27 +188,37 @@ function testEnvoi() {
 
 
 /* ==========================================================
-   ESPACE ADMIN (admin.html) - etape 1 : connexion + actualites
-   Mot de passe : ecrire NEW_ADMIN_PASSWORD (10 caracteres minimum),
-   executer setAdminPassword, puis EFFACER le mot de passe ici.
-   Il n'est jamais stocke en clair, seulement son empreinte.
+   ESPACE ADMIN (admin.html) - comptes par personne
+   - La presidente (identifiant : presidente) peut tout faire : ajouter, modifier,
+     supprimer, et gerer les comptes (onglet Comptes).
+   - Les editeurs peuvent ajouter et modifier, mais pas supprimer.
+   - Les mots de passe ne sont jamais stockes en clair, seulement leur empreinte.
+   PREMIERE INSTALLATION : ecrire le mot de passe de la presidente dans NEW_ADMIN_PASSWORD
+   (10 caracteres minimum), executer setAdminPassword, puis EFFACER le mot de passe ici.
+   Meme methode si la presidente oublie son mot de passe.
    ========================================================== */
 const ADMIN = {
   DOSSIER_IMAGES: 'Sabouyo - Images du site',
-  SESSION_MS: 2 * 60 * 60 * 1000      // connexion valable 2 heures
+  SESSION_MS: 2 * 60 * 60 * 1000,     // connexion valable 2 heures
+  MAX_COMPTES: 15,
+  MDP_MIN: 10
 };
+const NEW_ADMIN_NOM = 'Présidente';    // nom affiche pour le compte presidente
 const NEW_ADMIN_PASSWORD = '';        // a remplir UNE fois, puis a effacer
 
 function setAdminPassword() {
   const pw = NEW_ADMIN_PASSWORD;
-  if (!pw || pw.length < 10) throw new Error('Mot de passe trop court : 10 caracteres minimum dans NEW_ADMIN_PASSWORD.');
-  const p = PropertiesService.getScriptProperties();
+  if (!pw || pw.length < ADMIN.MDP_MIN) throw new Error('Mot de passe trop court : ' + ADMIN.MDP_MIN + ' caracteres minimum dans NEW_ADMIN_PASSWORD.');
+  const a = accounts_();
+  const old = hasOwn_(a, 'presidente') ? a.presidente : null;
   const salt = Utilities.getUuid();
-  p.setProperty('ADMIN_SALT', salt);
-  p.setProperty('ADMIN_HASH', hash_(salt, pw));
-  p.setProperty('TOKEN_SECRET', Utilities.getUuid() + Utilities.getUuid());   // deconnecte les sessions en cours
+  a.presidente = { nom: cut_(NEW_ADMIN_NOM, 60) || 'Présidente', role: 'presidente', salt: salt, hash: hash_(salt, pw), temp: false, v: ((old && old.v) || 0) + 1 };
+  saveAccounts_(a);
+  const p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('TOKEN_SECRET')) p.setProperty('TOKEN_SECRET', Utilities.getUuid() + Utilities.getUuid());
   CacheService.getScriptCache().remove('adm_fails');
-  console.log('Mot de passe admin enregistre. Efface-le maintenant de NEW_ADMIN_PASSWORD.');
+  CacheService.getScriptCache().remove('adm_f_presidente');
+  console.log('Compte presidente enregistre (identifiant : presidente). Efface maintenant le mot de passe de NEW_ADMIN_PASSWORD.');
 }
 
 // A lancer une fois dans l'editeur pour autoriser Google Drive (photos)
@@ -221,14 +231,26 @@ function admin_(d) {
   try {
     const action = String(d.action || '');
     if (action === 'login') return login_(d);
-    if (!checkToken_(d.token)) return json_({ ok: false, erreur: 'auth' });
+    const u = auth_(d.token);
+    if (!u) return json_({ ok: false, erreur: 'auth' });
     const verrou = LockService.getScriptLock();
     verrou.waitLock(20000);
     try {
+      const user = u.acc, id = u.id, pres = user.role === 'presidente';
+      if (action === 'me') return json_({ ok: true, user: pub_(id, user) });
+      if (action === 'pw_change') return json_(pwChange_(id, d));
+      if (user.temp) return json_({ ok: false, erreur: 'temp' });     // mot de passe provisoire : a changer d'abord
       if (action === 'actu_list') return json_({ ok: true, items: actuList_() });
-      if (action === 'actu_save') return json_(actuSave_(d.item || {}));
-      if (action === 'actu_delete') return json_(actuDelete_(d));
+      if (action === 'actu_save') return json_(actuSave_(d.item || {}, user));
+      if (action === 'actu_delete') return json_(pres ? actuDelete_(d) : { ok: false, erreur: 'droit' });
       if (action === 'img_upload') return json_(imgUpload_(d));
+      if (action.indexOf('acc_') === 0) {
+        if (!pres) return json_({ ok: false, erreur: 'droit' });
+        if (action === 'acc_list') return json_({ ok: true, items: accList_() });
+        if (action === 'acc_create') return json_(accCreate_(d));
+        if (action === 'acc_reset') return json_(accReset_(d));
+        if (action === 'acc_remove') return json_(accRemove_(d));
+      }
       return json_({ ok: false, erreur: 'inconnu' });
     } finally {
       try { verrou.releaseLock(); } catch (err) {}
@@ -239,23 +261,7 @@ function admin_(d) {
   }
 }
 
-/* ---------- Connexion ---------- */
-function login_(d) {
-  const cache = CacheService.getScriptCache();
-  const fails = parseInt(cache.get('adm_fails') || '0', 10);
-  if (fails >= 5) return json_({ ok: false, erreur: 'bloque' });      // 5 echecs = blocage 15 minutes
-  const p = PropertiesService.getScriptProperties();
-  const salt = p.getProperty('ADMIN_SALT'), stored = p.getProperty('ADMIN_HASH');
-  if (!salt || !stored) return json_({ ok: false, erreur: 'config' });
-  if (same_(hash_(salt, String(d.password || '')), stored)) {
-    cache.remove('adm_fails');
-    return json_({ ok: true, token: makeToken_() });
-  }
-  cache.put('adm_fails', String(fails + 1), 900);
-  Utilities.sleep(800);
-  return json_({ ok: false, erreur: 'mdp' });
-}
-
+/* ---------- Outils de securite ---------- */
 function hex_(bytes) {
   return bytes.map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
 }
@@ -273,16 +279,119 @@ function sign_(payload) {
   const secret = PropertiesService.getScriptProperties().getProperty('TOKEN_SECRET') || '';
   return hex_(Utilities.computeHmacSha256Signature(payload, secret));
 }
-function makeToken_() {
-  const exp = String(Date.now() + ADMIN.SESSION_MS);
-  return exp + '.' + sign_(exp);
+function hasOwn_(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+/* ---------- Comptes (stockes dans les proprietes du script, pas dans le Sheet) ---------- */
+function accounts_() {
+  const p = PropertiesService.getScriptProperties();
+  const raw = p.getProperty('ACCOUNTS');
+  if (raw) { try { return JSON.parse(raw); } catch (e) { console.error('ACCOUNTS illisible'); } }
+  const salt = p.getProperty('ADMIN_SALT'), hash = p.getProperty('ADMIN_HASH');      // ancien mot de passe unique
+  if (salt && hash) return { presidente: { nom: 'Présidente', role: 'presidente', salt: salt, hash: hash, temp: false, v: 1 } };
+  return {};
 }
-function checkToken_(t) {
+function saveAccounts_(a) { PropertiesService.getScriptProperties().setProperty('ACCOUNTS', JSON.stringify(a)); }
+function getAcc_(a, id) { return hasOwn_(a, id) ? a[id] : null; }
+function cleanId_(s) { return String(s || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20); }
+function pub_(id, a) { return { id: id, nom: a.nom, role: a.role, temp: !!a.temp }; }
+
+function makeToken_(id, acc) {
+  const base = id + '.' + String(Date.now() + ADMIN.SESSION_MS) + '.' + (acc.v || 0);
+  return base + '.' + sign_(base);
+}
+// Retourne { id, acc } si le jeton est valide ET que le compte existe encore avec la meme version.
+function auth_(t) {
   const parts = String(t || '').split('.');
-  if (parts.length !== 2 || !/^\d+$/.test(parts[0])) return false;
-  if (parseInt(parts[0], 10) < Date.now()) return false;
-  if (!PropertiesService.getScriptProperties().getProperty('TOKEN_SECRET')) return false;
-  return same_(sign_(parts[0]), parts[1]);
+  if (parts.length !== 4 || !/^\d+$/.test(parts[1])) return null;
+  if (parseInt(parts[1], 10) < Date.now()) return null;
+  if (!PropertiesService.getScriptProperties().getProperty('TOKEN_SECRET')) return null;
+  if (!same_(sign_(parts[0] + '.' + parts[1] + '.' + parts[2]), parts[3])) return null;
+  const acc = getAcc_(accounts_(), parts[0]);
+  if (!acc || String(acc.v || 0) !== parts[2]) return null;      // compte retire, mot de passe change ou reinitialise
+  return { id: parts[0], acc: acc };
+}
+
+function login_(d) {
+  const id = cleanId_(d.id);
+  const cache = CacheService.getScriptCache();
+  const kId = 'adm_f_' + (id || 'x');
+  const fId = parseInt(cache.get(kId) || '0', 10), fAll = parseInt(cache.get('adm_fails') || '0', 10);
+  if (fId >= 5 || fAll >= 30) return json_({ ok: false, erreur: 'bloque' });      // blocage 15 minutes
+  const acc = getAcc_(accounts_(), id);
+  if (acc && same_(hash_(acc.salt, String(d.password || '')), acc.hash)) {
+    cache.remove(kId);
+    return json_({ ok: true, token: makeToken_(id, acc), user: pub_(id, acc) });
+  }
+  cache.put(kId, String(fId + 1), 900);
+  cache.put('adm_fails', String(fAll + 1), 900);
+  Utilities.sleep(800);
+  return json_({ ok: false, erreur: 'mdp' });
+}
+
+function pwChange_(id, d) {
+  const a = accounts_(), acc = getAcc_(a, id);
+  if (!acc) return { ok: false, erreur: 'auth' };
+  if (!same_(hash_(acc.salt, String(d.old || '')), acc.hash)) { Utilities.sleep(800); return { ok: false, erreur: 'ancien' }; }
+  const nw = String(d.neu || '');
+  if (nw.length < ADMIN.MDP_MIN || nw.length > 100) return { ok: false, erreur: 'mdpcourt' };
+  if (nw === String(d.old)) return { ok: false, erreur: 'identique' };
+  acc.salt = Utilities.getUuid();
+  acc.hash = hash_(acc.salt, nw);
+  acc.temp = false;
+  acc.v = (acc.v || 0) + 1;
+  a[id] = acc;
+  saveAccounts_(a);
+  return { ok: true, token: makeToken_(id, acc), user: pub_(id, acc) };
+}
+
+function genPw_() {
+  const alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + ':' + Date.now(), Utilities.Charset.UTF_8);
+  let s = '';
+  for (let i = 0; i < 12; i++) s += alpha.charAt((bytes[i] & 0xff) % alpha.length);
+  return s;
+}
+
+/* ---------- Gestion des comptes (presidente seulement) ---------- */
+function accList_() {
+  const a = accounts_();
+  return Object.keys(a).map(function (id) { return pub_(id, a[id]); }).sort(function (x, y) {
+    if (x.role !== y.role) return x.role === 'presidente' ? -1 : 1;
+    return x.nom.localeCompare(y.nom);
+  });
+}
+function accCreate_(d) {
+  const id = cleanId_(d.id), nom = cut_(d.nom, 60);
+  if (!/^[a-z][a-z0-9_-]{2,19}$/.test(id)) return { ok: false, erreur: 'id' };
+  if (nom.length < 2) return { ok: false, erreur: 'nom' };
+  const a = accounts_();
+  if (hasOwn_(a, id)) return { ok: false, erreur: 'existe' };
+  if (Object.keys(a).length >= ADMIN.MAX_COMPTES) return { ok: false, erreur: 'limite' };
+  const mdp = genPw_(), salt = Utilities.getUuid();
+  a[id] = { nom: nom, role: 'editeur', salt: salt, hash: hash_(salt, mdp), temp: true, v: 1 };
+  saveAccounts_(a);
+  return { ok: true, id: id, nom: nom, mdp: mdp };
+}
+function accReset_(d) {
+  const id = cleanId_(d.id), a = accounts_(), acc = getAcc_(a, id);
+  if (!acc) return { ok: false, erreur: 'introuvable' };
+  if (acc.role === 'presidente') return { ok: false, erreur: 'droit' };       // la presidente se reinitialise par setAdminPassword
+  const mdp = genPw_();
+  acc.salt = Utilities.getUuid();
+  acc.hash = hash_(acc.salt, mdp);
+  acc.temp = true;
+  acc.v = (acc.v || 0) + 1;                                                    // deconnecte ses sessions
+  a[id] = acc;
+  saveAccounts_(a);
+  return { ok: true, id: id, nom: acc.nom, mdp: mdp };
+}
+function accRemove_(d) {
+  const id = cleanId_(d.id), a = accounts_(), acc = getAcc_(a, id);
+  if (!acc) return { ok: false, erreur: 'introuvable' };
+  if (acc.role === 'presidente') return { ok: false, erreur: 'droit' };
+  delete a[id];
+  saveAccounts_(a);
+  return { ok: true };
 }
 
 /* ---------- Actualites (onglet "actualites" du classeur) ---------- */
@@ -312,6 +421,12 @@ function actusCols_(f) {
     f.getRange(1, n).setValue(k);
     cols[k] = n;
   });
+  if (!cols['modifie par']) {                // qui a publie ou modifie en dernier
+    n++;
+    f.getRange(1, n).setValue('modifie_par');
+    cols['modifie par'] = n;
+  }
+  cols.modifPar = cols['modifie par'];
   return cols;
 }
 
@@ -347,7 +462,8 @@ function actuList_() {
       contenu: txt_(r[c.contenu - 1]),
       image: txt_(r[c.image - 1]),
       categorie: txt_(r[c.categorie - 1]),
-      slug: txt_(r[c.slug - 1])
+      slug: txt_(r[c.slug - 1]),
+      modifiePar: txt_(r[c.modifPar - 1])
     });
   });
   return out;
@@ -359,7 +475,7 @@ function ecrire_(f, row, col, val) {
   cell.setValue(val);
 }
 
-function actuSave_(it) {
+function actuSave_(it, user) {
   const n = {
     row: parseInt(it.row, 10) || 0,
     chk: cut_(it.chk, 200),
@@ -392,6 +508,7 @@ function actuSave_(it) {
   ecrire_(f, row, c.image, n.image);
   ecrire_(f, row, c.categorie, n.categorie);
   ecrire_(f, row, c.slug, n.slug);
+  ecrire_(f, row, c.modifPar, user && user.nom ? user.nom : '');
   return { ok: true, row: row };
 }
 
