@@ -10,6 +10,11 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#1B3A5C" />
+  <link rel="manifest" href="admin.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Admin Sabouyô" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -181,6 +186,8 @@
         <div class="err" id="loginErr" role="alert"></div>
         <button class="btn btn-v btn-full" id="loginBtn" type="submit">Se connecter</button>
       </form>
+      <button class="btn btn-full" id="installBtn" type="button" hidden style="margin-top:14px">Installer l'application</button>
+      <p class="sub" id="iosHint" hidden style="margin-top:14px;font-size:.85rem">Sur iPhone : touchez <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>.</p>
       <div class="demo-note" id="demoNote" hidden>Mode démo : aucune donnée réelle. Identifiant <b>presidente</b> ou <b>editeur</b>, mot de passe <b>demo</b></div>
     </div>
   </section>
@@ -921,6 +928,18 @@ const mails=()=>list('msg_list',$('mList'),m=>{
 $('eNew').onclick=()=>open(null);$('eX').onclick=close;
 $('tabEq').onclick=()=>{showTab('Eq');team();};
 $('tabMsg').onclick=()=>{showTab('Msg');mails();};
+})();
+</script>
+<script>
+(function(){
+if('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone) return;
+var ev=null,b=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.hidden=false;});
+b.addEventListener('click',function(){if(!ev) return;ev.prompt();ev.userChoice.finally(function(){ev=null;b.hidden=true;});});
+window.addEventListener('appinstalled',function(){b.hidden=true;});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)) document.getElementById('iosHint').hidden=false;
 })();
 </script>
 </body>
