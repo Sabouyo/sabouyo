@@ -142,6 +142,24 @@
       .m-f .btn { flex: 1; }
       .top h1 small { display: none; }
     }
+    /* ---------- Mobile : en-tete et onglets ---------- */
+    @media (max-width: 640px) {
+      .top-in { padding: 10px 4%; gap: 10px; }
+      .top h1 { min-width: 0; flex: 1 1 0; font-size: clamp(.92rem, 4.4vw, 1.05rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .top a { display: flex; }
+      .top-in > a, .top-in > button { flex: 1 1 0; min-width: 0; min-height: 42px; align-items: center; justify-content: center; text-align: center; white-space: nowrap; padding: 8px 6px; font-size: clamp(.72rem, 3.3vw, .82rem); }
+      .top-in > a { order: 3; }
+      .top-in > #myAcc { order: 4; }
+      .top-in > #logout { order: 5; }
+      .tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; padding: 12px 4% 4px; scroll-padding: 0 4%; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tabs::after { content: ""; flex: 0 0 22px; }
+      .tabs button { flex: 0 0 auto; white-space: nowrap; padding: 9px 16px; }
+    }
+    @media (max-width: 360px) {
+      .top img { width: 34px; height: 34px; }
+      .top-in { gap: 8px; }
+    }
   </style>
 </head>
 <body>
